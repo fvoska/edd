@@ -1439,6 +1439,11 @@ function saveState() {
     const toSave = Object.assign({}, state, { __edd: eddToISO(EDD) });
     localStorage.setItem(LS_KEY, JSON.stringify(toSave));
   } catch(e) {}
+  // Keep URL hash in sync so the address bar is always a shareable link
+  if (EDD) {
+    const encoded = encodeStateToUrl();
+    history.replaceState(null, '', '#s=' + encoded);
+  }
 }
 
 let state = loadState();
@@ -2027,8 +2032,7 @@ function applyUrlParams() {
 
 // ── Share button ─────────────────────────────────────────────────────────────
 document.getElementById('shareBtn').addEventListener('click', function() {
-  const encoded = encodeStateToUrl();
-  const url = window.location.href.split('#')[0] + '#s=' + encoded;
+  const url = window.location.href;
 
   // Copy to clipboard
   navigator.clipboard.writeText(url).catch(() => {
@@ -2056,6 +2060,7 @@ document.getElementById('panelResetBtn').addEventListener('click', function(e) {
   EDD = null;
   document.getElementById('eddInput').value = '';
   document.getElementById('eddInputEmpty').value = '';
+  history.replaceState(null, '', window.location.pathname);
   document.body.classList.add('needs-edd');
 });
 
