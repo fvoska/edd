@@ -1128,10 +1128,10 @@ input:checked + .slider-sw::before { transform: translateX(20px); }
 // ─────────────────────────────────────────────────────────────────────────────
 // CONFIG
 // ─────────────────────────────────────────────────────────────────────────────
-let EDD    = new Date(2026, 2, 23); // March 23 2026 (mutable — driven by date picker)
-const TODAY  = new Date(2026, 2, 12); // March 12 2026
+let EDD    = new Date(new Date().getFullYear(), new Date().getMonth(), new Date().getDate() + 30); // default: 30 days from today (mutable — driven by date picker)
+const TODAY  = new Date(new Date().getFullYear(), new Date().getMonth(), new Date().getDate());
 const DAY_MS = 86400000;
-const MONTH_NAMES = ['January','February','March','April','May'];
+const MONTH_NAMES = ['January','February','March','April','May','June','July','August','September','October','November','December'];
 const DAY_NAMES   = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -1145,7 +1145,7 @@ const FACTORS = [
     name: 'Pregnancy number',
     type: 'slider',
     min: 1, max: 4, step: 1,
-    default: 2,
+    default: 1,
     labels: ['1st','2nd','3rd','4+'],
     displayFn: v => ['1st','2nd','3rd','4th+'][Math.round(v)-1] || `${v}th`,
     // 2nd pregnancy: ~3 days earlier; 3rd: ~4 days; effect levels off
@@ -1160,7 +1160,7 @@ const FACTORS = [
     name: 'Cervical length',
     type: 'slider',
     min: 10, max: 45, step: 1,
-    default: 28,
+    default: 35,
     labels: ['10 mm','45 mm'],
     unit: ' mm',
     displayFn: v => `${v} mm`,
@@ -1189,7 +1189,7 @@ const FACTORS = [
     name: 'Gestational age at prior birth',
     type: 'slider',
     min: 24, max: 42, step: 1,
-    default: 39,
+    default: 40,
     labels: ['24w','42w'],
     unit: 'w',
     displayFn: v => `${v}w`,
@@ -1215,7 +1215,7 @@ const FACTORS = [
     name: 'Maternal age',
     type: 'slider',
     min: 18, max: 45, step: 1,
-    default: 30,
+    default: 28,
     labels: ['18','45'],
     unit: ' yrs',
     displayFn: v => `${v} yrs`,
@@ -1918,7 +1918,8 @@ document.getElementById('panelResetBtn').addEventListener('click', function(e) {
   e.stopPropagation();
   try { localStorage.removeItem(LS_KEY); } catch(err) {}
   FACTORS.forEach(f => { state[f.id] = f.default; });
-  EDD = new Date(2026, 2, 23);
+  const now = new Date();
+  EDD = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 30);
   document.getElementById('eddInput').value = eddToISO(EDD);
   allDays = buildAllDays();
   buildFactorsPanel();
