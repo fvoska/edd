@@ -950,6 +950,110 @@ input:checked + .slider-sw::before { transform: translateX(20px); }
   margin-top: 10px !important;
 }
 
+/* ── Empty State ── */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 60vh;
+  text-align: center;
+  animation: fadeUp 0.8s ease both;
+}
+
+.empty-state-icon {
+  font-size: 48px;
+  margin-bottom: 24px;
+  opacity: 0.9;
+}
+
+.empty-state h2 {
+  font-family: 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;
+  font-weight: 300;
+  font-size: clamp(28px, 4.5vw, 42px);
+  color: var(--deep);
+  line-height: 1.2;
+  margin-bottom: 12px;
+}
+
+.empty-state h2 em {
+  font-style: italic;
+  color: var(--rose);
+}
+
+.empty-state-hint {
+  font-size: 15px;
+  color: var(--mauve);
+  font-weight: 300;
+  max-width: 360px;
+  line-height: 1.7;
+  margin-bottom: 32px;
+}
+
+.empty-state-picker {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.empty-state-picker label {
+  font-size: 13px;
+  color: var(--mauve);
+  font-weight: 500;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.empty-state-picker input[type=date] {
+  font-size: 22px;
+  font-weight: 500;
+  color: var(--deep);
+  background: var(--white);
+  border: 2px solid var(--blush);
+  border-radius: 16px;
+  padding: 14px 24px;
+  cursor: pointer;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  box-shadow: 0 2px 16px rgba(61,43,48,0.06);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+}
+
+.empty-state-picker input[type=date]:focus {
+  outline: none;
+  border-color: var(--rose);
+  box-shadow: 0 2px 24px rgba(212,130,106,0.18);
+}
+
+.empty-state-picker input[type=date]::-webkit-calendar-picker-indicator {
+  opacity: 0.4;
+  cursor: pointer;
+}
+
+.empty-state-disclaimer {
+  margin-top: 24px;
+  font-size: 12px;
+  color: var(--mauve);
+  opacity: 0.6;
+  font-style: italic;
+}
+
+/* Hide app content when in empty state */
+body.needs-edd .layout,
+body.needs-edd .wellbeing-note,
+body.needs-edd header .due-date-picker,
+body.needs-edd header .header-note {
+  display: none;
+}
+
+body.needs-edd header {
+  margin-bottom: 0;
+}
+
+body:not(.needs-edd) .empty-state {
+  display: none;
+}
+
 /* Animations */
 @keyframes fadeDown { from { opacity:0; transform:translateY(-18px); } to { opacity:1; transform:translateY(0); } }
 @keyframes fadeUp   { from { opacity:0; transform:translateY(14px); }  to { opacity:1; transform:translateY(0); } }
@@ -967,9 +1071,20 @@ input:checked + .slider-sw::before { transform: translateX(20px); }
   <p class="header-note">Adjust the due date and clinical factors to personalise the probability distribution.</p>
   <div class="due-date-picker">
     <label for="eddInput"><span>✦</span> Due date</label>
-    <input type="date" id="eddInput" value="2026-03-23" min="2024-01-01" max="2027-12-31">
+    <input type="date" id="eddInput" min="2024-01-01" max="2028-12-31">
   </div>
 </header>
+
+<div class="empty-state" id="emptyState">
+  <div class="empty-state-icon">🌱</div>
+  <h2>When is your <em>due date</em>?</h2>
+  <p class="empty-state-hint">Enter your estimated due date to see a personalised birth probability calendar.</p>
+  <div class="empty-state-picker">
+    <label for="eddInputEmpty">Estimated due date</label>
+    <input type="date" id="eddInputEmpty" min="2024-01-01" max="2028-12-31">
+  </div>
+  <p class="empty-state-disclaimer">Statistical visualisation only — not medical advice.</p>
+</div>
 
 <div class="layout">
 
@@ -1128,10 +1243,10 @@ input:checked + .slider-sw::before { transform: translateX(20px); }
 // ─────────────────────────────────────────────────────────────────────────────
 // CONFIG
 // ─────────────────────────────────────────────────────────────────────────────
-let EDD    = new Date(2026, 2, 23); // March 23 2026 (mutable — driven by date picker)
-const TODAY  = new Date(2026, 2, 12); // March 12 2026
+let EDD    = null; // set by user, localStorage, or URL params
+const TODAY  = new Date(new Date().getFullYear(), new Date().getMonth(), new Date().getDate());
 const DAY_MS = 86400000;
-const MONTH_NAMES = ['January','February','March','April','May'];
+const MONTH_NAMES = ['January','February','March','April','May','June','July','August','September','October','November','December'];
 const DAY_NAMES   = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -1145,7 +1260,7 @@ const FACTORS = [
     name: 'Pregnancy number',
     type: 'slider',
     min: 1, max: 4, step: 1,
-    default: 2,
+    default: 1,
     labels: ['1st','2nd','3rd','4+'],
     displayFn: v => ['1st','2nd','3rd','4th+'][Math.round(v)-1] || `${v}th`,
     // 2nd pregnancy: ~3 days earlier; 3rd: ~4 days; effect levels off
@@ -1160,7 +1275,7 @@ const FACTORS = [
     name: 'Cervical length',
     type: 'slider',
     min: 10, max: 45, step: 1,
-    default: 28,
+    default: 35,
     labels: ['10 mm','45 mm'],
     unit: ' mm',
     displayFn: v => `${v} mm`,
@@ -1189,7 +1304,7 @@ const FACTORS = [
     name: 'Gestational age at prior birth',
     type: 'slider',
     min: 24, max: 42, step: 1,
-    default: 39,
+    default: 40,
     labels: ['24w','42w'],
     unit: 'w',
     displayFn: v => `${v}w`,
@@ -1215,7 +1330,7 @@ const FACTORS = [
     name: 'Maternal age',
     type: 'slider',
     min: 18, max: 45, step: 1,
-    default: 30,
+    default: 28,
     labels: ['18','45'],
     unit: ' yrs',
     displayFn: v => `${v} yrs`,
@@ -1324,6 +1439,11 @@ function saveState() {
     const toSave = Object.assign({}, state, { __edd: eddToISO(EDD) });
     localStorage.setItem(LS_KEY, JSON.stringify(toSave));
   } catch(e) {}
+  // Keep URL hash in sync so the address bar is always a shareable link
+  if (EDD) {
+    const encoded = encodeStateToUrl();
+    history.replaceState(null, '', '#s=' + encoded);
+  }
 }
 
 let state = loadState();
@@ -1388,7 +1508,7 @@ function buildAllDays() {
   return days;
 }
 
-let allDays = buildAllDays();
+let allDays = EDD ? buildAllDays() : [];
 
 function getProbs() {
   const base = buildBaseProbs();
@@ -1797,23 +1917,43 @@ document.getElementById('notBornToggle').addEventListener('change', function() {
 // Apply URL params (overrides localStorage when a share link is opened)
 applyUrlParams();
 
-// Sync the date input to whatever EDD ended up being after LS/URL load
-(function() {
+// ── Transition from empty state to full app ─────────────────────────────────
+function activateApp() {
+  document.body.classList.remove('needs-edd');
   const inp = document.getElementById('eddInput');
   inp.value = eddToISO(EDD);
+  allDays = buildAllDays();
+  buildFactorsPanel();
+  render();
+  saveState();
+}
 
-  inp.addEventListener('change', function() {
-    const parsed = isoToEDD(this.value);
-    if (!parsed) return;
-    EDD = parsed;
-    allDays = buildAllDays();
-    saveState();
-    render();
-  });
-})();
+// Header date picker
+document.getElementById('eddInput').addEventListener('change', function() {
+  const parsed = isoToEDD(this.value);
+  if (!parsed) return;
+  EDD = parsed;
+  allDays = buildAllDays();
+  saveState();
+  render();
+});
 
-buildFactorsPanel();
-render();
+// Empty state date picker
+document.getElementById('eddInputEmpty').addEventListener('change', function() {
+  const parsed = isoToEDD(this.value);
+  if (!parsed) return;
+  EDD = parsed;
+  activateApp();
+});
+
+// ── Init ─────────────────────────────────────────────────────────────────────
+if (EDD) {
+  // EDD was set from localStorage or URL params
+  activateApp();
+} else {
+  // Show empty state
+  document.body.classList.add('needs-edd');
+}
 
 // ── URL encoding ────────────────────────────────────────────────────────────
 // Format: base64( "v1:" + comma-joined values in FACTORS order )
@@ -1892,8 +2032,7 @@ function applyUrlParams() {
 
 // ── Share button ─────────────────────────────────────────────────────────────
 document.getElementById('shareBtn').addEventListener('click', function() {
-  const encoded = encodeStateToUrl();
-  const url = window.location.href.split('#')[0] + '#s=' + encoded;
+  const url = window.location.href;
 
   // Copy to clipboard
   navigator.clipboard.writeText(url).catch(() => {
@@ -1918,11 +2057,11 @@ document.getElementById('panelResetBtn').addEventListener('click', function(e) {
   e.stopPropagation();
   try { localStorage.removeItem(LS_KEY); } catch(err) {}
   FACTORS.forEach(f => { state[f.id] = f.default; });
-  EDD = new Date(2026, 2, 23);
-  document.getElementById('eddInput').value = eddToISO(EDD);
-  allDays = buildAllDays();
-  buildFactorsPanel();
-  render();
+  EDD = null;
+  document.getElementById('eddInput').value = '';
+  document.getElementById('eddInputEmpty').value = '';
+  history.replaceState(null, '', window.location.pathname);
+  document.body.classList.add('needs-edd');
 });
 
 // ── Explainer toggle ─────────────────────────────────────────────────────────
