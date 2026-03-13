@@ -10,10 +10,11 @@ import { Factors } from '../../services/factors';
 import { I18n } from '../../services/i18n';
 import { State } from '../../services/state';
 import { FactorItem } from '../factor-item/factor-item';
+import { CollapsiblePanel } from '../collapsible-panel/collapsible-panel';
 
 @Component({
   selector: 'app-factors-panel',
-  imports: [TranslocoPipe, FactorItem],
+  imports: [TranslocoPipe, FactorItem, CollapsiblePanel],
   templateUrl: './factors-panel.html',
   styleUrl: './factors-panel.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -33,10 +34,6 @@ export class FactorsPanel {
   readonly toggleLabel = computed(() =>
     this.isPanelOpen() ? this.hideLabel() : this.showLabel()
   );
-
-  togglePanel(): void {
-    this.isPanelOpen.update(v => !v);
-  }
 
   onReset(): void {
     this.state.resetState();

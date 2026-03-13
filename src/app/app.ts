@@ -12,6 +12,7 @@ import { Legend } from './components/legend/legend';
 import { Explainer } from './components/explainer/explainer';
 import { ShareButton } from './components/share-button/share-button';
 import { Wellbeing } from './components/wellbeing/wellbeing';
+import { TranslocoPipe } from '@jsverse/transloco';
 
 @Component({
   selector: 'app-root',
@@ -30,6 +31,7 @@ import { Wellbeing } from './components/wellbeing/wellbeing';
     Explainer,
     ShareButton,
     Wellbeing,
+    TranslocoPipe,
   ],
 })
 export class App {

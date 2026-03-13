@@ -13,8 +13,6 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  cursor: pointer;
-  user-select: none;
 }
 
 .panel-header:hover {
@@ -91,19 +89,11 @@
 }
 
 .factors-list {
-  overflow: hidden;
-  max-height: 0;
-  transition: max-height 0.4s ease, padding 0.3s ease;
-  padding: 0;
-}
-
-.factors-list.open {
-  max-height: 2000px;
   padding: 8px 0;
 }
 
 @media (max-width: 760px) {
-  .factors-list.open {
+  .factors-list {
     max-height: 50vh;
     overflow-y: auto;
   }

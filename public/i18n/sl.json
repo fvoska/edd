@@ -1,8 +1,9 @@
 {
   "subtitle": "Ocenjeni Termin Poroda",
-  "heading": "Kdaj bo <em>prišla</em>?",
+  "heading": "Kdaj bo vaš otrok <em>prišel</em>?",
   "headerNote": "Prilagodite termin poroda in klinične dejavnike za personalizacijo porazdelitve verjetnosti.",
   "dueDate": "Termin poroda",
+  "clearDueDate": "Izbriši datum poroda",
   "emptyHeading": "Kdaj imate <em>termin poroda</em>?",
   "emptyHint": "Vnesite ocenjeni termin poroda za prikaz personaliziranega koledarja verjetnosti poroda.",
   "estDueDate": "Ocenjeni termin poroda",
@@ -20,7 +21,7 @@
   "stillPregnant": "Še noseča od",
   "cutoffHintOff": "Vključite za ničlanje preteklih dni in prerazporeditev verjetnosti. Kliknite kateri koli dan za spremembo.",
   "cutoffHintOn": "Ničlano do konca {date}. Kliknite kateri koli dan za spremembo.",
-  "cutoffHintOffAlt": "Vključite za ponovni izračun glede na to, da še ni rodila.",
+  "cutoffHintOffAlt": "Vključite za ponovni izračun glede na to, da še niste rodili.",
   "passed": "Preteklo",
   "today": "Danes",
   "dueDateLegend": "Termin poroda",
@@ -149,6 +150,7 @@
       "text": "PANDAS Foundation — Podpora za perinatalno duševno zdravje"
     }
   ],
+  "madeBy": "Izdelal",
   "pageTitle": "Koledar Verjetnosti Poroda",
   "weekLabel": "t"
 }

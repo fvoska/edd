@@ -12,17 +12,18 @@
 
   @if (hasEdd()) {
     <div class="layout">
+      <app-stats-bar class="layout-stats" />
       <app-factors-panel class="layout-factors" />
-
-      <div class="right-col">
-        <app-stats-bar class="layout-stats" />
-        <app-conditional-toggle class="layout-toggle" />
-        <app-calendar class="layout-calendar" />
-        <app-legend class="layout-legend" />
-        <app-explainer class="layout-explainer" />
-      </div>
+      <app-conditional-toggle class="layout-toggle" />
+      <app-calendar class="layout-calendar" />
+      <app-legend class="layout-legend" />
+      <app-explainer class="layout-explainer" />
     </div>
 
     <app-wellbeing />
   }
+
+  <footer class="footer">
+    {{ 'madeBy' | transloco }} <a href="mailto:filip@voska.tech">Filip Voska</a>
+  </footer>
 </div>

@@ -1,8 +1,9 @@
 {
   "subtitle": "Estimated Birth Window",
-  "heading": "When will she <em>arrive</em>?",
+  "heading": "When will your baby <em>arrive</em>?",
   "headerNote": "Adjust the due date and clinical factors to personalise the probability distribution.",
   "dueDate": "Due date",
+  "clearDueDate": "Clear due date",
   "emptyHeading": "When is your <em>due date</em>?",
   "emptyHint": "Enter your estimated due date to see a personalised birth probability calendar.",
   "estDueDate": "Estimated due date",
@@ -20,7 +21,7 @@
   "stillPregnant": "Still pregnant as of",
   "cutoffHintOff": "Toggle on to zero out past days and redistribute probability. Click any day to change the cutoff.",
   "cutoffHintOn": "Zeroed through end of {date}. Click any day to change.",
-  "cutoffHintOffAlt": "Toggle on to recalculate given she hasn't given birth yet.",
+  "cutoffHintOffAlt": "Toggle on to recalculate given you haven't given birth yet.",
   "passed": "Passed",
   "today": "Today",
   "dueDateLegend": "Due date",
@@ -149,6 +150,7 @@
       "text": "PANDAS Foundation — Perinatal mental health support"
     }
   ],
+  "madeBy": "Made by",
   "pageTitle": "Birth Probability Calendar",
   "weekLabel": "w"
 }

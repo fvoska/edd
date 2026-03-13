@@ -70,3 +70,24 @@ h1 {
   cursor: pointer;
   outline: none;
 }
+
+.clear-edd-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: var(--pale, #faeadf);
+  color: var(--mauve, #8e6c72);
+  cursor: pointer;
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+
+.clear-edd-btn:hover {
+  background: var(--blush, #f2c4b0);
+  color: var(--rose, #d4826a);
+}

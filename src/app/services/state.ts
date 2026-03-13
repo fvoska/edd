@@ -93,6 +93,10 @@ export class State {
   resetState(): void {
     const defaults = this.buildDefaults();
     this.factorValues.set(defaults);
+    this.saveState();
+  }
+
+  clearEdd(): void {
     this.edd.set(null);
     this.saveState();
   }

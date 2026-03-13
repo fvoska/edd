@@ -1,0 +1,8 @@
+{
+  "framework": "angular",
+  "buildCommand": "pnpm build",
+  "outputDirectory": "dist/edd/browser",
+  "rewrites": [
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
+}

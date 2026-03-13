@@ -15,34 +15,52 @@
 .layout {
   display: grid;
   grid-template-columns: 300px 1fr;
-  gap: 24px;
+  grid-template-areas:
+    "factors stats"
+    "factors toggle"
+    "factors calendar"
+    "factors legend"
+    "factors explainer";
+  gap: 20px 24px;
   align-items: start;
   animation: fadeUp 0.8s 0.15s ease both;
 }
 
-.right-col {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-}
+.layout-stats     { grid-area: stats; }
+.layout-factors   { grid-area: factors; }
+.layout-toggle    { grid-area: toggle; }
+.layout-calendar  { grid-area: calendar; }
+.layout-legend    { grid-area: legend; }
+.layout-explainer { grid-area: explainer; }
 
 @media (max-width: 760px) {
   .layout {
-    display: flex;
-    flex-direction: column;
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "stats"
+      "factors"
+      "toggle"
+      "calendar"
+      "legend"
+      "explainer";
     gap: 16px;
   }
+}
 
-  .right-col {
-    display: contents;
-  }
+.footer {
+  text-align: center;
+  padding: 32px 0 16px;
+  font-size: 13px;
+  color: var(--mauve, #8e6c72);
+}
 
-  .layout-stats    { order: 1; }
-  .layout-factors  { order: 2; }
-  .layout-toggle   { order: 3; }
-  .layout-calendar { order: 4; }
-  .layout-legend   { order: 5; }
-  .layout-explainer { order: 6; }
+.footer a {
+  color: var(--rose, #d4826a);
+  text-decoration: none;
+}
+
+.footer a:hover {
+  text-decoration: underline;
 }
 
 @keyframes fadeUp {

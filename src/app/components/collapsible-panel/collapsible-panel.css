@@ -1,0 +1,18 @@
+:host {
+  display: block;
+}
+
+.collapsible-header {
+  cursor: pointer;
+  user-select: none;
+}
+
+.collapsible-body {
+  overflow: hidden;
+  max-height: 0;
+  transition: max-height 0.4s ease;
+}
+
+.collapsible-body.open {
+  max-height: 2000px;
+}

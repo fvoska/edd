@@ -67,4 +67,15 @@
   .share-btn {
     padding: 10px;
   }
+
+  .toast {
+    position: static;
+    display: inline-flex;
+  }
+
+  .share-wrapper {
+    flex-direction: row-reverse;
+    align-items: center;
+    gap: 10px;
+  }
 }

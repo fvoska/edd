@@ -1,8 +1,9 @@
 {
   "subtitle": "Procenjeni Termin Porođaja",
-  "heading": "Kada će <em>stići</em>?",
+  "heading": "Kada će vaša beba <em>stići</em>?",
   "headerNote": "Prilagodite termin porođaja i kliničke faktore kako biste personalizovali distribuciju verovatnoće.",
   "dueDate": "Termin porođaja",
+  "clearDueDate": "Обриши датум порођаја",
   "emptyHeading": "Kada vam je <em>termin porođaja</em>?",
   "emptyHint": "Unesite procenjeni termin porođaja za prikaz personalizovanog kalendara verovatnoće porođaja.",
   "estDueDate": "Procenjeni termin porođaja",
@@ -20,7 +21,7 @@
   "stillPregnant": "Još trudna od",
   "cutoffHintOff": "Uključite za nuliranje prošlih dana i preraspodelu verovatnoće. Kliknite bilo koji dan za promenu.",
   "cutoffHintOn": "Nulirano do kraja {date}. Kliknite bilo koji dan za promenu.",
-  "cutoffHintOffAlt": "Uključite za ponovni proračun s obzirom da još nije rodila.",
+  "cutoffHintOffAlt": "Uključite za ponovni proračun s obzirom da još niste rodili.",
   "passed": "Prošlo",
   "today": "Danas",
   "dueDateLegend": "Termin porođaja",
@@ -149,6 +150,7 @@
       "text": "PANDAS Foundation — Podrška za perinatalno mentalno zdravlje"
     }
   ],
+  "madeBy": "Napravio",
   "pageTitle": "Kalendar Verovatnoće Porođaja",
   "weekLabel": "n"
 }

@@ -34,4 +34,8 @@ export class Header {
       this.eddChanged.emit();
     }
   }
+
+  protected onClearEdd(): void {
+    this.state.clearEdd();
+  }
 }
