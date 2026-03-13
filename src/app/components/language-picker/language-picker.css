@@ -4,7 +4,7 @@
 
 .lang-picker {
   display: flex;
-  justify-content: center;
+  justify-content: flex-start;
   align-items: center;
   gap: 6px;
   margin-bottom: 0;

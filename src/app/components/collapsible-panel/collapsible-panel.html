@@ -9,5 +9,7 @@
   <ng-content select="[panelHeader]" />
 </div>
 <div class="collapsible-body" [class.open]="open()">
-  <ng-content />
+  <div class="collapsible-body-inner">
+    <ng-content />
+  </div>
 </div>

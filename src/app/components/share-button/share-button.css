@@ -69,13 +69,17 @@
   }
 
   .toast {
-    position: static;
-    display: inline-flex;
+    position: absolute;
+    right: calc(100% + 10px);
+    top: 50%;
+    transform: translateY(-50%) translateX(4px);
+  }
+
+  .toast.visible {
+    transform: translateY(-50%) translateX(0);
   }
 
   .share-wrapper {
-    flex-direction: row-reverse;
-    align-items: center;
-    gap: 10px;
+    position: relative;
   }
 }
