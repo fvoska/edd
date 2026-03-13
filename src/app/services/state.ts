@@ -43,10 +43,12 @@ export class State {
     if (on) {
       this.cutoffDate.set(new Date(this.today));
     }
+    this.syncUrlFromState();
   }
 
   setCutoffDate(date: Date): void {
     this.cutoffDate.set(date);
+    this.syncUrlFromState();
   }
 
   saveState(): void {
@@ -109,7 +111,10 @@ export class State {
       return f.type === 'toggle' ? (v ? 1 : 0) : v;
     });
     const eddStr = edd ? this.eddToISO(edd).replace(/-/g, '') : '';
-    const raw = URL_VERSION + ':' + vals.join(',') + '|' + eddStr;
+    const condStr = this.conditionalMode()
+      ? '1,' + this.eddToISO(this.cutoffDate()).replace(/-/g, '')
+      : '0';
+    const raw = URL_VERSION + ':' + vals.join(',') + '|' + eddStr + '|' + condStr;
     return btoa(raw);
   }
 
@@ -125,9 +130,10 @@ export class State {
         return false;
       }
 
-      const pipeIdx = rest.indexOf('|');
-      const payload = pipeIdx === -1 ? rest : rest.slice(0, pipeIdx);
-      const eddSuffix = pipeIdx === -1 ? null : rest.slice(pipeIdx + 1);
+      const segments = rest.split('|');
+      const payload = segments[0] ?? '';
+      const eddSuffix = segments[1] ?? null;
+      const condSuffix = segments[2] ?? null;
 
       // Restore factors
       const parts = payload.split(',');
@@ -154,6 +160,20 @@ export class State {
         const d = parseInt(eddSuffix.slice(6, 8));
         const parsed = new Date(y, m, d);
         if (!isNaN(parsed.getTime())) this.edd.set(parsed);
+      }
+
+      // Restore conditional mode
+      if (condSuffix) {
+        const condParts = condSuffix.split(',');
+        const isOn = condParts[0] === '1';
+        this.conditionalMode.set(isOn);
+        if (isOn && condParts[1] && /^\d{8}$/.test(condParts[1])) {
+          const y = parseInt(condParts[1].slice(0, 4));
+          const m = parseInt(condParts[1].slice(4, 6)) - 1;
+          const d = parseInt(condParts[1].slice(6, 8));
+          const parsed = new Date(y, m, d);
+          if (!isNaN(parsed.getTime())) this.cutoffDate.set(parsed);
+        }
       }
 
       return true;
