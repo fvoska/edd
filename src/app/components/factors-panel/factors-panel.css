@@ -98,7 +98,13 @@
 }
 
 .factors-list.open {
-  max-height: 80vh;
+  max-height: 2000px;
   padding: 8px 0;
-  overflow-y: auto;
+}
+
+@media (max-width: 760px) {
+  .factors-list.open {
+    max-height: 50vh;
+    overflow-y: auto;
+  }
 }

@@ -10,6 +10,10 @@
   margin-bottom: 0;
 }
 
+.lang-dropdown {
+  display: none;
+}
+
 .lang-btn {
   background: var(--white, #ffffff);
   border: 2px solid rgba(212, 130, 106, 0.12);
@@ -40,4 +44,30 @@
   color: var(--mauve, #8e6c72);
   text-transform: uppercase;
   letter-spacing: 0.5px;
+}
+
+@media (max-width: 760px) {
+  .lang-picker {
+    display: none;
+  }
+
+  .lang-dropdown {
+    display: block;
+  }
+
+  .lang-dropdown select {
+    background: var(--white, #ffffff);
+    border: 2px solid rgba(212, 130, 106, 0.12);
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-family: inherit;
+    font-size: 14px;
+    color: var(--deep, #3d2b30);
+    cursor: pointer;
+    outline: none;
+  }
+
+  .lang-dropdown select:focus {
+    border-color: var(--rose, #d4826a);
+  }
 }

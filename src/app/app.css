@@ -28,13 +28,21 @@
 
 @media (max-width: 760px) {
   .layout {
-    grid-template-columns: 1fr;
+    display: flex;
+    flex-direction: column;
     gap: 16px;
   }
 
   .right-col {
-    order: 1;
+    display: contents;
   }
+
+  .layout-stats    { order: 1; }
+  .layout-factors  { order: 2; }
+  .layout-toggle   { order: 3; }
+  .layout-calendar { order: 4; }
+  .layout-legend   { order: 5; }
+  .layout-explainer { order: 6; }
 }
 
 @keyframes fadeUp {

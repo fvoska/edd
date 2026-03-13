@@ -58,3 +58,13 @@
   opacity: 1;
   transform: translateY(0);
 }
+
+@media (max-width: 760px) {
+  .share-btn span {
+    display: none;
+  }
+
+  .share-btn {
+    padding: 10px;
+  }
+}

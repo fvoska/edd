@@ -23,7 +23,7 @@ export class FactorsPanel {
   private readonly i18n = inject(I18n);
   private readonly state = inject(State);
 
-  readonly isPanelOpen = signal(true);
+  readonly isPanelOpen = signal(window.innerWidth > 760);
 
   readonly panelTitle = computed(() => this.i18n.t('clinicalFactors') as string);
   readonly resetTitle = computed(() => this.i18n.t('resetTitle') as string);
