@@ -66,7 +66,6 @@ export class FactorItem {
     if (f.type === 'toggle') return '';
     const numVal = v as number;
 
-    // Try localized display functions
     const displayFns = this.i18n.t('displayFns') as Record<string, string[]> | undefined;
     if (displayFns && displayFns[f.id]) {
       const arr = displayFns[f.id];
@@ -92,7 +91,6 @@ export class FactorItem {
   readonly sliderLabels = computed(() => {
     const f = this.factor();
     if (!f.labels) return [];
-    // Try localized slider labels
     const localized = this.i18n.t('sliderLabels') as Record<string, string[]> | undefined;
     if (localized && localized[f.id]) return localized[f.id];
     return f.labels;
@@ -108,7 +106,6 @@ export class FactorItem {
     const f = this.factor();
     this.state.setFactorValue(f.id, val);
 
-    // If prevPTB changed, refresh dependents
     if (f.id === 'prevPTB') {
       this.state.saveState();
     }

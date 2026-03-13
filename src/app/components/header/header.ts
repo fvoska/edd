@@ -1,15 +1,15 @@
 import { Component, ChangeDetectionStrategy, inject, computed, output } from '@angular/core';
-import { I18n } from '../../services/i18n';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { State } from '../../services/state';
 
 @Component({
   selector: 'app-header',
+  imports: [TranslocoPipe],
   templateUrl: './header.html',
   styleUrl: './header.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Header {
-  protected readonly i18n = inject(I18n);
   protected readonly state = inject(State);
 
   readonly eddChanged = output<void>();

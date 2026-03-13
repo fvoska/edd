@@ -5,6 +5,13 @@
   z-index: 1;
 }
 
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
 .layout {
   display: grid;
   grid-template-columns: 300px 1fr;

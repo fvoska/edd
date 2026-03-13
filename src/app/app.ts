@@ -41,7 +41,7 @@ export class App {
   constructor() {
     effect(() => {
       const lang = this.i18n.currentLang();
-      document.documentElement.lang = lang;
+      document.documentElement.lang = lang!;
       document.title = this.i18n.t('pageTitle') as string;
     });
   }

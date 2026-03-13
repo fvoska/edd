@@ -1,9 +1,13 @@
+:host {
+  user-select: none;
+}
+
 .lang-picker {
   display: flex;
   justify-content: center;
   align-items: center;
   gap: 6px;
-  margin-bottom: 18px;
+  margin-bottom: 0;
 }
 
 .lang-btn {

@@ -1,3 +1,7 @@
+:host {
+  user-select: none;
+}
+
 .share-wrapper {
   position: relative;
   display: inline-flex;

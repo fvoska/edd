@@ -1,21 +1,19 @@
-import { Component, ChangeDetectionStrategy, inject } from '@angular/core';
-import { I18n } from '../../services/i18n';
-import { Translations } from '../../i18n/translations';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 
 interface LegendItem {
-  label: keyof Translations;
+  label: string;
   cssClass: string;
 }
 
 @Component({
   selector: 'app-legend',
+  imports: [TranslocoPipe],
   templateUrl: './legend.html',
   styleUrl: './legend.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Legend {
-  protected readonly i18n = inject(I18n);
-
   protected readonly items: LegendItem[] = [
     { label: 'passed', cssClass: 'swatch-passed' },
     { label: 'today', cssClass: 'swatch-today' },

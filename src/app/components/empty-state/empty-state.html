@@ -1,10 +1,10 @@
 <section class="empty-state" role="main" aria-label="Welcome">
   <div class="empty-icon" aria-hidden="true">&#x1F331;</div>
-  <h2 [innerHTML]="i18n.t('emptyHeading')"></h2>
-  <p class="empty-hint">{{ i18n.t('emptyHint') }}</p>
+  <h2 [innerHTML]="'emptyHeading' | transloco"></h2>
+  <p class="empty-hint">{{ 'emptyHint' | transloco }}</p>
 
   <div class="empty-date-picker">
-    <label for="empty-edd">{{ i18n.t('estDueDate') }}</label>
+    <label for="empty-edd">{{ 'estDueDate' | transloco }}</label>
     <input
       id="empty-edd"
       type="date"
@@ -12,5 +12,5 @@
       aria-label="Estimated due date" />
   </div>
 
-  <p class="empty-disclaimer">{{ i18n.t('disclaimer') }}</p>
+  <p class="empty-disclaimer">{{ 'disclaimer' | transloco }}</p>
 </section>

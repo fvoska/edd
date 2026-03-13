@@ -1,0 +1,154 @@
+{
+  "subtitle": "Procijenjeni Termin Poroda",
+  "heading": "Kada će <em>stići</em>?",
+  "headerNote": "Prilagodite termin poroda i kliničke čimbenike kako biste personalizirali distribuciju vjerojatnosti.",
+  "dueDate": "Termin poroda",
+  "emptyHeading": "Kada vam je <em>termin poroda</em>?",
+  "emptyHint": "Unesite procijenjeni termin poroda za prikaz personaliziranog kalendara vjerojatnosti poroda.",
+  "estDueDate": "Procijenjeni termin poroda",
+  "disclaimer": "Samo statistička vizualizacija — nije medicinski savjet.",
+  "clinicalFactors": "Klinički Čimbenici",
+  "sliderHint": "Svaki klizač ažurira kalendar uživo",
+  "resetTitle": "Vrati na zadano",
+  "panelShow": "Prikaži ▾",
+  "panelHide": "Sakrij ▴",
+  "peakDay": "Najvjerojatniji dan",
+  "expectedDay": "Očekivani dan",
+  "window50": "50% prozor",
+  "shiftBaseline": "Pomak od baznog",
+  "baseDist": "Bazna distribucija",
+  "stillPregnant": "Još trudna od",
+  "cutoffHintOff": "Uključite za nuliranje prošlih dana i preraspodjelu vjerojatnosti. Kliknite bilo koji dan za promjenu.",
+  "cutoffHintOn": "Nulirano do kraja {date}. Kliknite bilo koji dan za promjenu.",
+  "cutoffHintOffAlt": "Uključite za ponovni izračun s obzirom da još nije rodila.",
+  "passed": "Prošlo",
+  "today": "Danas",
+  "dueDateLegend": "Termin poroda",
+  "howCalcWorks": "Kako izračun funkcionira",
+  "explainerIntro": "Kalendar modelira vjerojatnost da se porod dogodi određenog dana, koristeći <strong>modificiranu asimetričnu Gaussovu distribuciju</strong> centriranu na vaš termin poroda — zatim je prilagođava na temelju kliničkih čimbenika koje konfigurirate.",
+  "step1": "<strong>Bazna krivulja.</strong> Zvonolika krivulja centrirana je 3 dana prije termina (jer spontani porod rijetko čeka točan termin). Lijevi rep (rani porod) namjerno je širi od desnog — rizik prijevremenog poroda je asimetričan. Čvrsti limiti primijenjeni su ispod 37. i iznad 41. tjedna i 6 dana.",
+  "step2": "<strong>Pomaci čimbenika.</strong> Svaki klinički čimbenik doprinosi <em>pomaku srednje vrijednosti</em> (pomicanje vrha ranije ili kasnije) i <em>pomaku širine</em> (širenje ili sužavanje krivulje). Ovi se zbrajaju preko svih aktivnih čimbenika i primjenjuju na baznu krivulju.",
+  "step3": "<strong>Smanjenje nakon 41. tj.</strong> Vjerojatnost eksponencijalno opada nakon 41. tj. 0 d kako bi odrazila rastuću kliničku vjerojatnost indukcije poroda.",
+  "step4": "<strong>Normalizacija.</strong> Sve dnevne vrijednosti skalirane su tako da ukupna vjerojatnost kroz cijeli prozor poroda iznosi 100%.",
+  "step5": "<strong>Uvjetni način.</strong> Kada je \"Još trudna od\" aktivno, svi dani do granične točke se nuliraju, a preostale vjerojatnosti se renormaliziraju — jednostavna primjena Bayesovog teorema.",
+  "explainerNote": "Veličine čimbenika kalibrirane su prema objavljenim omjerima izgleda i pomacima srednje gestacijske dobi iz recenziranih studija (citirane u detaljnom panelu svakog čimbenika). Model je namjerno pojednostavljen — obuhvaća smjer i grubu veličinu svakog čimbenika rizika, ali ne modelira interakcijske efekte između čimbenika i ne smije se koristiti kao klinički alat.",
+  "shareView": "Podijeli ovaj prikaz",
+  "linkCopied": "Link kopiran!",
+  "copyStats": "Kopiraj statistiku",
+  "statsCopied": "Kopirano!",
+  "wellbeingReminder": "<strong>Nježan podsjetnik</strong> — ovo je statistička slika, ne predviđanje. Većina beba dolazi u svoje vrijeme i ne postoji \"pravi\" dan. Molimo ne koristite ovaj alat za postavljanje očekivanja i pokušajte ne osjećati pritisak ili razočaranje ako se stvari odvijaju drugačije. Čekanje je teško, i to je potpuno normalno.",
+  "wellbeingResources": "Ako vas neizvjesnost previše opterećuje, ovi resursi mogu pomoći:",
+  "disclaimerFull": "Samo statistička vizualizacija — nije medicinski savjet. Uvijek slijedite smjernice svoje primalje ili ginekologa.",
+  "monthNames": [
+    "Siječanj",
+    "Veljača",
+    "Ožujak",
+    "Travanj",
+    "Svibanj",
+    "Lipanj",
+    "Srpanj",
+    "Kolovoz",
+    "Rujan",
+    "Listopad",
+    "Studeni",
+    "Prosinac"
+  ],
+  "dayNames": [
+    "Nedjelja",
+    "Ponedjeljak",
+    "Utorak",
+    "Srijeda",
+    "Četvrtak",
+    "Petak",
+    "Subota"
+  ],
+  "weekdaysShort": [
+    "Pon",
+    "Uto",
+    "Sri",
+    "Čet",
+    "Pet",
+    "Sub",
+    "Ned"
+  ],
+  "dueDate40w": "40tj 0d — Termin ✦",
+  "cutoffDay": "Granični dan",
+  "alreadyPassed": "Već prošlo",
+  "probability": "vjerojatnost",
+  "clickSetCutoff": "Kliknite za postavljanje granice",
+  "yes": "Da",
+  "no": "Ne",
+  "evidenceRef": "Dokazi i reference",
+  "factorNames": {
+    "parity": "Broj trudnoće",
+    "cervixLength": "Duljina cerviksa",
+    "prevPTB": "Prethodni prijevremeni porod (<37tj)",
+    "prevGestAge": "Gestacijska dob prethodnog poroda",
+    "maternalAge": "Dob majke",
+    "smoking": "Pušenje tijekom trudnoće",
+    "gdm": "Gestacijski dijabetes (GDM)",
+    "progesterone": "Vaginalni progesteron",
+    "stressLevel": "Visoki psihosocijalni stres"
+  },
+  "badgeLabels": {
+    "baseline": "bazno",
+    "earlier": "~{n}d ranije",
+    "highRisk": "visoki rizik",
+    "short": "kratki",
+    "belowAvg": "ispod prosjeka",
+    "normal": "normalno",
+    "risk25": "2.5× rizik",
+    "noHistory": "bez povijesti",
+    "na": "n/p",
+    "veryEarly": "vrlo rano",
+    "early": "rano",
+    "latePreterm": "kasni prematurni",
+    "term": "termin",
+    "ama40": "AMA ≥40",
+    "ama": "AMA",
+    "teen": "tinejdžer",
+    "or14": "OR ~1.4",
+    "none": "ništa",
+    "induction38w": "indukcija ~38tj",
+    "rr062": "RR 0.62 PTB",
+    "notUsed": "ne koristi se",
+    "or13": "OR ~1.3",
+    "notElevated": "nije povišeno"
+  },
+  "sliderLabels": {
+    "parity": [
+      "1.",
+      "2.",
+      "3.",
+      "4.+"
+    ]
+  },
+  "displayFns": {
+    "parity": [
+      "1.",
+      "2.",
+      "3.",
+      "4.+"
+    ]
+  },
+  "wellbeingLinks": [
+    {
+      "href": "https://www.nct.org.uk/pregnancy/worries-and-discomforts/common-concerns/overdue-baby-feelings-and-emotions",
+      "text": "NCT — Emocionalno suočavanje s prekoračenjem termina"
+    },
+    {
+      "href": "https://www.pregnancybirthbaby.org.au/mental-health-in-late-pregnancy",
+      "text": "Mentalno zdravlje u kasnoj trudnoći"
+    },
+    {
+      "href": "https://www.mind.org.uk/information-support/tips-for-everyday-living/mindfulness/mindfulness-exercises-tips/",
+      "text": "Mind — Vježbe svjesnosti za anksioznost"
+    },
+    {
+      "href": "https://www.pandasfoundation.org.uk",
+      "text": "PANDAS Foundation — Podrška za perinatalno mentalno zdravlje"
+    }
+  ],
+  "pageTitle": "Kalendar Vjerojatnosti Poroda",
+  "weekLabel": "tj"
+}

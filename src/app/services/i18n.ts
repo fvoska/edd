@@ -1,76 +1,62 @@
-import { Injectable, signal, computed } from '@angular/core';
-import { TRANSLATIONS, Translations } from '../i18n/translations';
+import { Injectable, inject } from '@angular/core';
+import { TranslocoService } from '@jsverse/transloco';
+import { toSignal } from '@angular/core/rxjs-interop';
 
 @Injectable({
   providedIn: 'root',
 })
 export class I18n {
-  readonly currentLang = signal(this.detectLang());
+  private readonly transloco = inject(TranslocoService);
 
-  readonly translations = computed<Translations>(
-    () => TRANSLATIONS[this.currentLang()] ?? TRANSLATIONS['en']
-  );
+  readonly currentLang = toSignal(this.transloco.langChanges$, {
+    initialValue: this.transloco.getActiveLang(),
+  });
 
-  t(key: keyof Translations): any {
-    const trans = this.translations();
-    return (trans as any)[key] ?? (TRANSLATIONS['en'] as any)[key] ?? key;
+  private readonly translation = toSignal(this.transloco.selectTranslation(), {
+    initialValue: {} as Record<string, any>,
+  });
+
+  t(key: string): any {
+    const map = this.translation();
+    return map[key] ?? key;
   }
 
   setLang(lang: string): void {
-    if (!TRANSLATIONS[lang]) return;
-    this.currentLang.set(lang);
+    this.transloco.setActiveLang(lang);
     try {
       localStorage.setItem('birthCalendar_lang', lang);
-    } catch (e) {
+    } catch {
       // localStorage unavailable
     }
-  }
-
-  detectLang(): string {
-    // Check localStorage first
-    try {
-      const saved = localStorage.getItem('birthCalendar_lang');
-      if (saved && TRANSLATIONS[saved]) return saved;
-    } catch (e) {
-      // localStorage unavailable
-    }
-    // Check browser/OS language
-    const langs = navigator.languages || [navigator.language || 'en'];
-    for (const tag of langs) {
-      const code = tag.toLowerCase().split('-')[0];
-      if (TRANSLATIONS[code]) return code;
-      // Map regional variants
-      if (code === 'bs') return 'hr'; // Bosnian -> Croatian (very close)
-    }
-    return 'en';
   }
 
   translateBadge(factorId: string, value: any, state: Record<string, number | boolean>): string {
     const bl = this.t('badgeLabels');
+    if (!bl || typeof bl === 'string') return '';
     switch (factorId) {
       case 'parity':
         if (value > 1) {
           const n = [3, 4, 4.5][Math.round(value) - 2]?.toFixed(0) || '4';
-          return bl.earlier.replace('{n}', n);
+          return bl['earlier'].replace('{n}', n);
         }
-        return bl.baseline;
+        return bl['baseline'];
       case 'cervixLength':
-        return value < 15 ? bl.highRisk : value < 25 ? bl.short : value < 35 ? bl.belowAvg : bl.normal;
+        return value < 15 ? bl['highRisk'] : value < 25 ? bl['short'] : value < 35 ? bl['belowAvg'] : bl['normal'];
       case 'prevPTB':
-        return value ? bl.risk25 : bl.noHistory;
+        return value ? bl['risk25'] : bl['noHistory'];
       case 'prevGestAge':
-        if (!state['prevPTB']) return bl.na;
-        return value < 28 ? bl.veryEarly : value < 34 ? bl.early : value < 37 ? bl.latePreterm : bl.term;
+        if (!state['prevPTB']) return bl['na'];
+        return value < 28 ? bl['veryEarly'] : value < 34 ? bl['early'] : value < 37 ? bl['latePreterm'] : bl['term'];
       case 'maternalAge':
-        return value >= 40 ? bl.ama40 : value >= 35 ? bl.ama : value < 18 ? bl.teen : bl.normal;
+        return value >= 40 ? bl['ama40'] : value >= 35 ? bl['ama'] : value < 18 ? bl['teen'] : bl['normal'];
       case 'smoking':
-        return value ? bl.or14 : bl.none;
+        return value ? bl['or14'] : bl['none'];
       case 'gdm':
-        return value ? bl.induction38w : bl.none;
+        return value ? bl['induction38w'] : bl['none'];
       case 'progesterone':
-        return value ? bl.rr062 : bl.notUsed;
+        return value ? bl['rr062'] : bl['notUsed'];
       case 'stressLevel':
-        return value ? bl.or13 : bl.notElevated;
+        return value ? bl['or13'] : bl['notElevated'];
       default:
         return '';
     }

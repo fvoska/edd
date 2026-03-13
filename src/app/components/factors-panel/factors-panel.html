@@ -9,7 +9,7 @@
     (keydown.space)="togglePanel(); $event.preventDefault()">
     <div class="panel-header-left">
       <h2 class="panel-title">{{ panelTitle() }}</h2>
-      <span class="panel-subtitle">{{ panelSubtitle() }}</span>
+      <span class="panel-subtitle">{{ 'sliderHint' | transloco }}</span>
     </div>
     <div class="panel-header-right">
       <button

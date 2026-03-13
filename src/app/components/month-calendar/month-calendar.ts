@@ -109,7 +109,7 @@ export class MonthCalendar {
           date.getDate() === cutoff.getDate()
         : false;
 
-      const isClickable = conditionalMode && !isZeroed && probability > 0.0001;
+      const isClickable = conditionalMode;
 
       const cellIndex = offset + d - 1;
       const animationDelay = `${cellIndex * 15}ms`;

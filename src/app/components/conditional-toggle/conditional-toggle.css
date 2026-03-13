@@ -1,3 +1,7 @@
+:host {
+  user-select: none;
+}
+
 .toggle-bar {
   display: flex;
   align-items: center;

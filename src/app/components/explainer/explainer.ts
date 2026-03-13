@@ -1,8 +1,9 @@
-import { Component, ChangeDetectionStrategy, inject, signal } from '@angular/core';
-import { I18n } from '../../services/i18n';
+import { Component, ChangeDetectionStrategy, signal } from '@angular/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 
 @Component({
   selector: 'app-explainer',
+  imports: [TranslocoPipe],
   templateUrl: './explainer.html',
   styleUrl: './explainer.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -11,7 +12,6 @@ import { I18n } from '../../services/i18n';
   },
 })
 export class Explainer {
-  protected readonly i18n = inject(I18n);
   protected readonly isOpen = signal(false);
 
   protected toggle(): void {

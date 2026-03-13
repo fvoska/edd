@@ -25,6 +25,7 @@ export class State {
   constructor() {
     this.loadState();
     this.applyUrlParams();
+    this.syncUrlFromState();
   }
 
   setEdd(date: Date | null): void {
@@ -60,12 +61,7 @@ export class State {
     } catch (e) {
       // localStorage unavailable
     }
-    // Keep URL hash in sync
-    const edd = this.edd();
-    if (edd) {
-      const encoded = this.encodeStateToUrl();
-      history.replaceState(null, '', '#s=' + encoded);
-    }
+    this.syncUrlFromState();
   }
 
   loadState(): void {
@@ -168,6 +164,14 @@ export class State {
     const match = hash.match(/(?:^|[?&])s=([^&]+)/);
     const encoded = match ? match[1] : hash;
     return this.decodeStateFromUrl(encoded);
+  }
+
+  private syncUrlFromState(): void {
+    const edd = this.edd();
+    if (edd) {
+      const encoded = this.encodeStateToUrl();
+      history.replaceState(null, '', '#s=' + encoded);
+    }
   }
 
   private buildDefaults(): Record<string, number | boolean> {

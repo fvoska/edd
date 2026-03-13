@@ -1,5 +1,6 @@
 :host {
   display: block;
+  user-select: none;
 }
 
 :host(.disabled) {
@@ -181,6 +182,7 @@
   line-height: 1.6;
   color: var(--deep, #3d2b30);
   animation: slideDown 0.25s ease;
+  user-select: text;
 }
 
 @keyframes slideDown {

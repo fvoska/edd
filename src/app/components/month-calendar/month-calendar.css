@@ -1,3 +1,7 @@
+:host {
+  user-select: none;
+}
+
 .month-block {
   animation: fadeUp 0.4s ease both;
 }

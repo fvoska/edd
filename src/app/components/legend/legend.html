@@ -2,7 +2,7 @@
   @for (item of items; track item.cssClass) {
     <div class="legend-item" role="listitem">
       <span class="swatch" [class]="item.cssClass" aria-hidden="true"></span>
-      <span class="legend-label">{{ i18n.t(item.label) }}</span>
+      <span class="legend-label">{{ item.label | transloco }}</span>
     </div>
   }
   @for (tier of tiers; track tier.cssClass) {

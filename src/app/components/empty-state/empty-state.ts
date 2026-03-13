@@ -1,15 +1,14 @@
 import { Component, ChangeDetectionStrategy, inject, output } from '@angular/core';
-import { I18n } from '../../services/i18n';
+import { TranslocoPipe } from '@jsverse/transloco';
 
 @Component({
   selector: 'app-empty-state',
+  imports: [TranslocoPipe],
   templateUrl: './empty-state.html',
   styleUrl: './empty-state.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class EmptyState {
-  protected readonly i18n = inject(I18n);
-
   readonly eddSelected = output<Date>();
 
   protected onEddChange(event: Event): void {

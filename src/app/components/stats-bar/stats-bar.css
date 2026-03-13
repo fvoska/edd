@@ -1,3 +1,8 @@
+.stats-wrapper {
+  position: relative;
+  margin-bottom: 16px;
+}
+
 .stats-bar {
   display: flex;
   flex-wrap: wrap;
@@ -5,7 +10,6 @@
   background: var(--pale, #faeadf);
   border-radius: 14px;
   overflow: hidden;
-  margin-bottom: 16px;
 }
 
 .stat-card {
@@ -26,6 +30,7 @@
   text-transform: uppercase;
   letter-spacing: 0.5px;
   white-space: nowrap;
+  user-select: none;
 }
 
 .stat-value {
@@ -38,4 +43,54 @@
 
 .stat-value--small {
   font-size: 14px;
+}
+
+.copy-stats-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  margin: 8px auto 0;
+  background: none;
+  border: 1px solid var(--blush, #f2c4b0);
+  border-radius: 999px;
+  padding: 5px 14px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--mauve, #8e6c72);
+  cursor: pointer;
+  transition: all 0.2s;
+  user-select: none;
+}
+
+.copy-stats-btn:hover {
+  background: var(--pale, #faeadf);
+  color: var(--rose, #d4826a);
+  border-color: var(--rose, #d4826a);
+}
+
+.copy-stats-btn:active {
+  transform: scale(0.97);
+}
+
+.copy-stats-btn svg {
+  flex-shrink: 0;
+}
+
+.copy-toast {
+  text-align: center;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--sage, #a8b5a0);
+  margin-top: 6px;
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: opacity 0.25s, transform 0.25s;
+  pointer-events: none;
+}
+
+.copy-toast.visible {
+  opacity: 1;
+  transform: translateY(0);
 }

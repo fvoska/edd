@@ -61,6 +61,38 @@ body::after {
   }
 }
 
+a {
+  color: var(--rose);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+a:hover {
+  color: var(--deep);
+  text-decoration: underline;
+}
+
+a:visited {
+  color: var(--mauve);
+}
+
+a:visited:hover {
+  color: var(--deep);
+}
+
+/* Reference lists in factor detail innerHTML */
+.factor-detail .ref {
+  margin: 8px 0 0;
+  padding-left: 18px;
+  list-style: disc;
+}
+
+.factor-detail .ref li {
+  margin-bottom: 3px;
+  color: var(--mauve);
+  font-size: 11px;
+}
+
 @keyframes fadeDown {
   from { opacity: 0; transform: translateY(-18px); }
   to { opacity: 1; transform: translateY(0); }

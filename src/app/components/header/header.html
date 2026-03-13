@@ -1,10 +1,10 @@
 <header class="header" role="banner">
-  <p class="subtitle">{{ i18n.t('subtitle') }}</p>
-  <h1 [innerHTML]="i18n.t('heading')"></h1>
-  <p class="header-note">{{ i18n.t('headerNote') }}</p>
+  <p class="subtitle">{{ 'subtitle' | transloco }}</p>
+  <h1 [innerHTML]="'heading' | transloco"></h1>
+  <p class="header-note">{{ 'headerNote' | transloco }}</p>
 
   <div class="due-date-picker" role="group" aria-label="Due date selection">
-    <label for="header-edd">{{ i18n.t('dueDate') }}</label>
+    <label for="header-edd">{{ 'dueDate' | transloco }}</label>
     <input
       id="header-edd"
       type="date"

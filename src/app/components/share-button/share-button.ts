@@ -1,14 +1,14 @@
-import { Component, ChangeDetectionStrategy, inject, signal } from '@angular/core';
-import { I18n } from '../../services/i18n';
+import { Component, ChangeDetectionStrategy, signal } from '@angular/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 
 @Component({
   selector: 'app-share-button',
+  imports: [TranslocoPipe],
   templateUrl: './share-button.html',
   styleUrl: './share-button.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ShareButton {
-  protected readonly i18n = inject(I18n);
   protected readonly showToast = signal(false);
 
   protected async onClick(): Promise<void> {

@@ -1,10 +1,12 @@
 import { Component, ChangeDetectionStrategy, inject, computed } from '@angular/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { I18n } from '../../services/i18n';
 import { State } from '../../services/state';
 import { Probability } from '../../services/probability';
 
 @Component({
   selector: 'app-conditional-toggle',
+  imports: [TranslocoPipe],
   templateUrl: './conditional-toggle.html',
   styleUrl: './conditional-toggle.css',
   changeDetection: ChangeDetectionStrategy.OnPush,

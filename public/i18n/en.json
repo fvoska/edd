@@ -1,0 +1,154 @@
+{
+  "subtitle": "Estimated Birth Window",
+  "heading": "When will she <em>arrive</em>?",
+  "headerNote": "Adjust the due date and clinical factors to personalise the probability distribution.",
+  "dueDate": "Due date",
+  "emptyHeading": "When is your <em>due date</em>?",
+  "emptyHint": "Enter your estimated due date to see a personalised birth probability calendar.",
+  "estDueDate": "Estimated due date",
+  "disclaimer": "Statistical visualisation only — not medical advice.",
+  "clinicalFactors": "Clinical Factors",
+  "sliderHint": "Each slider updates the calendar live",
+  "resetTitle": "Reset to defaults",
+  "panelShow": "Show ▾",
+  "panelHide": "Hide ▴",
+  "peakDay": "Peak day",
+  "expectedDay": "Expected day",
+  "window50": "50% window",
+  "shiftBaseline": "Shift vs baseline",
+  "baseDist": "Base distribution",
+  "stillPregnant": "Still pregnant as of",
+  "cutoffHintOff": "Toggle on to zero out past days and redistribute probability. Click any day to change the cutoff.",
+  "cutoffHintOn": "Zeroed through end of {date}. Click any day to change.",
+  "cutoffHintOffAlt": "Toggle on to recalculate given she hasn't given birth yet.",
+  "passed": "Passed",
+  "today": "Today",
+  "dueDateLegend": "Due date",
+  "howCalcWorks": "How the calculation works",
+  "explainerIntro": "The calendar models the probability that birth occurs on each specific day, using a <strong>modified asymmetric Gaussian distribution</strong> centred on your due date — then adjusting it based on the clinical factors you configure.",
+  "step1": "<strong>Baseline curve.</strong> A bell curve is centred 3 days before the EDD (reflecting that spontaneous labour rarely waits for the exact due date). The left tail (early birth) is intentionally wider than the right — preterm risk is asymmetric. Hard cutoffs are applied below 37w and beyond 41w 6d.",
+  "step2": "<strong>Factor shifts.</strong> Each clinical factor contributes a <em>mean shift</em> (moving the peak earlier or later) and a <em>spread shift</em> (widening or narrowing the curve). These are summed across all active factors and applied to the baseline.",
+  "step3": "<strong>Taper after 41w.</strong> Probability decays exponentially beyond 41w 0d to reflect the increasing clinical likelihood of induction as post-dates risk rises.",
+  "step4": "<strong>Normalisation.</strong> All per-day values are scaled so that the total probability across the entire birth window sums to 100%.",
+  "step5": "<strong>Conditional mode.</strong> When \"Still pregnant as of\" is active, any day on or before the cutoff is zeroed out, and the remaining probabilities are renormalised — a simple application of Bayes' theorem.",
+  "explainerNote": "Factor magnitudes are calibrated to published odds ratios and mean gestational age shifts from peer-reviewed studies (cited in each factor's detail panel). The model is a deliberate simplification — it captures the direction and rough magnitude of each risk factor, but does not model interaction effects between factors, and should not be used as a clinical tool.",
+  "shareView": "Share this view",
+  "linkCopied": "Link copied!",
+  "copyStats": "Copy stats",
+  "statsCopied": "Copied!",
+  "wellbeingReminder": "<strong>A gentle reminder</strong> — this is a statistical picture, not a prediction. Most babies arrive in their own time, and there is no \"right\" day. Please don't use this tool to set expectations, and try not to feel pressure or disappointment if things unfold differently. The waiting is hard, and that's completely normal.",
+  "wellbeingResources": "If the uncertainty feels overwhelming, these resources may help:",
+  "disclaimerFull": "Statistical visualisation only — not medical advice. Always follow the guidance of your midwife or OB/GYN.",
+  "monthNames": [
+    "January",
+    "February",
+    "March",
+    "April",
+    "May",
+    "June",
+    "July",
+    "August",
+    "September",
+    "October",
+    "November",
+    "December"
+  ],
+  "dayNames": [
+    "Sunday",
+    "Monday",
+    "Tuesday",
+    "Wednesday",
+    "Thursday",
+    "Friday",
+    "Saturday"
+  ],
+  "weekdaysShort": [
+    "Mon",
+    "Tue",
+    "Wed",
+    "Thu",
+    "Fri",
+    "Sat",
+    "Sun"
+  ],
+  "dueDate40w": "40w 0d — Due Date ✦",
+  "cutoffDay": "Cutoff day",
+  "alreadyPassed": "Already passed",
+  "probability": "probability",
+  "clickSetCutoff": "Click to set cutoff",
+  "yes": "Yes",
+  "no": "No",
+  "evidenceRef": "Evidence & references",
+  "factorNames": {
+    "parity": "Pregnancy number",
+    "cervixLength": "Cervical length",
+    "prevPTB": "Prior preterm birth (<37w)",
+    "prevGestAge": "Gestational age at prior birth",
+    "maternalAge": "Maternal age",
+    "smoking": "Smoking during pregnancy",
+    "gdm": "Gestational diabetes (GDM)",
+    "progesterone": "Vaginal progesterone treatment",
+    "stressLevel": "High psychosocial stress"
+  },
+  "badgeLabels": {
+    "baseline": "baseline",
+    "earlier": "~{n}d earlier",
+    "highRisk": "high risk",
+    "short": "short",
+    "belowAvg": "below avg",
+    "normal": "normal",
+    "risk25": "2.5× risk",
+    "noHistory": "no history",
+    "na": "n/a",
+    "veryEarly": "very early",
+    "early": "early",
+    "latePreterm": "late preterm",
+    "term": "term",
+    "ama40": "AMA ≥40",
+    "ama": "AMA",
+    "teen": "teen",
+    "or14": "OR ~1.4",
+    "none": "none",
+    "induction38w": "induction ~38w",
+    "rr062": "RR 0.62 PTB",
+    "notUsed": "not used",
+    "or13": "OR ~1.3",
+    "notElevated": "not elevated"
+  },
+  "sliderLabels": {
+    "parity": [
+      "1st",
+      "2nd",
+      "3rd",
+      "4+"
+    ]
+  },
+  "displayFns": {
+    "parity": [
+      "1st",
+      "2nd",
+      "3rd",
+      "4th+"
+    ]
+  },
+  "wellbeingLinks": [
+    {
+      "href": "https://www.nct.org.uk/pregnancy/worries-and-discomforts/common-concerns/overdue-baby-feelings-and-emotions",
+      "text": "NCT — Coping emotionally when you go overdue"
+    },
+    {
+      "href": "https://www.pregnancybirthbaby.org.au/mental-health-in-late-pregnancy",
+      "text": "Pregnancy Birth & Baby — Mental health in late pregnancy"
+    },
+    {
+      "href": "https://www.mind.org.uk/information-support/tips-for-everyday-living/mindfulness/mindfulness-exercises-tips/",
+      "text": "Mind — Mindfulness exercises for anxiety"
+    },
+    {
+      "href": "https://www.pandasfoundation.org.uk",
+      "text": "PANDAS Foundation — Perinatal mental health support"
+    }
+  ],
+  "pageTitle": "Birth Probability Calendar",
+  "weekLabel": "w"
+}

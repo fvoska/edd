@@ -1,3 +1,7 @@
+:host {
+  user-select: none;
+}
+
 .legend {
   display: flex;
   flex-wrap: wrap;
@@ -64,5 +68,5 @@
 }
 
 .swatch-tier-peak {
-  background: #b8624a;
+  background: var(--deep, #3d2b30);
 }

@@ -47,6 +47,7 @@
 }
 
 .panel-reset-btn {
+  flex-shrink: 0;
   width: 28px;
   height: 28px;
   border-radius: 50%;
@@ -78,6 +79,7 @@
   cursor: pointer;
   font-family: inherit;
   font-weight: 500;
+  white-space: nowrap;
   transition: all 0.2s;
 }
 
