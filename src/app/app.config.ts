@@ -7,15 +7,25 @@ import { routes } from './app.routes';
 import { TranslocoHttpLoader } from './i18n/transloco-loader';
 import { provideServiceWorker } from '@angular/service-worker';
 
+const AVAILABLE_LANGS = ['en', 'hr', 'sr', 'sl'];
+
 function detectLang(): string {
+  // 1. Check URL hash for language param (highest priority — shared links)
+  try {
+    const hash = window.location.hash.slice(1);
+    const match = hash.match(/(?:^|&)l=([^&]+)/);
+    if (match && AVAILABLE_LANGS.includes(match[1])) return match[1];
+  } catch {}
+  // 2. Check localStorage
   try {
     const saved = localStorage.getItem('birthCalendar_lang');
-    if (saved && ['en', 'hr', 'sr', 'sl'].includes(saved)) return saved;
+    if (saved && AVAILABLE_LANGS.includes(saved)) return saved;
   } catch {}
+  // 3. Browser language preference
   const langs = navigator.languages || [navigator.language || 'en'];
   for (const tag of langs) {
     const code = tag.toLowerCase().split('-')[0];
-    if (['en', 'hr', 'sr', 'sl'].includes(code)) return code;
+    if (AVAILABLE_LANGS.includes(code)) return code;
     if (code === 'bs') return 'hr';
   }
   return 'en';

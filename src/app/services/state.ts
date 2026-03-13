@@ -290,10 +290,17 @@ export class State {
   }
 
   private syncUrlFromState(): void {
+    const hash = window.location.hash.slice(1);
+    const langMatch = hash.match(/(?:^|&)(l=[^&]+)/);
+    const langParam = langMatch ? langMatch[1] : null;
+
     const edd = this.edd();
     if (edd) {
       const encoded = this.encodeStateToUrl();
-      history.replaceState(null, '', '#s=' + encoded);
+      const parts = langParam ? [langParam, 's=' + encoded] : ['s=' + encoded];
+      history.replaceState(null, '', '#' + parts.join('&'));
+    } else if (langParam) {
+      history.replaceState(null, '', '#' + langParam);
     }
   }
 

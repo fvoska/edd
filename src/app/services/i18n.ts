@@ -16,6 +16,15 @@ export class I18n {
     initialValue: {} as Record<string, any>,
   });
 
+  constructor() {
+    const lang = this.transloco.getActiveLang();
+    // Persist URL language to localStorage (for when opening a shared link)
+    try {
+      localStorage.setItem('birthCalendar_lang', lang);
+    } catch {}
+    this.syncLangToUrl(lang);
+  }
+
   t(key: string): any {
     const map = this.translation();
     return map[key] ?? key;
@@ -28,6 +37,14 @@ export class I18n {
     } catch {
       // localStorage unavailable
     }
+    this.syncLangToUrl(lang);
+  }
+
+  syncLangToUrl(lang: string): void {
+    const hash = window.location.hash.slice(1);
+    const params = hash.split('&').filter(p => p && !p.startsWith('l='));
+    params.unshift('l=' + lang);
+    history.replaceState(null, '', '#' + params.join('&'));
   }
 
   private bl(key: string): string {
