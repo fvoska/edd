@@ -2453,7 +2453,7 @@ function activateApp() {
   const list = document.getElementById('factorsList');
   const btn  = document.getElementById('panelToggleBtn');
   list.classList.add('panel-open');
-  btn.textContent = 'Hide ▴';
+  btn.textContent = t('panelHide');
   render();
   saveState();
 }
@@ -2475,16 +2475,6 @@ document.getElementById('eddInputEmpty').addEventListener('change', function() {
   EDD = parsed;
   activateApp();
 });
-
-// ── Init ─────────────────────────────────────────────────────────────────────
-applyI18n();
-if (EDD) {
-  // EDD was set from localStorage or URL params
-  activateApp();
-} else {
-  // Show empty state
-  document.body.classList.add('needs-edd');
-}
 
 // ── URL encoding ────────────────────────────────────────────────────────────
 // Format: base64( "v1:" + comma-joined values in FACTORS order )
@@ -2559,6 +2549,16 @@ function applyUrlParams() {
   const match = hash.match(/(?:^|[?&])s=([^&]+)/);
   const encoded = match ? match[1] : hash;
   return decodeStateFromUrl(encoded);
+}
+
+// ── Init ─────────────────────────────────────────────────────────────────────
+applyI18n();
+if (EDD) {
+  // EDD was set from localStorage or URL params
+  activateApp();
+} else {
+  // Show empty state
+  document.body.classList.add('needs-edd');
 }
 
 // ── Share button ─────────────────────────────────────────────────────────────
