@@ -45,6 +45,9 @@ __screenshots__/
 # Screenshots (root-level from Playwright)
 /*.png
 
+# Claude Code
+.claude/worktrees/
+
 # System files
 .DS_Store
 Thumbs.db
