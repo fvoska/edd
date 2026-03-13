@@ -43,12 +43,12 @@ export class State {
     if (on) {
       this.cutoffDate.set(new Date(this.today));
     }
-    this.syncUrlFromState();
+    this.saveState();
   }
 
   setCutoffDate(date: Date): void {
     this.cutoffDate.set(date);
-    this.syncUrlFromState();
+    this.saveState();
   }
 
   saveState(): void {
@@ -58,6 +58,10 @@ export class State {
       const toSave: Record<string, any> = { ...values };
       if (edd) {
         toSave['__edd'] = this.eddToISO(edd);
+      }
+      if (this.conditionalMode()) {
+        toSave['__cond'] = true;
+        toSave['__cutoff'] = this.eddToISO(this.cutoffDate());
       }
       localStorage.setItem(LS_KEY, JSON.stringify(toSave));
     } catch (e) {
@@ -84,6 +88,13 @@ export class State {
         if (saved['__edd']) {
           const parsed = this.isoToEDD(saved['__edd']);
           if (parsed) this.edd.set(parsed);
+        }
+        if (saved['__cond']) {
+          this.conditionalMode.set(true);
+          if (saved['__cutoff']) {
+            const parsed = this.isoToEDD(saved['__cutoff']);
+            if (parsed) this.cutoffDate.set(parsed);
+          }
         }
       }
     } catch (e) {
@@ -187,7 +198,11 @@ export class State {
     if (!hash) return false;
     const match = hash.match(/(?:^|[?&])s=([^&]+)/);
     const encoded = match ? match[1] : hash;
-    return this.decodeStateFromUrl(encoded);
+    const applied = this.decodeStateFromUrl(encoded);
+    if (applied) {
+      this.saveState();
+    }
+    return applied;
   }
 
   private syncUrlFromState(): void {
