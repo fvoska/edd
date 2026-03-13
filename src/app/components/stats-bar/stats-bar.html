@@ -1,0 +1,18 @@
+<div class="stats-bar" role="region" aria-label="Statistics summary">
+  <div class="stat-card">
+    <span class="stat-label">{{ i18n.t('peakDay') }}</span>
+    <span class="stat-value">{{ peakDayStr() }}</span>
+  </div>
+  <div class="stat-card">
+    <span class="stat-label">{{ i18n.t('expectedDay') }}</span>
+    <span class="stat-value">{{ expectedDayStr() }}</span>
+  </div>
+  <div class="stat-card">
+    <span class="stat-label">{{ i18n.t('window50') }}</span>
+    <span class="stat-value stat-value--small">{{ windowStr() }}</span>
+  </div>
+  <div class="stat-card">
+    <span class="stat-label">{{ i18n.t('shiftBaseline') }}</span>
+    <span class="stat-value" [style.color]="shiftColor()">{{ shiftStr() }}</span>
+  </div>
+</div>

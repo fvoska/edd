@@ -1,0 +1,29 @@
+<div class="month-block" role="grid" [attr.aria-label]="monthLabel()">
+  <h3 class="month-label">{{ monthLabel() }}</h3>
+
+  <div class="weekdays" role="row">
+    @for (wd of weekdays(); track $index) {
+      <span class="weekday" role="columnheader">{{ wd }}</span>
+    }
+  </div>
+
+  <div class="calendar-grid" role="rowgroup">
+    @for (day of days(); track $index) {
+      @if (day.empty) {
+        <div class="empty-cell" role="gridcell" aria-hidden="true"></div>
+      } @else {
+        <app-day-cell
+          [date]="day.date!"
+          [probability]="day.probability"
+          [isEdd]="day.isEdd"
+          [isToday]="day.isToday"
+          [isZeroed]="day.isZeroed"
+          [isCutoff]="day.isCutoff"
+          [isClickable]="day.isClickable"
+          [animationDelay]="day.animationDelay"
+          (dayClicked)="onDayClicked($event)"
+          role="gridcell" />
+      }
+    }
+  </div>
+</div>

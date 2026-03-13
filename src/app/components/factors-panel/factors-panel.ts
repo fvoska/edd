@@ -1,0 +1,44 @@
+import {
+  Component,
+  ChangeDetectionStrategy,
+  inject,
+  signal,
+  computed,
+} from '@angular/core';
+import { Factors } from '../../services/factors';
+import { I18n } from '../../services/i18n';
+import { State } from '../../services/state';
+import { FactorItem } from '../factor-item/factor-item';
+
+@Component({
+  selector: 'app-factors-panel',
+  imports: [FactorItem],
+  templateUrl: './factors-panel.html',
+  styleUrl: './factors-panel.css',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class FactorsPanel {
+  readonly factorsService = inject(Factors);
+  private readonly i18n = inject(I18n);
+  private readonly state = inject(State);
+
+  readonly isPanelOpen = signal(true);
+
+  readonly panelTitle = computed(() => this.i18n.t('clinicalFactors') as string);
+  readonly panelSubtitle = computed(() => this.i18n.t('sliderHint') as string);
+  readonly resetTitle = computed(() => this.i18n.t('resetTitle') as string);
+  readonly showLabel = computed(() => this.i18n.t('panelShow') as string);
+  readonly hideLabel = computed(() => this.i18n.t('panelHide') as string);
+
+  readonly toggleLabel = computed(() =>
+    this.isPanelOpen() ? this.hideLabel() : this.showLabel()
+  );
+
+  togglePanel(): void {
+    this.isPanelOpen.update(v => !v);
+  }
+
+  onReset(): void {
+    this.state.resetState();
+  }
+}

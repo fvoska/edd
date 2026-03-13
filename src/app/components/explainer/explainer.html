@@ -1,0 +1,41 @@
+<section class="explainer" [attr.aria-expanded]="isOpen()">
+  <button
+    class="explainer-header"
+    (click)="toggle()"
+    [attr.aria-expanded]="isOpen()"
+    aria-controls="explainer-body">
+    <span class="explainer-icon" aria-hidden="true">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="10"/>
+        <line x1="12" y1="16" x2="12" y2="12"/>
+        <line x1="12" y1="8" x2="12.01" y2="8"/>
+      </svg>
+    </span>
+    <span class="explainer-title">{{ i18n.t('howCalcWorks') }}</span>
+    <span class="explainer-chevron" [class.open]="isOpen()" aria-hidden="true">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="6 9 12 15 18 9"/>
+      </svg>
+    </span>
+  </button>
+
+  @if (isOpen()) {
+    <div id="explainer-body" class="explainer-body" role="region">
+      <p class="explainer-intro" [innerHTML]="i18n.t('explainerIntro')"></p>
+
+      <ol class="explainer-steps">
+        <li [innerHTML]="i18n.t('step1')"></li>
+        <li [innerHTML]="i18n.t('step2')"></li>
+        <li [innerHTML]="i18n.t('step3')"></li>
+        <li [innerHTML]="i18n.t('step4')"></li>
+        <li [innerHTML]="i18n.t('step5')"></li>
+      </ol>
+
+      <div class="formula-block" aria-label="Formula">
+        <code>P(day) = G(day; EDD + &Sigma;shifts, &sigma; + &Sigma;&Delta;&sigma;) &times; taper &times; normalize</code>
+      </div>
+
+      <p class="explainer-note" [innerHTML]="i18n.t('explainerNote')"></p>
+    </div>
+  }
+</section>

@@ -1,0 +1,26 @@
+<div class="container">
+  <app-language-picker />
+
+  <app-header />
+
+  @if (!hasEdd()) {
+    <app-empty-state (eddSelected)="onEddSelected($event)" />
+  }
+
+  @if (hasEdd()) {
+    <div class="layout">
+      <app-factors-panel />
+
+      <div class="right-col">
+        <app-stats-bar />
+        <app-conditional-toggle />
+        <app-calendar />
+        <app-legend />
+        <app-explainer />
+        <app-share-button />
+      </div>
+    </div>
+
+    <app-wellbeing />
+  }
+</div>

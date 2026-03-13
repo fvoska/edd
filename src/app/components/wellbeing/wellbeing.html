@@ -1,0 +1,15 @@
+<section class="wellbeing" role="complementary" aria-label="Wellbeing reminder">
+  <div class="wellbeing-icon" aria-hidden="true">&#x1F33F;</div>
+  <p class="wellbeing-reminder" [innerHTML]="i18n.t('wellbeingReminder')"></p>
+  <p class="wellbeing-resources">{{ i18n.t('wellbeingResources') }}</p>
+
+  <ul class="wellbeing-links" role="list">
+    @for (link of links; track link.href) {
+      <li>
+        <a [href]="link.href" target="_blank" rel="noopener noreferrer">{{ link.text }}</a>
+      </li>
+    }
+  </ul>
+
+  <p class="wellbeing-disclaimer">{{ i18n.t('disclaimerFull') }}</p>
+</section>

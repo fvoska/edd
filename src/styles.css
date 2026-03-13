@@ -1,0 +1,77 @@
+:root {
+  --cream: #fdf6ee;
+  --blush: #f2c4b0;
+  --rose: #d4826a;
+  --mauve: #8e6c72;
+  --deep: #3d2b30;
+  --sage: #a8b5a0;
+  --gold: #c9a96e;
+  --pale: #faeadf;
+  --white: #ffffff;
+  --border: rgba(212, 130, 106, 0.12);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  overflow-x: hidden;
+}
+
+body {
+  background: var(--cream);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  color: var(--deep);
+  min-height: 100vh;
+  padding: 40px 20px 80px;
+  position: relative;
+  overflow-x: hidden;
+  max-width: 100%;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  top: -200px;
+  right: -200px;
+  width: 600px;
+  height: 600px;
+  overflow: hidden;
+  background: radial-gradient(circle, rgba(242, 196, 176, 0.22) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  bottom: -150px;
+  left: -150px;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(168, 181, 160, 0.18) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+@media (max-width: 760px) {
+  body {
+    padding: 20px 14px 60px;
+  }
+}
+
+@keyframes fadeDown {
+  from { opacity: 0; transform: translateY(-18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
+}

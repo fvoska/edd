@@ -1,0 +1,24 @@
+<div class="toggle-bar" role="region" aria-label="Conditional probability toggle">
+  <label class="toggle-label" for="conditional-toggle">
+    <span class="toggle-text">{{ i18n.t('stillPregnant') }}</span>
+  </label>
+
+  <label class="switch" aria-label="Toggle conditional mode">
+    <input
+      id="conditional-toggle"
+      type="checkbox"
+      [checked]="isActive()"
+      (change)="onToggle($event)"
+      role="switch"
+      [attr.aria-checked]="isActive()" />
+    <span class="slider"></span>
+  </label>
+
+  @if (isActive()) {
+    <span class="cutoff-badge active" aria-live="polite">
+      {{ cutoffStr() }}
+    </span>
+  }
+</div>
+
+<p class="toggle-hint">{{ hintText() }}</p>

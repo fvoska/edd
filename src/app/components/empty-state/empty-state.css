@@ -1,0 +1,85 @@
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 60vh;
+  text-align: center;
+  padding: 32px 16px;
+  animation: fadeUp 0.7s ease;
+}
+
+.empty-icon {
+  font-size: 48px;
+  margin-bottom: 16px;
+}
+
+h2 {
+  font-family: 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;
+  font-weight: 300;
+  font-size: clamp(26px, 4vw, 38px);
+  color: var(--deep, #3d2b30);
+  margin: 0 0 12px;
+  line-height: 1.2;
+}
+
+.empty-hint {
+  color: var(--mauve, #8e6c72);
+  font-size: 15px;
+  max-width: 400px;
+  margin: 0 0 24px;
+  line-height: 1.5;
+}
+
+.empty-date-picker {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.empty-date-picker label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--mauve, #8e6c72);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.empty-date-picker input[type="date"] {
+  border: 2px solid var(--blush, #f2c4b0);
+  border-radius: 12px;
+  background: var(--white, #ffffff);
+  font-family: inherit;
+  font-size: 18px;
+  color: var(--deep, #3d2b30);
+  padding: 12px 20px;
+  cursor: pointer;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.empty-date-picker input[type="date"]:focus {
+  border-color: var(--rose, #d4826a);
+  box-shadow: 0 0 0 3px rgba(212, 130, 106, 0.15);
+}
+
+.empty-disclaimer {
+  color: var(--mauve, #8e6c72);
+  font-size: 12px;
+  font-style: italic;
+  opacity: 0.8;
+  margin: 0;
+}

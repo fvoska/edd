@@ -1,0 +1,41 @@
+.stats-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1px;
+  background: var(--pale, #faeadf);
+  border-radius: 14px;
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+
+.stat-card {
+  flex: 1 1 0;
+  min-width: 120px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 14px 10px;
+  background: var(--cream, #fdf6ee);
+}
+
+.stat-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--mauve, #8e6c72);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
+.stat-value {
+  font-family: 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--deep, #3d2b30);
+  white-space: nowrap;
+}
+
+.stat-value--small {
+  font-size: 14px;
+}
