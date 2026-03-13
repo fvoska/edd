@@ -1,0 +1,34 @@
+<dialog #dialog class="conflict-dialog" (cancel)="$event.preventDefault()">
+  <div class="dialog-content">
+    <h2 class="dialog-title">{{ 'conflictTitle' | transloco }}</h2>
+    <p class="dialog-desc">{{ 'conflictDesc' | transloco }}</p>
+
+    <table class="diff-table">
+      <thead>
+        <tr>
+          <th></th>
+          <th>{{ 'conflictLocal' | transloco }}</th>
+          <th>{{ 'conflictUrl' | transloco }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (row of diffs(); track row.label) {
+          <tr>
+            <td class="diff-label">{{ row.label }}</td>
+            <td class="diff-value local">{{ row.localValue }}</td>
+            <td class="diff-value url">{{ row.urlValue }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+
+    <div class="dialog-actions">
+      <button class="btn btn-local" (click)="onKeepLocal()">
+        {{ 'conflictKeepLocal' | transloco }}
+      </button>
+      <button class="btn btn-url" (click)="onApplyUrl()">
+        {{ 'conflictApplyUrl' | transloco }}
+      </button>
+    </div>
+  </div>
+</dialog>

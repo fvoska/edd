@@ -161,7 +161,15 @@
       "text": "PANDAS Foundation — Perinatal mental health support"
     }
   ],
+  "conflictTitle": "Different settings found",
+  "conflictDesc": "The link you opened has different settings than what you had saved. Which would you like to use?",
+  "conflictLocal": "Your saved",
+  "conflictUrl": "From link",
+  "conflictKeepLocal": "Keep mine",
+  "conflictApplyUrl": "Use link settings",
   "madeBy": "Made by",
   "pageTitle": "Birth Probability Calendar",
-  "weekLabel": "w"
+  "weekLabel": "w",
+  "updateAvailable": "A new version is available.",
+  "reload": "Reload"
 }

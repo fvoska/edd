@@ -1,3 +1,4 @@
+<app-state-conflict-dialog />
 <div class="container">
   <div class="top-bar">
     <app-language-picker />
@@ -28,3 +29,10 @@
     {{ 'madeBy' | transloco }} <a href="mailto:filip@voska.tech">Filip Voska</a>
   </footer>
 </div>
+
+@if (updateAvailable()) {
+  <div class="update-banner">
+    <span>{{ 'updateAvailable' | transloco }}</span>
+    <button (click)="reload()">{{ 'reload' | transloco }}</button>
+  </div>
+}

@@ -5,6 +5,18 @@ const LS_KEY = 'birthCalendar_factors_v1';
 const URL_VERSION = 'v1';
 const DAY_MS = 86400000;
 
+export interface StateSnapshot {
+  factorValues: Record<string, number | boolean>;
+  edd: Date | null;
+  conditionalMode: boolean;
+  cutoffDate: Date;
+}
+
+export interface StateConflict {
+  local: StateSnapshot;
+  url: StateSnapshot;
+}
+
 @Injectable({
   providedIn: 'root',
 })
@@ -21,10 +33,11 @@ export class State {
   readonly factorValues = signal<Record<string, number | boolean>>(this.buildDefaults());
   readonly conditionalMode = signal(false);
   readonly cutoffDate = signal<Date>(new Date(this.today));
+  readonly conflict = signal<StateConflict | null>(null);
 
   constructor() {
     this.loadState();
-    this.applyUrlParams();
+    this.checkForConflict();
     this.syncUrlFromState();
   }
 
@@ -48,6 +61,15 @@ export class State {
 
   setCutoffDate(date: Date): void {
     this.cutoffDate.set(date);
+    this.saveState();
+  }
+
+  resolveConflict(choice: 'local' | 'url'): void {
+    const c = this.conflict();
+    if (!c) return;
+    const snapshot = choice === 'local' ? c.local : c.url;
+    this.applySnapshot(snapshot);
+    this.conflict.set(null);
     this.saveState();
   }
 
@@ -129,16 +151,16 @@ export class State {
     return btoa(raw);
   }
 
-  decodeStateFromUrl(encoded: string): boolean {
+  decodeUrlToSnapshot(encoded: string): StateSnapshot | null {
     try {
       const raw = atob(encoded);
       const colonIdx = raw.indexOf(':');
-      if (colonIdx === -1) return false;
+      if (colonIdx === -1) return null;
       const version = raw.slice(0, colonIdx);
       const rest = raw.slice(colonIdx + 1);
       if (version !== URL_VERSION) {
         console.warn('birthCalendar: unknown URL version', version);
-        return false;
+        return null;
       }
 
       const segments = rest.split('|');
@@ -146,63 +168,125 @@ export class State {
       const eddSuffix = segments[1] ?? null;
       const condSuffix = segments[2] ?? null;
 
-      // Restore factors
+      const factorValues = this.buildDefaults();
       const parts = payload.split(',');
-      const current = { ...this.factorValues() };
       this.factorsService.factors.forEach((f, i) => {
         if (i >= parts.length) return;
         const p = parts[i];
         if (p === '' || p === undefined) return;
         if (f.type === 'toggle') {
-          current[f.id] = p === '1';
+          factorValues[f.id] = p === '1';
         } else {
           const num = parseFloat(p);
           if (!isNaN(num) && num >= f.min! && num <= f.max!) {
-            current[f.id] = num;
+            factorValues[f.id] = num;
           }
         }
       });
-      this.factorValues.set(current);
 
-      // Restore EDD
+      let edd: Date | null = null;
       if (eddSuffix && /^\d{8}$/.test(eddSuffix)) {
         const y = parseInt(eddSuffix.slice(0, 4));
         const m = parseInt(eddSuffix.slice(4, 6)) - 1;
         const d = parseInt(eddSuffix.slice(6, 8));
         const parsed = new Date(y, m, d);
-        if (!isNaN(parsed.getTime())) this.edd.set(parsed);
+        if (!isNaN(parsed.getTime())) edd = parsed;
       }
 
-      // Restore conditional mode
+      let conditionalMode = false;
+      let cutoffDate = new Date(this.today);
       if (condSuffix) {
         const condParts = condSuffix.split(',');
-        const isOn = condParts[0] === '1';
-        this.conditionalMode.set(isOn);
-        if (isOn && condParts[1] && /^\d{8}$/.test(condParts[1])) {
+        conditionalMode = condParts[0] === '1';
+        if (conditionalMode && condParts[1] && /^\d{8}$/.test(condParts[1])) {
           const y = parseInt(condParts[1].slice(0, 4));
           const m = parseInt(condParts[1].slice(4, 6)) - 1;
           const d = parseInt(condParts[1].slice(6, 8));
           const parsed = new Date(y, m, d);
-          if (!isNaN(parsed.getTime())) this.cutoffDate.set(parsed);
+          if (!isNaN(parsed.getTime())) cutoffDate = parsed;
         }
       }
 
-      return true;
+      return { factorValues, edd, conditionalMode, cutoffDate };
     } catch (e) {
-      return false;
+      return null;
     }
   }
 
-  applyUrlParams(): boolean {
+  currentSnapshot(): StateSnapshot {
+    return {
+      factorValues: { ...this.factorValues() },
+      edd: this.edd(),
+      conditionalMode: this.conditionalMode(),
+      cutoffDate: new Date(this.cutoffDate()),
+    };
+  }
+
+  applySnapshot(s: StateSnapshot): void {
+    this.factorValues.set({ ...s.factorValues });
+    this.edd.set(s.edd);
+    this.conditionalMode.set(s.conditionalMode);
+    this.cutoffDate.set(s.cutoffDate);
+  }
+
+  formatDate(d: Date): string {
+    return this.eddToISO(d);
+  }
+
+  private checkForConflict(): void {
     const hash = window.location.hash.slice(1);
-    if (!hash) return false;
+    if (!hash) return;
     const match = hash.match(/(?:^|[?&])s=([^&]+)/);
     const encoded = match ? match[1] : hash;
-    const applied = this.decodeStateFromUrl(encoded);
-    if (applied) {
+
+    const urlSnapshot = this.decodeUrlToSnapshot(encoded);
+    if (!urlSnapshot) return;
+
+    const hasLocalStorage = (() => {
+      try {
+        return !!localStorage.getItem(LS_KEY);
+      } catch {
+        return false;
+      }
+    })();
+
+    if (!hasLocalStorage) {
+      // No local data — just apply URL state
+      this.applySnapshot(urlSnapshot);
       this.saveState();
+      return;
     }
-    return applied;
+
+    const localSnapshot = this.currentSnapshot();
+
+    if (this.snapshotsEqual(localSnapshot, urlSnapshot)) {
+      // Same state — no conflict, sync URL to localStorage
+      this.saveState();
+      return;
+    }
+
+    // Conflict: show dialog, keep local state active for now
+    this.conflict.set({ local: localSnapshot, url: urlSnapshot });
+  }
+
+  snapshotsEqual(a: StateSnapshot, b: StateSnapshot): boolean {
+    // Compare EDD
+    const aEdd = a.edd?.getTime() ?? 0;
+    const bEdd = b.edd?.getTime() ?? 0;
+    if (aEdd !== bEdd) return false;
+
+    // Compare factors
+    for (const f of this.factorsService.factors) {
+      if (a.factorValues[f.id] !== b.factorValues[f.id]) return false;
+    }
+
+    // Compare conditional mode
+    if (a.conditionalMode !== b.conditionalMode) return false;
+    if (a.conditionalMode && b.conditionalMode) {
+      if (a.cutoffDate.getTime() !== b.cutoffDate.getTime()) return false;
+    }
+
+    return true;
   }
 
   private syncUrlFromState(): void {
@@ -221,7 +305,7 @@ export class State {
     return defaults;
   }
 
-  private eddToISO(d: Date): string {
+  eddToISO(d: Date): string {
     const y = d.getFullYear();
     const m = String(d.getMonth() + 1).padStart(2, '0');
     const day = String(d.getDate()).padStart(2, '0');

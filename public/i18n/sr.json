@@ -161,7 +161,15 @@
       "text": "PANDAS Foundation — Podrška za perinatalno mentalno zdravlje"
     }
   ],
+  "conflictTitle": "Pronađene različite postavke",
+  "conflictDesc": "Link koji ste otvorili ima različite postavke od onih koje ste imali sačuvane. Koje želite da koristite?",
+  "conflictLocal": "Vaše sačuvane",
+  "conflictUrl": "Iz linka",
+  "conflictKeepLocal": "Zadrži moje",
+  "conflictApplyUrl": "Koristi postavke iz linka",
   "madeBy": "Napravio",
   "pageTitle": "Kalendar Verovatnoće Porođaja",
-  "weekLabel": "n"
+  "weekLabel": "n",
+  "updateAvailable": "Nova verzija je dostupna.",
+  "reload": "Osveži"
 }

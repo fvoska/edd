@@ -161,7 +161,15 @@
       "text": "PANDAS Foundation — Podpora za perinatalno duševno zdravje"
     }
   ],
+  "conflictTitle": "Najdene različne nastavitve",
+  "conflictDesc": "Povezava, ki ste jo odprli, ima drugačne nastavitve od shranjenih. Katere želite uporabiti?",
+  "conflictLocal": "Vaše shranjene",
+  "conflictUrl": "Iz povezave",
+  "conflictKeepLocal": "Obdrži moje",
+  "conflictApplyUrl": "Uporabi nastavitve iz povezave",
   "madeBy": "Izdelal",
   "pageTitle": "Koledar Verjetnosti Poroda",
-  "weekLabel": "t"
+  "weekLabel": "t",
+  "updateAvailable": "Na voljo je nova različica.",
+  "reload": "Osveži"
 }
