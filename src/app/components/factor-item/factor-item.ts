@@ -49,8 +49,8 @@ export class FactorItem {
 
   readonly localizedName = computed(() => {
     const f = this.factor();
-    const names = this.i18n.t('factorNames') as Record<string, string>;
-    return names[f.id] ?? f.name;
+    const name = this.i18n.t('factorNames.' + f.id);
+    return name !== 'factorNames.' + f.id ? name : f.name;
   });
 
   readonly isDisabled = computed(() => {
@@ -66,13 +66,10 @@ export class FactorItem {
     if (f.type === 'toggle') return '';
     const numVal = v as number;
 
-    const displayFns = this.i18n.t('displayFns') as Record<string, string[]> | undefined;
-    if (displayFns && displayFns[f.id]) {
-      const arr = displayFns[f.id];
-      if (f.id === 'parity') {
-        const idx = Math.round(numVal) - (f.min ?? 0);
-        if (arr[idx] !== undefined) return arr[idx];
-      }
+    if (f.id === 'parity') {
+      const idx = Math.round(numVal) - (f.min ?? 0);
+      const val = this.i18n.t('displayFns.parity.' + idx);
+      if (val !== 'displayFns.parity.' + idx) return val;
     }
 
     if (f.displayFn) return f.displayFn(numVal);
@@ -91,14 +88,24 @@ export class FactorItem {
   readonly sliderLabels = computed(() => {
     const f = this.factor();
     if (!f.labels) return [];
-    const localized = this.i18n.t('sliderLabels') as Record<string, string[]> | undefined;
-    if (localized && localized[f.id]) return localized[f.id];
-    return f.labels;
+    const localized = f.labels.map((lbl, i) => {
+      const key = 'sliderLabels.' + f.id + '.' + i;
+      const val = this.i18n.t(key);
+      return val !== key ? val : lbl;
+    });
+    return localized;
   });
 
   readonly yesLabel = computed(() => this.i18n.t('yes') as string);
   readonly noLabel = computed(() => this.i18n.t('no') as string);
   readonly evidenceLabel = computed(() => this.i18n.t('evidenceRef') as string);
+
+  readonly localizedDetail = computed(() => {
+    const f = this.factor();
+    const key = 'factorDetails.' + f.id;
+    const val = this.i18n.t(key);
+    return val !== key ? val : f.detail;
+  });
 
   onSliderInput(event: Event): void {
     const target = event.target as HTMLInputElement;

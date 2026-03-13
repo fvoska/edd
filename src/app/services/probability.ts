@@ -174,8 +174,9 @@ export class Probability {
     if (!edd) return '';
     const diff = Math.round((d.getTime() - edd.getTime()) / DAY_MS);
     if (diff === 0) return this.i18n.t('dueDate40w') as string;
-    const w = 40 + Math.floor(diff / 7);
-    const r = Math.abs(diff % 7);
+    const totalDays = 280 + diff;
+    const w = Math.floor(totalDays / 7);
+    const r = totalDays % 7;
     const wLabel = this.i18n.t('weekLabel') as string;
     return `${w}${wLabel} ${r}d`;
   }

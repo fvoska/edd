@@ -30,33 +30,35 @@ export class I18n {
     }
   }
 
+  private bl(key: string): string {
+    return this.t('badgeLabels.' + key) as string;
+  }
+
   translateBadge(factorId: string, value: any, state: Record<string, number | boolean>): string {
-    const bl = this.t('badgeLabels');
-    if (!bl || typeof bl === 'string') return '';
     switch (factorId) {
       case 'parity':
         if (value > 1) {
           const n = [3, 4, 4.5][Math.round(value) - 2]?.toFixed(0) || '4';
-          return bl['earlier'].replace('{n}', n);
+          return (this.bl('earlier') as string).replace('{n}', n);
         }
-        return bl['baseline'];
+        return this.bl('baseline');
       case 'cervixLength':
-        return value < 15 ? bl['highRisk'] : value < 25 ? bl['short'] : value < 35 ? bl['belowAvg'] : bl['normal'];
+        return value < 15 ? this.bl('highRisk') : value < 25 ? this.bl('short') : value < 35 ? this.bl('belowAvg') : this.bl('normal');
       case 'prevPTB':
-        return value ? bl['risk25'] : bl['noHistory'];
+        return value ? this.bl('risk25') : this.bl('noHistory');
       case 'prevGestAge':
-        if (!state['prevPTB']) return bl['na'];
-        return value < 28 ? bl['veryEarly'] : value < 34 ? bl['early'] : value < 37 ? bl['latePreterm'] : bl['term'];
+        if (!state['prevPTB']) return this.bl('na');
+        return value < 28 ? this.bl('veryEarly') : value < 34 ? this.bl('early') : value < 37 ? this.bl('latePreterm') : this.bl('term');
       case 'maternalAge':
-        return value >= 40 ? bl['ama40'] : value >= 35 ? bl['ama'] : value < 18 ? bl['teen'] : bl['normal'];
+        return value >= 40 ? this.bl('ama40') : value >= 35 ? this.bl('ama') : value < 18 ? this.bl('teen') : this.bl('normal');
       case 'smoking':
-        return value ? bl['or14'] : bl['none'];
+        return value ? this.bl('or14') : this.bl('none');
       case 'gdm':
-        return value ? bl['induction38w'] : bl['none'];
+        return value ? this.bl('induction38w') : this.bl('none');
       case 'progesterone':
-        return value ? bl['rr062'] : bl['notUsed'];
+        return value ? this.bl('rr062') : this.bl('notUsed');
       case 'stressLevel':
-        return value ? bl['or13'] : bl['notElevated'];
+        return value ? this.bl('or13') : this.bl('notElevated');
       default:
         return '';
     }
