@@ -1,7 +1,8 @@
-import { Component, ChangeDetectionStrategy, inject, computed, signal } from '@angular/core';
+import { Component, ChangeDetectionStrategy, ElementRef, inject, computed } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { I18n } from '../../services/i18n';
 import { Probability } from '../../services/probability';
+import { Toast } from '../../services/toast';
 
 @Component({
   selector: 'app-stats-bar',
@@ -13,7 +14,8 @@ import { Probability } from '../../services/probability';
 export class StatsBar {
   protected readonly i18n = inject(I18n);
   protected readonly probability = inject(Probability);
-  protected readonly showToast = signal(false);
+  private readonly el = inject(ElementRef);
+  private readonly toast = inject(Toast);
 
   protected readonly stats = computed(() => this.probability.stats());
 
@@ -75,7 +77,9 @@ export class StatsBar {
       document.body.removeChild(textarea);
     }
 
-    this.showToast.set(true);
-    setTimeout(() => this.showToast.set(false), 2200);
+    this.toast.show(
+      this.i18n.t('statsCopied') as string,
+      this.el.nativeElement.querySelector('.copy-stats-btn'),
+    );
   }
 }

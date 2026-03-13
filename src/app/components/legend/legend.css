@@ -32,39 +32,42 @@
 
 /* Special swatches */
 .swatch-passed {
-  background: #e8ddd4;
+  background: #f2ece8;
 }
 
 .swatch-today {
   background: var(--white, #ffffff);
-  border: 2px solid var(--rose, #d4826a);
+  border: 2px solid var(--sage, #a8b5a0);
   width: 9px;
   height: 9px;
 }
 
 .swatch-due-date {
-  background: var(--gold, #c9a96e);
+  background: var(--white, #ffffff);
+  border: 2px solid #2d7d7f;
+  width: 9px;
+  height: 9px;
 }
 
 /* Tier swatches */
 .swatch-tier-very-low {
-  background: #faeadf;
+  background: #fde8df;
 }
 
 .swatch-tier-low {
-  background: #f5d5c3;
+  background: #f9c9b5;
 }
 
 .swatch-tier-medium {
-  background: #f0bfa6;
+  background: #f0a68a;
 }
 
 .swatch-tier-high {
-  background: #e8a78a;
+  background: #e07c5a;
 }
 
 .swatch-tier-very-high {
-  background: #d4826a;
+  background: #c95e3a;
 }
 
 .swatch-tier-peak {

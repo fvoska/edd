@@ -1,3 +1,6 @@
+@import 'tippy.js/dist/tippy.css';
+@import 'tippy.js/animations/shift-away.css';
+
 :root {
   --cream: #fdf6ee;
   --blush: #f2c4b0;
@@ -91,6 +94,33 @@ a:visited:hover {
   margin-bottom: 3px;
   color: var(--mauve);
   font-size: 11px;
+}
+
+/* Tippy tooltip theme */
+.tippy-box[data-theme~='edd'] {
+  background: var(--deep, #3d2b30);
+  color: var(--cream, #fdf6ee);
+  border-radius: 10px;
+  font-size: 12px;
+  line-height: 1.5;
+  white-space: pre-line;
+  text-align: center;
+}
+
+.tippy-box[data-theme~='edd'] .tippy-arrow {
+  color: var(--deep, #3d2b30);
+}
+
+.tippy-box[data-theme~='edd-toast'] {
+  background: var(--sage, #a8b5a0);
+  color: var(--white, #ffffff);
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.tippy-box[data-theme~='edd-toast'] .tippy-arrow {
+  color: var(--sage, #a8b5a0);
 }
 
 @keyframes fadeDown {

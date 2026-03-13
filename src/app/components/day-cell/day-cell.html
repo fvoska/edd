@@ -1,5 +1,6 @@
 <div
   class="day-cell-inner"
+  [appTooltip]="tooltipHtml()"
   (click)="onClick()"
   [attr.role]="isClickable() ? 'button' : null"
   [attr.tabindex]="isClickable() ? 0 : null"
@@ -20,6 +21,4 @@
   @if (isToday()) {
     <span class="today-dot" aria-hidden="true"></span>
   }
-
-  <div class="tooltip" aria-hidden="true">{{ tooltipHtml() }}</div>
 </div>

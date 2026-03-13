@@ -88,19 +88,3 @@
   flex-shrink: 0;
 }
 
-.copy-toast {
-  text-align: center;
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--sage, #a8b5a0);
-  margin-top: 6px;
-  opacity: 0;
-  transform: translateY(-4px);
-  transition: opacity 0.25s, transform 0.25s;
-  pointer-events: none;
-}
-
-.copy-toast.visible {
-  opacity: 1;
-  transform: translateY(0);
-}

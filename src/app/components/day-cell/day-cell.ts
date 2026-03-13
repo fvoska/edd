@@ -9,10 +9,11 @@ import {
 import { I18n } from '../../services/i18n';
 import { Probability } from '../../services/probability';
 import { State } from '../../services/state';
+import { TooltipDirective } from '../../directives/tooltip';
 
 @Component({
   selector: 'app-day-cell',
-  imports: [],
+  imports: [TooltipDirective],
   templateUrl: './day-cell.html',
   styleUrl: './day-cell.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
