@@ -58,6 +58,7 @@ h1 {
   font-weight: 600;
   color: var(--mauve, #8e6c72);
   white-space: nowrap;
+  user-select: none;
 }
 
 .due-date-picker input[type="date"] {

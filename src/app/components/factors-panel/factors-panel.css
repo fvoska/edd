@@ -81,6 +81,8 @@
   font-weight: 500;
   white-space: nowrap;
   transition: all 0.2s;
+  min-width: 72px;
+  text-align: center;
 }
 
 .panel-toggle-btn:hover {

@@ -14,11 +14,12 @@
     <span class="slider"></span>
   </label>
 
-  @if (isActive()) {
-    <span class="cutoff-badge active" aria-live="polite">
-      {{ cutoffStr() }}
-    </span>
-  }
+  <span
+    class="cutoff-badge"
+    [class.active]="isActive()"
+    aria-live="polite">
+    {{ cutoffStr() }}
+  </span>
 </div>
 
 <p class="toggle-hint">{{ hintText() }}</p>

@@ -19,7 +19,6 @@ export class ConditionalToggle {
   protected readonly isActive = computed(() => this.state.conditionalMode());
 
   protected readonly cutoffStr = computed(() => {
-    if (!this.state.conditionalMode()) return '';
     return this.probability.shortDate(this.state.cutoffDate());
   });
 

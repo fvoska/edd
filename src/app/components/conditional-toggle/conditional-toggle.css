@@ -84,12 +84,14 @@
   background: var(--pale, #faeadf);
   padding: 3px 10px;
   border-radius: 999px;
-  transition: background 0.2s, color 0.2s;
+  transition: background 0.2s, color 0.2s, opacity 0.2s;
+  opacity: 0;
 }
 
 .cutoff-badge.active {
   background: var(--rose, #d4826a);
   color: var(--white, #ffffff);
+  opacity: 1;
 }
 
 .toggle-hint {
