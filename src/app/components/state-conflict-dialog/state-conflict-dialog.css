@@ -1,0 +1,144 @@
+:host {
+  display: contents;
+}
+
+.conflict-dialog {
+  border: none;
+  border-radius: 16px;
+  padding: 0;
+  max-width: 480px;
+  width: calc(100% - 32px);
+  margin: auto;
+  position: fixed;
+  inset: 0;
+  height: fit-content;
+  background: var(--cream, #fdf6ee);
+  color: var(--deep, #3d2b30);
+  box-shadow: 0 12px 40px rgba(61, 43, 48, 0.18);
+  animation: dialogIn 0.3s ease;
+  z-index: 1000;
+}
+
+.conflict-dialog::backdrop {
+  background: rgba(61, 43, 48, 0.35);
+  backdrop-filter: blur(3px);
+}
+
+.dialog-content {
+  padding: 28px 28px 24px;
+}
+
+.dialog-title {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: var(--deep, #3d2b30);
+}
+
+.dialog-desc {
+  font-size: 14px;
+  color: var(--mauve, #8e6c72);
+  margin-bottom: 20px;
+  line-height: 1.5;
+}
+
+.diff-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 24px;
+  font-size: 13px;
+}
+
+.diff-table th {
+  font-weight: 600;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--mauve, #8e6c72);
+  padding: 6px 10px;
+  text-align: left;
+  border-bottom: 1px solid var(--border, rgba(212, 130, 106, 0.12));
+}
+
+.diff-table td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border, rgba(212, 130, 106, 0.12));
+}
+
+.diff-label {
+  font-weight: 500;
+  color: var(--deep, #3d2b30);
+  white-space: nowrap;
+}
+
+.diff-value {
+  font-variant-numeric: tabular-nums;
+}
+
+.diff-value.local {
+  color: var(--mauve, #8e6c72);
+}
+
+.diff-value.url {
+  color: var(--rose, #d4826a);
+  font-weight: 500;
+}
+
+.dialog-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.btn {
+  flex: 1;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn-local {
+  background: var(--pale, #faeadf);
+  color: var(--deep, #3d2b30);
+}
+
+.btn-local:hover {
+  background: var(--blush, #f2c4b0);
+}
+
+.btn-url {
+  background: var(--rose, #d4826a);
+  color: var(--white, #ffffff);
+}
+
+.btn-url:hover {
+  background: var(--deep, #3d2b30);
+}
+
+@keyframes dialogIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (max-width: 480px) {
+  .dialog-content {
+    padding: 22px 18px 20px;
+  }
+
+  .dialog-actions {
+    flex-direction: column;
+  }
+}

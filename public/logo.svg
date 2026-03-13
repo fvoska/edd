@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 120" width="320" height="120">
+  <defs>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#c9a96e;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#e8c98a;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="roseGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#d4826a;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#e8a08a;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+
+  <!-- Icon: calendar with probability arc -->
+  <!-- Background circle -->
+  <circle cx="55" cy="60" r="46" fill="#fdf6ee"/>
+  <circle cx="55" cy="60" r="46" fill="none" stroke="#f2e8dc" stroke-width="1.5"/>
+
+  <!-- Calendar base -->
+  <rect x="31" y="38" width="48" height="40" rx="6" fill="white" stroke="#e8d8c8" stroke-width="1.5"/>
+  <!-- Calendar header bar -->
+  <rect x="31" y="38" width="48" height="12" rx="6" fill="url(#goldGrad)"/>
+  <rect x="31" y="44" width="48" height="6" fill="url(#goldGrad)"/>
+  <!-- Calendar binding dots -->
+  <circle cx="43" cy="38" r="3" fill="white"/>
+  <circle cx="67" cy="38" r="3" fill="white"/>
+
+  <!-- Calendar grid dots — probability distribution as dot sizes -->
+  <!-- Row 1 -->
+  <circle cx="42" cy="59" r="1.8" fill="#e8d0c0"/>
+  <circle cx="50" cy="59" r="2.4" fill="#d4b090"/>
+  <circle cx="58" cy="59" r="3.2" fill="#c9a96e"/>
+  <circle cx="66" cy="59" r="2.6" fill="#d4b090"/>
+  <circle cx="74" cy="59" r="1.6" fill="#e8d0c0"/>
+  <!-- Row 2 -->
+  <circle cx="42" cy="69" r="1.4" fill="#edddc8"/>
+  <circle cx="50" cy="69" r="2.8" fill="#d4826a" opacity="0.7"/>
+  <circle cx="58" cy="69" r="4.2" fill="#d4826a"/>
+  <circle cx="66" cy="69" r="3.0" fill="#d4826a" opacity="0.75"/>
+  <circle cx="74" cy="69" r="1.8" fill="#edddc8"/>
+  <!-- Star on peak day -->
+  <text x="58" y="71.5" text-anchor="middle" font-size="5" fill="white" font-family="serif">✦</text>
+
+  <!-- Soft arc above — probability curve suggestion -->
+  <path d="M 36 54 Q 55 34 74 54" fill="none" stroke="url(#goldGrad)" stroke-width="1.8" stroke-linecap="round" opacity="0.6"/>
+
+  <!-- Wordmark -->
+  <!-- "arrival" in serif italic -->
+  <text x="115" y="52" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="400" font-size="34" fill="#3d2b30" letter-spacing="-0.5">arrival</text>
+  <!-- Tagline -->
+  <text x="117" y="72" font-family="-apple-system, 'Segoe UI', sans-serif" font-weight="400" font-size="12" fill="#8e6c72" letter-spacing="3.5">BIRTH WINDOW</text>
+  <!-- Thin rule between -->
+  <line x1="117" y1="78" x2="298" y2="78" stroke="#e8d0c0" stroke-width="0.8"/>
+  <!-- Sub-tagline -->
+  <text x="117" y="92" font-family="-apple-system, 'Segoe UI', sans-serif" font-weight="300" font-size="10.5" fill="#b09080" letter-spacing="1.2">probability · not prophecy</text>
+</svg>

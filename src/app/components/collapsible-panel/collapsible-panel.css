@@ -1,0 +1,27 @@
+:host {
+  display: block;
+}
+
+.collapsible-header {
+  cursor: pointer;
+  user-select: none;
+  position: var(--collapsible-header-position, static);
+  top: var(--collapsible-header-top, auto);
+  z-index: var(--collapsible-header-z, auto);
+  background: var(--collapsible-header-bg, transparent);
+  border-radius: var(--collapsible-header-radius, 0);
+}
+
+.collapsible-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.4s ease;
+}
+
+.collapsible-body.open {
+  grid-template-rows: 1fr;
+}
+
+.collapsible-body-inner {
+  overflow: hidden;
+}

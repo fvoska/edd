@@ -1,0 +1,248 @@
+import { describe, it, expect } from 'vitest';
+import { FACTORS, FactorDefinition } from './factors';
+
+function factor(id: string): FactorDefinition {
+  return FACTORS.find(f => f.id === id)!;
+}
+
+const defaults: Record<string, number | boolean> = {};
+for (const f of FACTORS) {
+  defaults[f.id] = f.default;
+}
+
+describe('parity', () => {
+  const f = factor('parity');
+
+  it('1st pregnancy: no mean shift', () => {
+    expect(f.meanShiftFn(1, defaults)).toBe(0);
+  });
+
+  it('2nd pregnancy: -3 days mean shift', () => {
+    expect(f.meanShiftFn(2, defaults)).toBe(-3);
+  });
+
+  it('3rd pregnancy: -4 days mean shift', () => {
+    expect(f.meanShiftFn(3, defaults)).toBe(-4);
+  });
+
+  it('4+ pregnancy: -4.5 days mean shift', () => {
+    expect(f.meanShiftFn(4, defaults)).toBe(-4.5);
+  });
+
+  it('1st pregnancy: no SD shift', () => {
+    expect(f.sdShiftFn(1, defaults)).toBe(0);
+  });
+
+  it('2nd pregnancy: -0.5 SD shift', () => {
+    expect(f.sdShiftFn(2, defaults)).toBe(-0.5);
+  });
+
+  it('3rd pregnancy: -0.8 SD shift', () => {
+    expect(f.sdShiftFn(3, defaults)).toBe(-0.8);
+  });
+
+  it('4+ pregnancy: -1 SD shift', () => {
+    expect(f.sdShiftFn(4, defaults)).toBe(-1);
+  });
+});
+
+describe('cervixLength', () => {
+  const f = factor('cervixLength');
+
+  it('35mm (reference): no mean shift', () => {
+    expect(f.meanShiftFn(35, defaults)).toBe(0);
+  });
+
+  it('above reference: no mean shift', () => {
+    expect(f.meanShiftFn(45, defaults)).toBe(0);
+  });
+
+  it('25mm: shifts earlier by -1.8 days', () => {
+    expect(f.meanShiftFn(25, defaults)).toBeCloseTo(-1.8);
+  });
+
+  it('10mm: shifts earlier by -4.5 days', () => {
+    expect(f.meanShiftFn(10, defaults)).toBeCloseTo(-4.5);
+  });
+
+  it('35mm (reference): no SD shift', () => {
+    expect(f.sdShiftFn(35, defaults)).toBe(0);
+  });
+
+  it('above reference: no SD shift', () => {
+    expect(f.sdShiftFn(45, defaults)).toBe(0);
+  });
+
+  it('25mm: +0.8 SD shift', () => {
+    expect(f.sdShiftFn(25, defaults)).toBeCloseTo(0.8);
+  });
+
+  it('10mm: +2.0 SD shift', () => {
+    expect(f.sdShiftFn(10, defaults)).toBeCloseTo(2.0);
+  });
+});
+
+describe('prevPTB', () => {
+  const f = factor('prevPTB');
+
+  it('no prior preterm: no mean shift', () => {
+    expect(f.meanShiftFn(false, defaults)).toBe(0);
+  });
+
+  it('prior preterm: -5 days mean shift', () => {
+    expect(f.meanShiftFn(true, defaults)).toBe(-5);
+  });
+
+  it('no prior preterm: no SD shift', () => {
+    expect(f.sdShiftFn(false, defaults)).toBe(0);
+  });
+
+  it('prior preterm: +2.5 SD shift', () => {
+    expect(f.sdShiftFn(true, defaults)).toBe(2.5);
+  });
+});
+
+describe('prevGestAge', () => {
+  const f = factor('prevGestAge');
+  const withPTB = { ...defaults, prevPTB: true };
+  const withoutPTB = { ...defaults, prevPTB: false };
+
+  it('no prior preterm: no mean shift regardless of value', () => {
+    expect(f.meanShiftFn(28, withoutPTB)).toBe(0);
+    expect(f.meanShiftFn(24, withoutPTB)).toBe(0);
+  });
+
+  it('with prior preterm, >=37w: -2 days', () => {
+    expect(f.meanShiftFn(37, withPTB)).toBe(-2);
+    expect(f.meanShiftFn(40, withPTB)).toBe(-2);
+    expect(f.meanShiftFn(42, withPTB)).toBe(-2);
+  });
+
+  it('with prior preterm, 34-36w: -5 days', () => {
+    expect(f.meanShiftFn(34, withPTB)).toBe(-5);
+    expect(f.meanShiftFn(36, withPTB)).toBe(-5);
+  });
+
+  it('with prior preterm, 28-33w: -7 days', () => {
+    expect(f.meanShiftFn(28, withPTB)).toBe(-7);
+    expect(f.meanShiftFn(33, withPTB)).toBe(-7);
+  });
+
+  it('with prior preterm, <28w: -10 days', () => {
+    expect(f.meanShiftFn(24, withPTB)).toBe(-10);
+    expect(f.meanShiftFn(27, withPTB)).toBe(-10);
+  });
+
+  it('no prior preterm: no SD shift', () => {
+    expect(f.sdShiftFn(24, withoutPTB)).toBe(0);
+  });
+
+  it('with prior preterm, <34w: +3 SD shift', () => {
+    expect(f.sdShiftFn(24, withPTB)).toBe(3);
+    expect(f.sdShiftFn(33, withPTB)).toBe(3);
+  });
+
+  it('with prior preterm, >=34w: +1.5 SD shift', () => {
+    expect(f.sdShiftFn(34, withPTB)).toBe(1.5);
+    expect(f.sdShiftFn(40, withPTB)).toBe(1.5);
+  });
+});
+
+describe('maternalAge', () => {
+  const f = factor('maternalAge');
+
+  it('18-34: no mean shift', () => {
+    expect(f.meanShiftFn(18, defaults)).toBe(0);
+    expect(f.meanShiftFn(28, defaults)).toBe(0);
+    expect(f.meanShiftFn(34, defaults)).toBe(0);
+  });
+
+  it('35-39: -1 day mean shift', () => {
+    expect(f.meanShiftFn(35, defaults)).toBe(-1);
+    expect(f.meanShiftFn(39, defaults)).toBe(-1);
+  });
+
+  it('>=40: -2 days mean shift', () => {
+    expect(f.meanShiftFn(40, defaults)).toBe(-2);
+    expect(f.meanShiftFn(45, defaults)).toBe(-2);
+  });
+
+  it('>=35: +0.5 SD shift', () => {
+    expect(f.sdShiftFn(35, defaults)).toBe(0.5);
+    expect(f.sdShiftFn(45, defaults)).toBe(0.5);
+  });
+
+  it('<35: no SD shift', () => {
+    expect(f.sdShiftFn(34, defaults)).toBe(0);
+    expect(f.sdShiftFn(18, defaults)).toBe(0);
+  });
+});
+
+describe('smoking', () => {
+  const f = factor('smoking');
+
+  it('not smoking: no shifts', () => {
+    expect(f.meanShiftFn(false, defaults)).toBe(0);
+    expect(f.sdShiftFn(false, defaults)).toBe(0);
+  });
+
+  it('smoking: -2.5 days mean, +1.5 SD', () => {
+    expect(f.meanShiftFn(true, defaults)).toBe(-2.5);
+    expect(f.sdShiftFn(true, defaults)).toBe(1.5);
+  });
+});
+
+describe('gdm', () => {
+  const f = factor('gdm');
+
+  it('no GDM: no shifts', () => {
+    expect(f.meanShiftFn(false, defaults)).toBe(0);
+    expect(f.sdShiftFn(false, defaults)).toBe(0);
+  });
+
+  it('GDM: +1.5 days mean, -1.5 SD', () => {
+    expect(f.meanShiftFn(true, defaults)).toBe(1.5);
+    expect(f.sdShiftFn(true, defaults)).toBe(-1.5);
+  });
+});
+
+describe('progesterone', () => {
+  const f = factor('progesterone');
+
+  it('not used: no shifts', () => {
+    expect(f.meanShiftFn(false, defaults)).toBe(0);
+    expect(f.sdShiftFn(false, defaults)).toBe(0);
+  });
+
+  it('used: +3 days mean, -1 SD', () => {
+    expect(f.meanShiftFn(true, defaults)).toBe(3);
+    expect(f.sdShiftFn(true, defaults)).toBe(-1);
+  });
+});
+
+describe('stressLevel', () => {
+  const f = factor('stressLevel');
+
+  it('no stress: no shifts', () => {
+    expect(f.meanShiftFn(false, defaults)).toBe(0);
+    expect(f.sdShiftFn(false, defaults)).toBe(0);
+  });
+
+  it('high stress: -1.5 days mean, +1 SD', () => {
+    expect(f.meanShiftFn(true, defaults)).toBe(-1.5);
+    expect(f.sdShiftFn(true, defaults)).toBe(1);
+  });
+});
+
+describe('all factors at defaults produce zero shift', () => {
+  it('total mean shift is 0 when all factors at defaults', () => {
+    let totalMean = 0;
+    let totalSD = 0;
+    for (const f of FACTORS) {
+      totalMean += f.meanShiftFn(f.default, defaults);
+      totalSD += f.sdShiftFn(f.default, defaults);
+    }
+    expect(totalMean).toBe(0);
+    expect(totalSD).toBe(0);
+  });
+});

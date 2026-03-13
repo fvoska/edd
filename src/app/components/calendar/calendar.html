@@ -1,0 +1,9 @@
+<div class="calendars-wrap" role="region" aria-label="Birth probability calendar">
+  @for (m of months(); track m.year + '-' + m.month) {
+    <app-month-calendar
+      [year]="m.year"
+      [month]="m.month"
+      [probLookup]="probLookup()"
+      (dayClicked)="onDayClicked($event)" />
+  }
+</div>

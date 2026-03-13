@@ -1,0 +1,85 @@
+:host {
+  user-select: none;
+}
+
+.share-wrapper {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.share-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--deep, #3d2b30);
+  color: var(--cream, #fdf6ee);
+  border: none;
+  border-radius: 999px;
+  padding: 10px 20px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.2s;
+}
+
+.share-btn:hover {
+  opacity: 0.88;
+  transform: translateY(-1px);
+}
+
+.share-btn:active {
+  transform: translateY(0);
+}
+
+.share-btn svg {
+  flex-shrink: 0;
+}
+
+.toast {
+  position: absolute;
+  top: calc(100% + 10px);
+  background: var(--sage, #a8b5a0);
+  color: var(--white, #ffffff);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 6px 16px;
+  border-radius: 999px;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: opacity 0.25s, transform 0.25s;
+  pointer-events: none;
+}
+
+.toast.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 760px) {
+  .share-btn span {
+    display: none;
+  }
+
+  .share-btn {
+    padding: 10px;
+  }
+
+  .toast {
+    position: absolute;
+    right: calc(100% + 10px);
+    top: 50%;
+    transform: translateY(-50%) translateX(4px);
+  }
+
+  .toast.visible {
+    transform: translateY(-50%) translateX(0);
+  }
+
+  .share-wrapper {
+    position: relative;
+  }
+}

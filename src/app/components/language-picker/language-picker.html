@@ -1,0 +1,25 @@
+<div class="lang-picker" role="radiogroup" aria-label="Language selection">
+  @for (lang of languages; track lang.code) {
+    <button
+      class="lang-btn"
+      [class.active]="i18n.currentLang() === lang.code"
+      role="radio"
+      [attr.aria-checked]="i18n.currentLang() === lang.code"
+      [attr.aria-label]="lang.label"
+      (click)="selectLang(lang.code)">
+      <span class="lang-flag">{{ lang.flag }}</span>
+      <span class="lang-code">{{ lang.label }}</span>
+    </button>
+  }
+</div>
+
+<div class="lang-dropdown">
+  <select
+    [value]="i18n.currentLang()"
+    (change)="selectLang($any($event.target).value)"
+    aria-label="Language selection">
+    @for (lang of languages; track lang.code) {
+      <option [value]="lang.code">{{ lang.flag }} {{ lang.label }}</option>
+    }
+  </select>
+</div>

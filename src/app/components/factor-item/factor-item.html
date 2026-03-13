@@ -1,0 +1,85 @@
+<div class="factor-item" role="group" [attr.aria-label]="localizedName()">
+  <div class="factor-top">
+    <span class="factor-name">{{ localizedName() }}</span>
+    <span
+      class="factor-badge"
+      [class.badge-earlier]="badgeType() === 'earlier'"
+      [class.badge-later]="badgeType() === 'later'"
+      [class.badge-neutral]="badgeType() === 'neutral'"
+      role="status"
+      [attr.aria-label]="localizedBadge()">
+      {{ localizedBadge() }}
+    </span>
+  </div>
+
+  @if (factor().type === 'slider') {
+    <div class="slider-section">
+      <input
+        type="range"
+        class="factor-slider"
+        [min]="factor().min"
+        [max]="factor().max"
+        [step]="factor().step"
+        [value]="value()"
+        [style.--pct.%]="sliderPct()"
+        [attr.aria-label]="localizedName()"
+        [attr.aria-valuemin]="factor().min"
+        [attr.aria-valuemax]="factor().max"
+        [attr.aria-valuenow]="value()"
+        [attr.aria-valuetext]="displayValue()"
+        [disabled]="isDisabled()"
+        (input)="onSliderInput($event)" />
+      @if (sliderLabels().length > 0) {
+        <div class="slider-labels" aria-hidden="true">
+          @for (label of sliderLabels(); track $index) {
+            <span>{{ label }}</span>
+          }
+        </div>
+      }
+      <div class="factor-value-display" aria-live="polite">{{ displayValue() }}</div>
+    </div>
+  }
+
+  @if (factor().type === 'toggle') {
+    <div class="toggle-options" role="radiogroup" [attr.aria-label]="localizedName()">
+      <button
+        class="toggle-btn"
+        [class.active]="value() === false"
+        (click)="onToggle(false)"
+        [attr.aria-pressed]="value() === false"
+        [disabled]="isDisabled()"
+        type="button">
+        {{ noLabel() }}
+      </button>
+      <button
+        class="toggle-btn"
+        [class.active]="value() === true"
+        (click)="onToggle(true)"
+        [attr.aria-pressed]="value() === true"
+        [disabled]="isDisabled()"
+        type="button">
+        {{ yesLabel() }}
+      </button>
+    </div>
+  }
+
+  <button
+    class="factor-info-btn"
+    (click)="toggleDetail()"
+    [attr.aria-expanded]="isDetailOpen()"
+    aria-controls="factor-detail"
+    type="button">
+    <span class="chevron" [class.open]="isDetailOpen()">&#9660;</span>
+    {{ evidenceLabel() }}
+  </button>
+
+  @if (isDetailOpen()) {
+    <div
+      class="factor-detail"
+      id="factor-detail"
+      role="region"
+      [attr.aria-label]="evidenceLabel()"
+      [innerHTML]="localizedDetail()">
+    </div>
+  }
+</div>

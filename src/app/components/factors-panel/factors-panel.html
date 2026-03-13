@@ -1,0 +1,34 @@
+<section class="factors-panel" role="region" [attr.aria-label]="panelTitle()">
+  <app-collapsible-panel [(open)]="isPanelOpen">
+    <div panelHeader class="panel-header">
+      <div class="panel-header-left">
+        <h2 class="panel-title">{{ panelTitle() }}</h2>
+        <span class="panel-subtitle">{{ 'sliderHint' | transloco }}</span>
+      </div>
+      <div class="panel-header-right">
+        <button
+          class="panel-reset-btn"
+          (click)="onReset(); $event.stopPropagation()"
+          [attr.aria-label]="resetTitle()"
+          [attr.title]="resetTitle()"
+          type="button">
+          &#8634;
+        </button>
+        <button
+          class="panel-toggle-btn"
+          [attr.aria-label]="toggleLabel()"
+          type="button">
+          {{ toggleLabel() }}
+        </button>
+      </div>
+    </div>
+
+    <div class="factors-list" role="list">
+      @for (factor of factorsService.factors; track factor.id) {
+        <div role="listitem">
+          <app-factor-item [factor]="factor" />
+        </div>
+      }
+    </div>
+  </app-collapsible-panel>
+</section>

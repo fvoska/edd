@@ -1,0 +1,72 @@
+:host {
+  user-select: none;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 7px;
+  margin-bottom: 16px;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.swatch {
+  display: inline-block;
+  width: 13px;
+  height: 13px;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+.legend-label {
+  font-size: 11px;
+  color: var(--mauve, #8e6c72);
+  white-space: nowrap;
+}
+
+/* Special swatches */
+.swatch-passed {
+  background: #e8ddd4;
+}
+
+.swatch-today {
+  background: var(--white, #ffffff);
+  border: 2px solid var(--rose, #d4826a);
+  width: 9px;
+  height: 9px;
+}
+
+.swatch-due-date {
+  background: var(--gold, #c9a96e);
+}
+
+/* Tier swatches */
+.swatch-tier-very-low {
+  background: #faeadf;
+}
+
+.swatch-tier-low {
+  background: #f5d5c3;
+}
+
+.swatch-tier-medium {
+  background: #f0bfa6;
+}
+
+.swatch-tier-high {
+  background: #e8a78a;
+}
+
+.swatch-tier-very-high {
+  background: #d4826a;
+}
+
+.swatch-tier-peak {
+  background: var(--deep, #3d2b30);
+}

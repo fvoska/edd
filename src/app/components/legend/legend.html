@@ -1,0 +1,14 @@
+<div class="legend" role="list" aria-label="Calendar legend">
+  @for (item of items; track item.cssClass) {
+    <div class="legend-item" role="listitem">
+      <span class="swatch" [class]="item.cssClass" aria-hidden="true"></span>
+      <span class="legend-label">{{ item.label | transloco }}</span>
+    </div>
+  }
+  @for (tier of tiers; track tier.cssClass) {
+    <div class="legend-item" role="listitem">
+      <span class="swatch" [class]="tier.cssClass" aria-hidden="true"></span>
+      <span class="legend-label">{{ tier.label }}</span>
+    </div>
+  }
+</div>

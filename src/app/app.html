@@ -1,0 +1,38 @@
+<app-state-conflict-dialog />
+<div class="container">
+  <div class="top-bar">
+    <app-language-picker />
+    <img src="favicon.svg" alt="arrival" class="top-logo" />
+    <app-share-button />
+  </div>
+
+  <app-header />
+
+  @if (!hasEdd()) {
+    <app-empty-state (eddSelected)="onEddSelected($event)" />
+  }
+
+  @if (hasEdd()) {
+    <div class="layout">
+      <app-stats-bar class="layout-stats" />
+      <app-factors-panel class="layout-factors" />
+      <app-conditional-toggle class="layout-toggle" />
+      <app-calendar class="layout-calendar" />
+      <app-legend class="layout-legend" />
+      <app-explainer class="layout-explainer" />
+    </div>
+
+    <app-wellbeing />
+  }
+
+  <footer class="footer">
+    {{ 'madeBy' | transloco }} <a href="mailto:filip@voska.tech">Filip Voska</a>
+  </footer>
+</div>
+
+@if (updateAvailable()) {
+  <div class="update-banner">
+    <span>{{ 'updateAvailable' | transloco }}</span>
+    <button (click)="reload()">{{ 'reload' | transloco }}</button>
+  </div>
+}

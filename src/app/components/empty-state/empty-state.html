@@ -1,0 +1,16 @@
+<section class="empty-state" role="main" aria-label="Welcome">
+  <div class="empty-icon" aria-hidden="true">&#x1F331;</div>
+  <h2 [innerHTML]="'emptyHeading' | transloco"></h2>
+  <p class="empty-hint">{{ 'emptyHint' | transloco }}</p>
+
+  <div class="empty-date-picker">
+    <label for="empty-edd">{{ 'estDueDate' | transloco }}</label>
+    <input
+      id="empty-edd"
+      type="date"
+      (change)="onEddChange($event)"
+      aria-label="Estimated due date" />
+  </div>
+
+  <p class="empty-disclaimer">{{ 'disclaimer' | transloco }}</p>
+</section>
