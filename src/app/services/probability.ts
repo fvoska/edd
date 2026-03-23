@@ -116,17 +116,21 @@ export class Probability {
 
     const { dMean, dSD } = this.computeShifts();
     const meanFromEDD = dMean;
-    const baseSDLeft = 9 + dSD;
-    const baseSDRight = 7 + dSD * 0.5;
+    // Cap cumulative SD shifts to prevent distribution blowup / collapse
+    const cappedSD = dSD > 0 ? Math.min(dSD, 6) : Math.max(dSD, -4);
+    const baseSDLeft = 9 + cappedSD;
+    const baseSDRight = 7 + cappedSD * 0.5;
 
     const raws = days.map(d => {
       const x = Math.round((d.getTime() - edd.getTime()) / DAY_MS);
       const sd = x < meanFromEDD ? Math.max(baseSDLeft, 3) : Math.max(baseSDRight, 3);
       let p = Probability.gaussian(x, meanFromEDD, sd);
-      // Hard cutoff before 37w (EDD-21) and after 41w6d (EDD+13)
-      if (x < -21 || x > 13) p = 0;
+      // Soft taper before 37w (EDD-21) — allows preterm probability for high-risk profiles
+      if (x < -21) p *= Math.exp(-0.3 * (-21 - x));
       // Taper after 41w0d (EDD+7)
       if (x > 7) p *= Math.exp(-0.3 * (x - 7));
+      // Hard cutoff at extreme boundaries
+      if (x > 14) p = 0;
       return p;
     });
 

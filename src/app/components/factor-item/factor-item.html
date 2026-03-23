@@ -63,6 +63,10 @@
     </div>
   }
 
+  @if (localizedNote()) {
+    <div class="factor-note" role="note">{{ localizedNote() }}</div>
+  }
+
   <button
     class="factor-info-btn"
     (click)="toggleDetail()"

@@ -24,9 +24,14 @@
     </div>
 
     <div class="factors-list" role="list">
-      @for (factor of factorsService.factors; track factor.id) {
-        <div role="listitem">
-          <app-factor-item [factor]="factor" />
+      @for (group of displayGroups(); track group.id) {
+        <div class="factor-group" role="group" [attr.aria-label]="group.name">
+          <div class="factor-group-header">{{ group.name }}</div>
+          @for (factor of group.factors; track factor.id) {
+            <div role="listitem">
+              <app-factor-item [factor]="factor" />
+            </div>
+          }
         </div>
       }
     </div>

@@ -89,16 +89,16 @@ describe('prevPTB', () => {
     expect(f.meanShiftFn(false, defaults)).toBe(0);
   });
 
-  it('prior preterm: -5 days mean shift', () => {
-    expect(f.meanShiftFn(true, defaults)).toBe(-5);
+  it('prior preterm: no own shift (delegated to prevGestAge)', () => {
+    expect(f.meanShiftFn(true, defaults)).toBe(0);
   });
 
   it('no prior preterm: no SD shift', () => {
     expect(f.sdShiftFn(false, defaults)).toBe(0);
   });
 
-  it('prior preterm: +2.5 SD shift', () => {
-    expect(f.sdShiftFn(true, defaults)).toBe(2.5);
+  it('prior preterm: no own SD shift (delegated to prevGestAge)', () => {
+    expect(f.sdShiftFn(true, defaults)).toBe(0);
   });
 });
 
@@ -214,9 +214,15 @@ describe('progesterone', () => {
     expect(f.sdShiftFn(false, defaults)).toBe(0);
   });
 
-  it('used: +3 days mean, -1 SD', () => {
-    expect(f.meanShiftFn(true, defaults)).toBe(3);
-    expect(f.sdShiftFn(true, defaults)).toBe(-1);
+  it('used with normal cervix: no effect (requires short cervix)', () => {
+    expect(f.meanShiftFn(true, defaults)).toBe(0);
+    expect(f.sdShiftFn(true, defaults)).toBe(0);
+  });
+
+  it('used with short cervix: +3 days mean, -1 SD', () => {
+    const shortCervix = { ...defaults, cervixLength: 20 };
+    expect(f.meanShiftFn(true, shortCervix)).toBe(3);
+    expect(f.sdShiftFn(true, shortCervix)).toBe(-1);
   });
 });
 

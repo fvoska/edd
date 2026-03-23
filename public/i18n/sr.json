@@ -97,7 +97,10 @@
     "smoking": "Pušenje tokom trudnoće",
     "gdm": "Gestacijski dijabetes (GDM)",
     "progesterone": "Vaginalni progesteron",
-    "stressLevel": "Visoki psihosocijalni stres"
+    "stressLevel": "Visoki psihosocijalni stres",
+    "bmi": "BMI pre trudnoće",
+    "fetalSex": "Pol fetusa",
+    "cervixMeasureWeek": "Nedelja merenja grlića materice"
   },
   "badgeLabels": {
     "baseline": "bazno",
@@ -119,10 +122,17 @@
     "or14": "OR ~1.4",
     "none": "ništa",
     "induction38w": "indukcija ~38n",
-    "rr062": "RR 0.62 PTB",
     "notUsed": "ne koristi se",
     "or13": "OR ~1.3",
-    "notElevated": "nije povišeno"
+    "notElevated": "nije povišeno",
+    "rr06": "RR ~0.6 PTB",
+    "noEffect": "bez efekta",
+    "underweight": "pothranjenost",
+    "overweight": "prekomerna tež.",
+    "obese": "gojaznost",
+    "unknown": "nepoznato",
+    "femaleSex": "♀ ~0.4d ranije",
+    "maleSex": "♂ ~0.4d kasnije"
   },
   "sliderLabels": {
     "parity": [
@@ -130,6 +140,15 @@
       "2.",
       "3.",
       "4.+"
+    ],
+    "fetalSex": [
+      "Nepoznato",
+      "Žensko",
+      "Muško"
+    ],
+    "cervixMeasureWeek": [
+      "16n",
+      "32n"
     ]
   },
   "displayFns": {
@@ -138,18 +157,26 @@
       "2.",
       "3.",
       "4.+"
+    ],
+    "fetalSex": [
+      "Nepoznato",
+      "Žensko",
+      "Muško"
     ]
   },
   "factorDetails": {
     "parity": "<p>Druga i naredne trudnoće obično se završavaju porođajem ranije nego prva trudnoća. Velika prospektivna studija pokazala je da višerotke rađaju u proseku 3–5 dana ranije, sa užom distribucijom gestacijske starosti pri porođaju. Treća i kasnija trudnoća pokazuju sličan, ali nešto izraženiji efekat.</p><ul class=\"ref\"><li><a href=\"https://pubmed.ncbi.nlm.nih.gov/11425837/\" target=\"_blank\" rel=\"noopener\">Smith, G C. \"Use of Time to Event Analysis to Estimate the Normal Duration of Human Pregnancy.\" <i>Human Reproduction</i>, vol. 16, no. 7, 2001, pp. 1497–500.</a></li><li><a href=\"https://pubmed.ncbi.nlm.nih.gov/32316915/\" target=\"_blank\" rel=\"noopener\">Koullali, Bouchra, et al. \"The Association between Parity and Spontaneous Preterm Birth: A Population Based Study.\" <i>BMC Pregnancy Childbirth</i>, vol. 20, no. 1, 2020, p. 233.</a></li></ul>",
     "cervixLength": "<p>Transvaginalna dužina grlića materice merena u 20.–24. nedelji jedan je od najjačih kontinuiranih prediktora spontanog prevremenog porođaja. Ključna NEJM studija (Iams i sar., 1996., n=2915) pokazala je da je relativni rizik prevremenog porođaja (<35 nedelja) bio 6,2× na 10. percentilu (~26 mm) i 9,5× na 5. percentilu (~22 mm), u poređenju sa iznad 75. percentila (≥40 mm).</p><p>CL <25 mm je klinički prag koji koriste većina glavnih smernica (ACOG, RANZCOG). CL <25 mm pre 28. nedelje povezan je sa dvostruko većom učestalošću prevremenog porođaja u kombinaciji sa kontrakcijama (Berghella, PMC 5029998).</p><ul class=\"ref\"><li><a href=\"https://pubmed.ncbi.nlm.nih.gov/8569824/\" target=\"_blank\" rel=\"noopener\">Iams, J D, et al. \"The Length of the Cervix and the Risk of Spontaneous Premature Delivery.\" <i>The New England Journal of Medicine</i>, vol. 334, no. 9, 1996, pp. 567–72.</a></li><li><a href=\"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5029998/\" target=\"_blank\" rel=\"noopener\">O'Hara, Sandra, et al. \"Cervical Length for Predicting Preterm Birth and a Comparison of Ultrasonic Measurement Techniques.\" <i>Australasian Journal of Ultrasound in Medicine</i>, vol. 16, no. 3, 2013, pp. 124–134.</a></li><li><a href=\"https://pubmed.ncbi.nlm.nih.gov/21472815/\" target=\"_blank\" rel=\"noopener\">Hassan, S S, et al. \"Vaginal Progesterone Reduces the Rate of Preterm Birth in Women with a Sonographic Short Cervix.\" <i>Ultrasound in Obstetrics &amp; Gynecology</i>, vol. 38, no. 1, 2011, pp. 18–31.</a></li></ul>",
-    "prevPTB": "<p>Istorija spontanog prevremenog porođaja najjači je pojedinačni faktor rizika za ponovljeni prevremeni porođaj, sa 2,5 puta većim rizikom (21,7% naspram 8,8%) u poređenju sa ženama bez takve istorije. Rizik raste što je raniji bio prethodni porođaj — porođaj u 23.–27. nedelji nosi 3,1× rizik ponavljanja naspram 2,4× za porođaj u 35.–36. nedelji.</p><ul class=\"ref\"><li><a href=\"https://pubmed.ncbi.nlm.nih.gov/9609580/\" target=\"_blank\" rel=\"noopener\">Iams, J D, et al. \"The Preterm Prediction Study: Recurrence Risk of Spontaneous Preterm Birth.\" <i>American Journal of Obstetrics and Gynecology</i>, vol. 178, no. 5, 1998, pp. 1035–40.</a></li><li><a href=\"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3500643/\" target=\"_blank\" rel=\"noopener\">Mazaki-Tovi, Shali, et al. \"Recurrent Preterm Birth.\" <i>Seminars in Perinatology</i>, vol. 31, no. 3, 2007, pp. 142–58.</a></li><li><a href=\"https://pubmed.ncbi.nlm.nih.gov/34775676/\" target=\"_blank\" rel=\"noopener\">Tingleff, T, et al. \"Risk of Preterm Birth in Relation to History of Preterm Birth: A Population-Based Registry Study of 213 335 Women in Norway.\" <i>BJOG</i>, vol. 129, no. 6, 2022, pp. 900–907.</a></li></ul>",
+    "prevPTB": "<p>Istorija spontanog prevremenog porođaja najjači je pojedinačni faktor rizika za ponovljeni prevremeni porođaj, sa 2,5 puta većim rizikom (21,7% naspram 8,8%) prema pregledu Mazaki-Tovi i sar. (2007).</p><p>U ovom modelu, prekidač za prethodni prevremeni porođaj aktivira klizač gestacijske starosti ispod, koji određuje stvarni efekat na distribuciju verovatnoće.</p><ul class=\"ref\"><li><a href=\"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3500643/\" target=\"_blank\" rel=\"noopener\">Mazaki-Tovi, Shali, et al. &ldquo;Recurrent Preterm Birth.&rdquo; <i>Seminars in Perinatology</i>, vol. 31, no. 3, 2007, pp. 142–58.</a></li><li><a href=\"https://pubmed.ncbi.nlm.nih.gov/34775676/\" target=\"_blank\" rel=\"noopener\">Tingleff, T, et al. &ldquo;Risk of Preterm Birth...&rdquo; <i>BJOG</i>, vol. 129, no. 6, 2022, pp. 900–907.</a></li></ul>",
     "prevGestAge": "<p>Gestacijska starost pri prethodnom prevremenom porođaju značajno modifikuje rizik ponavljanja. Žene koje su rodile pre 28. nedelje imaju najviši rizik ponavljanja (~10,6× za vrlo rani prevremeni porođaj). Žene koje su rodile u 28.–34. nedelji imaju 2,7× rizik ponavljanja, a u 35.–36. nedelji: 2,4×. Prethodni terminalni porođaj, s druge strane, blago štiti od ranog ponavljanja u narednim trudnoćama.</p><ul class=\"ref\"><li><a href=\"https://pubmed.ncbi.nlm.nih.gov/10561648/\" target=\"_blank\" rel=\"noopener\">Mercer, B M, et al. \"The Preterm Prediction Study: Effect of Gestational Age and Cause of Preterm Birth on Subsequent Obstetric Outcome.\" <i>American Journal of Obstetrics and Gynecology</i>, vol. 181, no. 5, 1999, pp. 1216–21.</a></li><li><a href=\"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3500643/\" target=\"_blank\" rel=\"noopener\">Mazaki-Tovi, Shali, et al. \"Recurrent Preterm Birth.\" <i>Seminars in Perinatology</i>, vol. 31, no. 3, 2007, pp. 142–58.</a></li><li><a href=\"https://pubmed.ncbi.nlm.nih.gov/9609580/\" target=\"_blank\" rel=\"noopener\">Iams, J D, et al. \"The Preterm Prediction Study: Recurrence Risk of Spontaneous Preterm Birth.\" <i>American Journal of Obstetrics and Gynecology</i>, vol. 178, no. 5, 1998, pp. 1035–40.</a></li></ul>",
     "maternalAge": "<p>Napredna starost majke (AMA, ≥35 godina) povezana je sa umerenim povećanjem rizika prevremenog porođaja zbog viših stopa hipertenzije, dijabetesa, placentalne disfunkcije i višeplodnih trudnoća. Velika meta-analiza pokazala je da žene sa AMA u starosti 35–39 imaju OR 1,3–1,5 za prevremeni porođaj, sa porastom na ~1,9 za žene ≥40. S druge strane, tinejdžerske trudnoće (<18) takođe nose povišen rizik prevremenog porođaja zbog socioekonomskih i nutritivnih faktora.</p><ul class=\"ref\"><li><a href=\"https://pubmed.ncbi.nlm.nih.gov/25366100/\" target=\"_blank\" rel=\"noopener\">Cavazos-Rehg, Patricia A, et al. \"Maternal Age and Risk of Labor and Delivery Complications.\" <i>Maternal and Child Health Journal</i>, vol. 19, no. 6, 2015, pp. 1202–11.</a></li><li><a href=\"https://pubmed.ncbi.nlm.nih.gov/29385154/\" target=\"_blank\" rel=\"noopener\">Fuchs, Florent, et al. \"Effect of Maternal Age on the Risk of Preterm Birth: A Large Cohort Study.\" <i>PLoS One</i>, vol. 13, no. 1, 2018, p. e0191002.</a></li><li><a href=\"https://pubmed.ncbi.nlm.nih.gov/31337350/\" target=\"_blank\" rel=\"noopener\">Londero, Ambrogio P, et al. \"Maternal Age and the Risk of Adverse Pregnancy Outcomes: A Retrospective Cohort Study.\" <i>BMC Pregnancy Childbirth</i>, vol. 19, no. 1, 2019, p. 261.</a></li></ul>",
     "smoking": "<p>Pušenje majke tokom trudnoće povezano je sa dozno zavisnim povećanjem rizika prevremenog porođaja. Masivna analiza 25 miliona porođaja u SAD-u (PLOS Medicine 2020) pronašla je OR od približno 1,4 za bilo koji prevremeni porođaj (<37n) kod pušačica naspram nepušačica, sa porastom na OR ~2,0 za vrlo rani prevremeni porođaj (<28n). Efekat je posredovan placentalnom disfunkcijom, smanjenim uteroplacentalnim protokom krvi i inflamatornim putevima.</p><p>Efekat je pojačan kod žena starijih od 35 — pušenje kod starijih žena povezano je sa značajno više prevremenih porođaja i nižom prosečnom gestacijskom starošću u poređenju sa mlađim pušačicama.</p><ul class=\"ref\"><li><a href=\"https://pubmed.ncbi.nlm.nih.gov/32810187/\" target=\"_blank\" rel=\"noopener\">Liu, Buyun, et al. \"Maternal Cigarette Smoking before and during Pregnancy and the Risk of Preterm Birth: A Dose-Response Analysis of 25 Million Mother-Infant Pairs.\" <i>PLoS Medicine</i>, vol. 17, no. 8, 2020, p. e1003158.</a></li><li><a href=\"https://pubmed.ncbi.nlm.nih.gov/15203816/\" target=\"_blank\" rel=\"noopener\">Cnattingius, Sven. \"The Epidemiology of Smoking during Pregnancy: Smoking Prevalence, Maternal Characteristics, and Pregnancy Outcomes.\" <i>Nicotine &amp; Tobacco Research</i>, vol. 6, Suppl 2, 2004, pp. S125–40.</a></li><li><a href=\"https://pubmed.ncbi.nlm.nih.gov/3940309/\" target=\"_blank\" rel=\"noopener\">Shiono, P H, et al. \"Smoking and Drinking During Pregnancy. Their Effects on Preterm Birth.\" <i>JAMA</i>, vol. 255, no. 1, 1986, pp. 82–84.</a></li></ul>",
     "gdm": "<p>Gestacijski dijabetes povezan je sa bimodalnim efektom na gestacijsku starost pri porođaju. Iako GDM sam po sebi nije jak pokretač spontanog prevremenog porođaja, kliničke smernice često preporučuju indukciju porođaja u 38.–39. nedelji kod GDM trudnoća kako bi se smanjio rizik makrosomije, distocije ramena i mrtvorođenosti. To pomera distribuciju udesno za vrlo rani porođaj, ali koncentriše verovatnoću oko 38.–40. nedelje. GDM sa lošom glikemijskom kontrolom povećava rizik ranije indukcije. Žene sa GDM-om obično su rađale elektivno oko 38. nedelje u nekoliko velikih kohorti.</p><ul class=\"ref\"><li><a href=\"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4934937/\" target=\"_blank\" rel=\"noopener\">Berger, Howard, and Nir Melamed. \"Timing of Delivery in Women with Diabetes in Pregnancy.\" <i>Obstetric Medicine</i>, vol. 7, no. 1, 2014, pp. 8–16.</a></li><li><a href=\"https://pubmed.ncbi.nlm.nih.gov/15951574/\" target=\"_blank\" rel=\"noopener\">Crowther, Caroline A, et al. \"Effect of Treatment of Gestational Diabetes Mellitus on Pregnancy Outcomes.\" <i>The New England Journal of Medicine</i>, vol. 352, no. 24, 2005, pp. 2477–86.</a></li><li>ACOG Practice Bulletin No. 190</li></ul>",
-    "progesterone": "<p>Vaginalni progesteron kod žena sa kratkim grlićem materice (≤25 mm) značajno smanjuje spontani prevremeni porođaj. Meta-analiza 5 RCT-ova citirana od RANZCOG-a pokazala je da je dnevni vaginalni progesteron povezan sa smanjenjem PTB-a <33 nedelje (RR 0,62, 95% CI 0,42–0,92) i smanjenim RDS-om, neonatalnim morbiditetom i prijemima u NICU. Meta-analiza Romero i sar. (2012.) potvrdila je korist za sPTB <33n. Efekat je najveći kod žena sa CL ≤15 mm.</p><p>U ovom modelu pretpostavlja se da lečenje pomera distribuciju ka kasnijem porođaju i sužava raspon (koncentrišući verovatnoću bliže terminu).</p><ul class=\"ref\"><li><a href=\"https://pubmed.ncbi.nlm.nih.gov/22284156/\" target=\"_blank\" rel=\"noopener\">Romero, Roberto, et al. \"Vaginal Progesterone in Women with an Asymptomatic Sonographic Short Cervix in the Midtrimester Decreases Preterm Delivery and Neonatal Morbidity: A Systematic Review and Metaanalysis of Individual Patient Data.\" <i>American Journal of Obstetrics and Gynecology</i>, vol. 206, no. 2, 2012, pp. 124.e1–19.</a></li><li>RANZCOG C-Obs 27 (2018)</li><li><a href=\"https://pubmed.ncbi.nlm.nih.gov/21472815/\" target=\"_blank\" rel=\"noopener\">Hassan, S S, et al. \"Vaginal Progesterone Reduces the Rate of Preterm Birth in Women with a Sonographic Short Cervix.\" <i>Ultrasound in Obstetrics &amp; Gynecology</i>, vol. 38, no. 1, 2011, pp. 18–31.</a></li></ul>",
-    "stressLevel": "<p>Hronični psihosocijalni stres aktivira hipotalamo-hipofizno-adrenalnu (HPA) osu, povišavajući kortizol i CRH — istu hormonsku kaskadu koja pokreće početak porođaja. Meta-analize dosledno povezuju visoki percipirani stres, anksioznost i depresiju sa 30–50% povećanjem rizika prevremenog porođaja (OR ~1,3–1,5). Akutni stresori poput nasilja u partnerskom odnosu nose još veći rizik.</p><p>Stres je takođe sinergistički sa drugim faktorima: kombinacija visokog stresa + kratkog grlića materice + prethodnog PTB-a značajno pojačava rizik.</p><ul class=\"ref\"><li><a href=\"https://pubmed.ncbi.nlm.nih.gov/12505886/\" target=\"_blank\" rel=\"noopener\">Dole, N, et al. \"Maternal Stress and Preterm Birth.\" <i>American Journal of Epidemiology</i>, vol. 157, no. 1, 2003, pp. 14–24.</a></li><li><a href=\"https://pubmed.ncbi.nlm.nih.gov/11573837/\" target=\"_blank\" rel=\"noopener\">Wadhwa, P D, et al. \"Stress and Preterm Birth: Neuroendocrine, Immune/Inflammatory, and Vascular Mechanisms.\" <i>Maternal and Child Health Journal</i>, vol. 5, no. 2, 2001, pp. 119–25.</a></li><li><a href=\"https://pubmed.ncbi.nlm.nih.gov/24216160/\" target=\"_blank\" rel=\"noopener\">Shapiro, Gabriel D, et al. \"Psychosocial Stress in Pregnancy and Preterm Birth: Associations and Mechanisms.\" <i>Journal of Perinatal Medicine</i>, vol. 41, no. 6, 2013, pp. 631–45.</a></li></ul>"
+    "progesterone": "<p>Vaginalni progesteron kod žena sa kratkim grlićem materice (≤25 mm) značajno smanjuje spontani prevremeni porođaj. Meta-analiza Romero i sar. (2012.) pokazala je RR 0,58 (95% CI 0,42–0,80) za PTB &lt;33 nedelje. Hassan i sar. (2011.) pronašli su RR 0,62 za PTB &lt;35 nedelja.</p><p>U ovom modelu efekat progesterona primenjuje se samo kada je dužina grlića materice kratka.</p><ul class=\"ref\"><li><a href=\"https://pubmed.ncbi.nlm.nih.gov/22284156/\" target=\"_blank\" rel=\"noopener\">Romero, Roberto, et al. &ldquo;Vaginal Progesterone...&rdquo; <i>AJOG</i>, vol. 206, no. 2, 2012, pp. 124.e1–19.</a></li><li><a href=\"https://pubmed.ncbi.nlm.nih.gov/21472815/\" target=\"_blank\" rel=\"noopener\">Hassan, S S, et al. &ldquo;Vaginal Progesterone...&rdquo; <i>Ultrasound Obstet Gynecol</i>, vol. 38, no. 1, 2011, pp. 18–31.</a></li></ul>",
+    "stressLevel": "<p>Hronični psihosocijalni stres aktivira hipotalamo-hipofizno-adrenalnu (HPA) osu, povišavajući kortizol i CRH — istu hormonsku kaskadu koja pokreće početak porođaja. Meta-analize dosledno povezuju visoki percipirani stres, anksioznost i depresiju sa 30–50% povećanjem rizika prevremenog porođaja (OR ~1,3–1,5). Akutni stresori poput nasilja u partnerskom odnosu nose još veći rizik.</p><p>Stres je takođe sinergistički sa drugim faktorima: kombinacija visokog stresa + kratkog grlića materice + prethodnog PTB-a značajno pojačava rizik.</p><ul class=\"ref\"><li><a href=\"https://pubmed.ncbi.nlm.nih.gov/12505886/\" target=\"_blank\" rel=\"noopener\">Dole, N, et al. \"Maternal Stress and Preterm Birth.\" <i>American Journal of Epidemiology</i>, vol. 157, no. 1, 2003, pp. 14–24.</a></li><li><a href=\"https://pubmed.ncbi.nlm.nih.gov/11573837/\" target=\"_blank\" rel=\"noopener\">Wadhwa, P D, et al. \"Stress and Preterm Birth: Neuroendocrine, Immune/Inflammatory, and Vascular Mechanisms.\" <i>Maternal and Child Health Journal</i>, vol. 5, no. 2, 2001, pp. 119–25.</a></li><li><a href=\"https://pubmed.ncbi.nlm.nih.gov/24216160/\" target=\"_blank\" rel=\"noopener\">Shapiro, Gabriel D, et al. \"Psychosocial Stress in Pregnancy and Preterm Birth: Associations and Mechanisms.\" <i>Journal of Perinatal Medicine</i>, vol. 41, no. 6, 2013, pp. 631–45.</a></li></ul>",
+    "bmi": "<p>BMI pre trudnoće značajan je prediktor gestacijske starosti pri porođaju. Velika švedska registarska studija (n=186.087 prvorotki) pokazala je da gojazne žene imaju značajno dužu prosječnu gestacijsku starost i 39–66% veći rizik od prenošene trudnoće (≥42 nedelje).</p><ul class=\"ref\"><li><a href=\"https://pubmed.ncbi.nlm.nih.gov/18410655/\" target=\"_blank\" rel=\"noopener\">Denison, F C, et al. &ldquo;Maternal Obesity...&rdquo; <i>BMC Pregnancy and Childbirth</i>, vol. 8, 2008, p. 27.</a></li></ul>",
+    "fetalSex": "<p>Muški pol fetusa povezan je sa nešto dužom gestacijom. Švedska studija na 656.423 jednoplodna porođaja pokazala je prosječnu gestacijsku starost od 280,6 dana za muškarce naspram 279,8 dana za žene — razlika od 0,8 dana.</p><ul class=\"ref\"><li><a href=\"https://pubmed.ncbi.nlm.nih.gov/12389008/\" target=\"_blank\" rel=\"noopener\">Divon, M Y, et al. &ldquo;Male Gender Predisposes to Prolongation of Pregnancy.&rdquo; <i>AJOG</i>, vol. 187, no. 4, 2002, pp. 1081–83.</a></li></ul>",
+    "cervixMeasureWeek": "<p>Klinički značaj dužine grlića materice zavisi od vremena merenja. Normalna dužina se smanjuje tokom trudnoće: približno 38 mm u 16. nedelji, 35 mm u 20.–24. nedelji i 30 mm u 28. nedelji.</p><ul class=\"ref\"><li><a href=\"https://pubmed.ncbi.nlm.nih.gov/8569824/\" target=\"_blank\" rel=\"noopener\">Iams, J D, et al. &ldquo;The Length of the Cervix...&rdquo; <i>NEJM</i>, vol. 334, no. 9, 1996, pp. 567–72.</a></li></ul>"
   },
   "wellbeingLinks": [
     {
@@ -179,5 +206,15 @@
   "pageTitle": "Any Day Now — Kalendar Verovatnoće Porođaja",
   "weekLabel": "n",
   "updateAvailable": "Nova verzija je dostupna.",
-  "reload": "Osveži"
+  "reload": "Osveži",
+  "factorNotes": {
+    "prevPTBGated": "Prilagodite klizač gestacijske starosti ispod za određivanje efekta.",
+    "progesteroneNoEffect": "Bez efekta — dokazi podržavaju progesteron samo za kratko grlić materice. Postavite dužinu grlića materice ispod referentne vrednosti."
+  },
+  "factorGroupNames": {
+    "history": "Istorija trudnoće",
+    "cervix": "Procena grlića materice",
+    "maternal": "Majka i beba",
+    "lifestyle": "Životni stil i medicinsko"
+  }
 }
