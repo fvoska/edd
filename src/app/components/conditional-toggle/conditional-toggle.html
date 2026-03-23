@@ -14,12 +14,32 @@
     <span class="slider"></span>
   </label>
 
-  <span
-    class="cutoff-badge"
-    [class.active]="isActive()"
-    aria-live="polite">
-    {{ cutoffStr() }}
-  </span>
+  @if (isActive()) {
+    <button
+      class="cutoff-badge active"
+      (click)="openDatePicker()"
+      [attr.aria-label]="('stillPregnant' | transloco) + ' ' + cutoffStr()"
+      type="button">
+      {{ cutoffStr() }}
+    </button>
+  } @else {
+    <span class="cutoff-badge" aria-live="polite">
+      {{ cutoffStr() }}
+    </span>
+  }
+
+  <input
+    #datePicker
+    type="date"
+    class="hidden-date-input"
+    [value]="cutoffISO()"
+    (change)="onDatePicked($event)"
+    tabindex="-1"
+    aria-hidden="true" />
+
+  @if (isActive() && !isCutoffToday()) {
+    <button class="today-btn" (click)="setToday()">{{ 'setToToday' | transloco }}</button>
+  }
 </div>
 
 <p class="toggle-hint">{{ hintText() }}</p>

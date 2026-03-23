@@ -64,10 +64,10 @@
     font-size: 14px;
     color: var(--deep, #3d2b30);
     cursor: pointer;
-    outline: none;
   }
 
-  .lang-dropdown select:focus {
+  .lang-dropdown select:focus:not(:focus-visible) {
+    outline: none;
     border-color: var(--rose, #d4826a);
   }
 }

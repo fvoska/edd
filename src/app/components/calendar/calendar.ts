@@ -30,10 +30,22 @@ export class Calendar {
     return map;
   });
 
+  /** Base (pre-conditional) probability lookup — used to decide which months to show */
+  private readonly baseProbLookup = computed<Map<string, number>>(() => {
+    const days = this.prob.allDays();
+    const probs = this.prob.buildBaseProbs();
+    const map = new Map<string, number>();
+    days.forEach((d, i) => {
+      const key = `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
+      map.set(key, probs[i] ?? 0);
+    });
+    return map;
+  });
+
   readonly months = computed<{ year: number; month: number }[]>(() => {
     const days = this.prob.allDays();
-    const probs = this.prob.probabilities();
-    const lookup = this.probLookup();
+    // Use base probabilities so conditional mode doesn't hide entire months
+    const lookup = this.baseProbLookup();
 
     // Collect unique year-month combos
     const seen = new Set<string>();
@@ -44,7 +56,7 @@ export class Calendar {
       if (seen.has(key)) continue;
       seen.add(key);
 
-      // Check if this month has any meaningful probability
+      // Check if this month has any meaningful base probability
       const y = d.getFullYear();
       const m = d.getMonth();
       const daysInMonth = new Date(y, m + 1, 0).getDate();

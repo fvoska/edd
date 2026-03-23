@@ -64,6 +64,12 @@ body::after {
   }
 }
 
+/* Consistent focus-visible outline for all interactive elements */
+:focus-visible {
+  outline: 2px solid var(--rose, #d4826a);
+  outline-offset: 2px;
+}
+
 a {
   color: var(--rose);
   text-decoration: none;

@@ -99,9 +99,8 @@ export class MonthCalendar {
         date.getMonth() === today.getMonth() &&
         date.getDate() === today.getDate();
 
-      const cutoffEOD = new Date(cutoff);
-      cutoffEOD.setHours(23, 59, 59, 999);
-      const isZeroed = conditionalMode && date <= cutoffEOD;
+      const cutoffSOD = new Date(cutoff.getFullYear(), cutoff.getMonth(), cutoff.getDate());
+      const isZeroed = conditionalMode && date < cutoffSOD;
 
       const isCutoff = conditionalMode
         ? date.getFullYear() === cutoff.getFullYear() &&

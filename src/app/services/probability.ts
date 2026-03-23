@@ -143,11 +143,11 @@ export class Probability {
     if (!this.state.conditionalMode()) return base;
 
     const cutoff = this.state.cutoffDate();
-    const cutEOD = new Date(cutoff);
-    cutEOD.setHours(23, 59, 59, 999);
+    const cutSOD = new Date(cutoff.getFullYear(), cutoff.getMonth(), cutoff.getDate());
 
     const days = this.allDays();
-    const adj = days.map((d, i) => d <= cutEOD ? 0 : base[i]);
+    // "Still pregnant as of X" means birth didn't happen before X, but could happen on X
+    const adj = days.map((d, i) => d < cutSOD ? 0 : base[i]);
     const tot = adj.reduce((a, b) => a + b, 0);
     return tot > 0 ? adj.map(p => p / tot) : adj;
   }

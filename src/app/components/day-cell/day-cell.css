@@ -26,6 +26,12 @@
   z-index: 10;
 }
 
+:host(.clickable) .day-cell-inner:focus-visible {
+  outline: 2px solid var(--rose, #d4826a);
+  outline-offset: 2px;
+  z-index: 10;
+}
+
 :host(.empty) .day-cell-inner {
   background: transparent !important;
   pointer-events: none;

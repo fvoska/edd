@@ -23,6 +23,9 @@
   font-size: 15px;
   color: var(--deep, #3d2b30);
   cursor: pointer;
+}
+
+.date-picker input[type="date"]:focus:not(:focus-visible) {
   outline: none;
 }
 
