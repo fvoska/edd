@@ -1,5 +1,5 @@
 {
-  "subtitle": "Estimated Birth Window",
+  "subtitle": "Any Day Now",
   "heading": "When will your baby <em>arrive</em>?",
   "headerNote": "Adjust the due date and clinical factors to personalise the probability distribution.",
   "dueDate": "Due date",
@@ -168,7 +168,7 @@
   "conflictKeepLocal": "Keep mine",
   "conflictApplyUrl": "Use link settings",
   "madeBy": "Made by",
-  "pageTitle": "Birth Probability Calendar",
+  "pageTitle": "Any Day Now — Birth Probability Calendar",
   "weekLabel": "w",
   "updateAvailable": "A new version is available.",
   "reload": "Reload"

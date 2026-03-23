@@ -6,7 +6,7 @@
   },
   "newProjectRoot": "projects",
   "projects": {
-    "edd": {
+    "any-day-now": {
       "projectType": "application",
       "schematics": {
         "@schematics/angular:class": {
@@ -86,10 +86,10 @@
           "builder": "@angular/build:dev-server",
           "configurations": {
             "production": {
-              "buildTarget": "edd:build:production"
+              "buildTarget": "any-day-now:build:production"
             },
             "development": {
-              "buildTarget": "edd:build:development"
+              "buildTarget": "any-day-now:build:development"
             }
           },
           "defaultConfiguration": "development"

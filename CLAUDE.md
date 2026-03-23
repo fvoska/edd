@@ -4,12 +4,12 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What is this
 
-Edd is a pregnancy due date probability calculator — a single-page Angular PWA that shows a calendar heatmap of birth probability based on configurable medical/lifestyle risk factors. Deployed to Vercel.
+Any Day Now is a pregnancy due date probability calculator — a single-page Angular PWA that shows a calendar heatmap of birth probability based on configurable medical/lifestyle risk factors. Deployed to Vercel at any-day-now.voska.tech.
 
 ## Commands
 
 - `pnpm start` — dev server on localhost:4200
-- `pnpm build` — production build (output: `dist/edd/browser/`)
+- `pnpm build` — production build (output: `dist/any-day-now/browser/`)
 - `pnpm test` — run unit tests (Vitest via Angular CLI)
 
 ## Architecture
