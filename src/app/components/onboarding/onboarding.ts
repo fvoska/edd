@@ -48,6 +48,8 @@ export class Onboarding {
       return `${t(key)} <span class="tour-step-counter">${stepNum}/${TOTAL_STEPS}</span>`;
     };
 
+    const isMobile = window.innerWidth <= 760;
+
     const eddMonthEl = () => {
       const eddCell = document.querySelector('.due-date');
       return eddCell?.closest('app-month-calendar') as HTMLElement ?? '.layout-stats';
@@ -57,7 +59,7 @@ export class Onboarding {
       useModalOverlay: true,
       defaultStepOptions: {
         classes: 'adn-tour-step',
-        scrollTo: { behavior: 'smooth', block: 'center' },
+        scrollTo: { behavior: 'smooth', block: isMobile ? 'start' : 'center' },
         cancelIcon: { enabled: true },
         modalOverlayOpeningPadding: 8,
         modalOverlayOpeningRadius: 16,
@@ -84,7 +86,7 @@ export class Onboarding {
       id: 'factors-panel',
       title: stepTitle('onboardingFactorsPanelTitle'),
       text: t('onboardingFactorsPanelBody'),
-      attachTo: { element: '.layout-factors', on: window.innerWidth > 760 ? 'right' : 'top' },
+      attachTo: { element: '.layout-factors', on: isMobile ? 'bottom' : 'right' },
       scrollTo: { behavior: 'smooth', block: 'start' },
       when: {
         show: () => {
