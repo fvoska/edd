@@ -14,7 +14,9 @@
   "panelShow": "Show ▾",
   "panelHide": "Hide ▴",
   "peakDay": "Peak day",
+  "peakDayTooltip": "The single day with the highest birth probability",
   "expectedDay": "Expected day",
+  "expectedDayTooltip": "The probability-weighted average birth date",
   "window50": "50% window",
   "shiftBaseline": "Shift vs baseline",
   "baseDist": "Base distribution",
@@ -33,7 +35,7 @@
   "step4": "<strong>Normalisation.</strong> All per-day values are scaled so that the total probability across the entire birth window sums to 100%.",
   "step5": "<strong>Conditional mode.</strong> When \"Still pregnant as of\" is active, any day on or before the cutoff is zeroed out, and the remaining probabilities are renormalised — a simple application of Bayes' theorem.",
   "explainerNote": "Factor magnitudes are calibrated to published odds ratios and mean gestational age shifts from peer-reviewed studies (cited in each factor's detail panel). The model is a deliberate simplification — it captures the direction and rough magnitude of each risk factor, but does not model interaction effects between factors, and should not be used as a clinical tool.",
-  "shareView": "Share this view",
+  "shareView": "Share",
   "linkCopied": "Link copied!",
   "shareDialogTitle": "Share",
   "shareDialogDesc": "The link has been copied to your clipboard. You can also share it directly.",
@@ -135,34 +137,34 @@
     "maleSex": "♂ ~0.4d later"
   },
   "sliderLabels": {
-    "parity": [
-      "1st",
-      "2nd",
-      "3rd",
-      "4+"
-    ],
-    "fetalSex": [
-      "Unknown",
-      "Female",
-      "Male"
-    ],
-    "cervixMeasureWeek": [
-      "16w",
-      "32w"
-    ]
+    "parity": {
+      "0": "1st",
+      "1": "2nd",
+      "2": "3rd",
+      "3": "4th+"
+    },
+    "fetalSex": {
+      "0": "Unknown",
+      "1": "Female",
+      "2": "Male"
+    },
+    "cervixMeasureWeek": {
+      "0": "16w",
+      "1": "32w"
+    }
   },
   "displayFns": {
-    "parity": [
-      "1st",
-      "2nd",
-      "3rd",
-      "4th+"
-    ],
-    "fetalSex": [
-      "Unknown",
-      "Female",
-      "Male"
-    ]
+    "parity": {
+      "0": "1st",
+      "1": "2nd",
+      "2": "3rd",
+      "3": "4th+"
+    },
+    "fetalSex": {
+      "0": "Unknown",
+      "1": "Female",
+      "2": "Male"
+    }
   },
   "factorDetails": {
     "parity": "<p>Second and subsequent pregnancies tend to deliver earlier than first pregnancies. A time-to-event analysis found nulliparous women had a median gestation of 284 days vs 282 for multiparous women, with nulliparity independently prolonging pregnancy duration. A large Dutch population study (n=802,119) found nulliparity independently associated with spontaneous preterm birth &lt;37 weeks (OR 1.95, 95% CI 1.89–2.00). Parity primarily affects variance in gestational duration rather than just the mean.</p><ul class=\"ref\"><li><a href=\"https://pubmed.ncbi.nlm.nih.gov/11425837/\" target=\"_blank\" rel=\"noopener\">Smith, G C. \"Use of Time to Event Analysis to Estimate the Normal Duration of Human Pregnancy.\" <i>Human Reproduction</i>, vol. 16, no. 7, 2001, pp. 1497–500.</a></li><li><a href=\"https://pubmed.ncbi.nlm.nih.gov/32316915/\" target=\"_blank\" rel=\"noopener\">Koullali, Bouchra, et al. \"The Association between Parity and Spontaneous Preterm Birth: A Population Based Study.\" <i>BMC Pregnancy Childbirth</i>, vol. 20, no. 1, 2020, p. 233.</a></li></ul>",

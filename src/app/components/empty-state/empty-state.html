@@ -3,14 +3,9 @@
   <h2 [innerHTML]="'emptyHeading' | transloco"></h2>
   <p class="empty-hint">{{ 'emptyHint' | transloco }}</p>
 
-  <div class="empty-date-picker">
-    <label for="empty-edd">{{ 'estDueDate' | transloco }}</label>
-    <input
-      id="empty-edd"
-      type="date"
-      (change)="onEddChange($event)"
-      aria-label="Estimated due date" />
-  </div>
+  <app-date-picker
+    [label]="'estDueDate' | transloco"
+    (dateChange)="eddSelected.emit($event)" />
 
   <p class="empty-disclaimer">{{ 'disclaimer' | transloco }}</p>
 </section>

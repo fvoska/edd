@@ -1,10 +1,10 @@
 <div class="stats-wrapper">
   <div class="stats-bar" role="region" aria-label="Statistics summary">
-    <div class="stat-card">
+    <div class="stat-card" [title]="'peakDayTooltip' | transloco">
       <span class="stat-label">{{ 'peakDay' | transloco }}</span>
       <span class="stat-value">{{ peakDayStr() }}</span>
     </div>
-    <div class="stat-card">
+    <div class="stat-card" [title]="'expectedDayTooltip' | transloco">
       <span class="stat-label">{{ 'expectedDay' | transloco }}</span>
       <span class="stat-value">{{ expectedDayStr() }}</span>
     </div>

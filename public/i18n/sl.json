@@ -14,7 +14,9 @@
   "panelShow": "Prikaži ▾",
   "panelHide": "Skrij ▴",
   "peakDay": "Najverjetnejši dan",
+  "peakDayTooltip": "Dan z najvišjo verjetnostjo poroda",
   "expectedDay": "Pričakovani dan",
+  "expectedDayTooltip": "Z verjetnostjo uteženi povprečni datum poroda",
   "window50": "50% okno",
   "shiftBaseline": "Premik od baznega",
   "baseDist": "Bazna porazdelitev",
@@ -33,7 +35,7 @@
   "step4": "<strong>Normalizacija.</strong> Vse dnevne vrednosti so skalirane tako, da celotna verjetnost čez celotno okno poroda znaša 100%.",
   "step5": "<strong>Pogojni način.</strong> Ko je \"Še noseča od\" aktivno, se vsi dnevi do mejne točke ničlajo, preostale verjetnosti pa se renormalizirajo — preprosta uporaba Bayesovega izreka.",
   "explainerNote": "Velikosti dejavnikov so kalibrirane glede na objavljene razmerja obetov in premike povprečne gestacijske starosti iz recenziranih študij (navedene v podrobnem panelu vsakega dejavnika). Model je namerno poenostavljen — zajema smer in grobo velikost vsakega dejavnika tveganja, vendar ne modelira interakcijskih učinkov med dejavniki in se ne sme uporabljati kot klinično orodje.",
-  "shareView": "Deli ta pogled",
+  "shareView": "Deli",
   "linkCopied": "Povezava kopirana!",
   "shareDialogTitle": "Deli",
   "shareDialogDesc": "Povezava je bila kopirana v odložišče. Lahko jo tudi neposredno delite.",
@@ -135,34 +137,34 @@
     "maleSex": "♂ ~0.4d pozneje"
   },
   "sliderLabels": {
-    "parity": [
-      "1.",
-      "2.",
-      "3.",
-      "4.+"
-    ],
-    "fetalSex": [
-      "Neznano",
-      "Ženski",
-      "Moški"
-    ],
-    "cervixMeasureWeek": [
-      "16t",
-      "32t"
-    ]
+    "parity": {
+      "0": "1.",
+      "1": "2.",
+      "2": "3.",
+      "3": "4.+"
+    },
+    "fetalSex": {
+      "0": "Neznano",
+      "1": "Ženski",
+      "2": "Moški"
+    },
+    "cervixMeasureWeek": {
+      "0": "16t",
+      "1": "32t"
+    }
   },
   "displayFns": {
-    "parity": [
-      "1.",
-      "2.",
-      "3.",
-      "4.+"
-    ],
-    "fetalSex": [
-      "Neznano",
-      "Ženski",
-      "Moški"
-    ]
+    "parity": {
+      "0": "1.",
+      "1": "2.",
+      "2": "3.",
+      "3": "4.+"
+    },
+    "fetalSex": {
+      "0": "Neznano",
+      "1": "Ženski",
+      "2": "Moški"
+    }
   },
   "factorDetails": {
     "parity": "<p>Druga in nadaljnje nosečnosti se običajno končajo s porodom prej kot prva nosečnost. Velika prospektivna študija je pokazala, da mnogorodke rodijo v povprečju 3–5 dni prej, z ožjo porazdelitvijo gestacijske starosti ob porodu. Tretja in poznejše nosečnosti kažejo podoben, a nekoliko bolj izražen učinek.</p><ul class=\"ref\"><li><a href=\"https://pubmed.ncbi.nlm.nih.gov/11425837/\" target=\"_blank\" rel=\"noopener\">Smith, G C. \"Use of Time to Event Analysis to Estimate the Normal Duration of Human Pregnancy.\" <i>Human Reproduction</i>, vol. 16, no. 7, 2001, pp. 1497–500.</a></li><li><a href=\"https://pubmed.ncbi.nlm.nih.gov/32316915/\" target=\"_blank\" rel=\"noopener\">Koullali, Bouchra, et al. \"The Association between Parity and Spontaneous Preterm Birth: A Population Based Study.\" <i>BMC Pregnancy Childbirth</i>, vol. 20, no. 1, 2020, p. 233.</a></li></ul>",

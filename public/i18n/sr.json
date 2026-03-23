@@ -14,7 +14,9 @@
   "panelShow": "Prikaži ▾",
   "panelHide": "Sakrij ▴",
   "peakDay": "Najverovatniji dan",
+  "peakDayTooltip": "Dan sa najvećom verovatnoćom porođaja",
   "expectedDay": "Očekivani dan",
+  "expectedDayTooltip": "Verovatnoćom ponderisani prosečni datum porođaja",
   "window50": "50% prozor",
   "shiftBaseline": "Pomak od baznog",
   "baseDist": "Bazna distribucija",
@@ -33,7 +35,7 @@
   "step4": "<strong>Normalizacija.</strong> Sve dnevne vrednosti skalirane su tako da ukupna verovatnoća kroz ceo prozor porođaja iznosi 100%.",
   "step5": "<strong>Uslovni režim.</strong> Kada je \"Još trudna od\" aktivno, svi dani do granične tačke se nuliraju, a preostale verovatnoće se renormalizuju — jednostavna primena Bajesove teoreme.",
   "explainerNote": "Veličine faktora kalibrisane su prema objavljenim odnosima izgleda i pomacima srednje gestacijske dobi iz recenziranih studija (citirane u detaljnom panelu svakog faktora). Model je namerno pojednostavljen — obuhvata smer i grubu veličinu svakog faktora rizika, ali ne modelira interakcione efekte između faktora i ne sme se koristiti kao klinički alat.",
-  "shareView": "Podeli ovaj prikaz",
+  "shareView": "Podeli",
   "linkCopied": "Link kopiran!",
   "shareDialogTitle": "Podeli",
   "shareDialogDesc": "Link je kopiran u klipbord. Možete ga i direktno podeliti.",
@@ -135,34 +137,34 @@
     "maleSex": "♂ ~0.4d kasnije"
   },
   "sliderLabels": {
-    "parity": [
-      "1.",
-      "2.",
-      "3.",
-      "4.+"
-    ],
-    "fetalSex": [
-      "Nepoznato",
-      "Žensko",
-      "Muško"
-    ],
-    "cervixMeasureWeek": [
-      "16n",
-      "32n"
-    ]
+    "parity": {
+      "0": "1.",
+      "1": "2.",
+      "2": "3.",
+      "3": "4.+"
+    },
+    "fetalSex": {
+      "0": "Nepoznato",
+      "1": "Žensko",
+      "2": "Muško"
+    },
+    "cervixMeasureWeek": {
+      "0": "16n",
+      "1": "32n"
+    }
   },
   "displayFns": {
-    "parity": [
-      "1.",
-      "2.",
-      "3.",
-      "4.+"
-    ],
-    "fetalSex": [
-      "Nepoznato",
-      "Žensko",
-      "Muško"
-    ]
+    "parity": {
+      "0": "1.",
+      "1": "2.",
+      "2": "3.",
+      "3": "4.+"
+    },
+    "fetalSex": {
+      "0": "Nepoznato",
+      "1": "Žensko",
+      "2": "Muško"
+    }
   },
   "factorDetails": {
     "parity": "<p>Druga i naredne trudnoće obično se završavaju porođajem ranije nego prva trudnoća. Velika prospektivna studija pokazala je da višerotke rađaju u proseku 3–5 dana ranije, sa užom distribucijom gestacijske starosti pri porođaju. Treća i kasnija trudnoća pokazuju sličan, ali nešto izraženiji efekat.</p><ul class=\"ref\"><li><a href=\"https://pubmed.ncbi.nlm.nih.gov/11425837/\" target=\"_blank\" rel=\"noopener\">Smith, G C. \"Use of Time to Event Analysis to Estimate the Normal Duration of Human Pregnancy.\" <i>Human Reproduction</i>, vol. 16, no. 7, 2001, pp. 1497–500.</a></li><li><a href=\"https://pubmed.ncbi.nlm.nih.gov/32316915/\" target=\"_blank\" rel=\"noopener\">Koullali, Bouchra, et al. \"The Association between Parity and Spontaneous Preterm Birth: A Population Based Study.\" <i>BMC Pregnancy Childbirth</i>, vol. 20, no. 1, 2020, p. 233.</a></li></ul>",
