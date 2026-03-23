@@ -1,0 +1,133 @@
+<div class="timeline-wrap" #container role="img" aria-label="Birth probability timeline">
+  <svg
+    [attr.width]="svgWidth()"
+    [attr.height]="svgHeight"
+    [attr.viewBox]="'0 0 ' + svgWidth() + ' ' + svgHeight"
+    class="chart-svg"
+    (mousemove)="onMouseMove($event)"
+    (mouseleave)="onMouseLeave()">
+
+    <defs>
+      <linearGradient id="areaGradient" x1="0" x2="0" y1="0" y2="1">
+        @for (stop of gradientStops(); track $index) {
+          <stop [attr.offset]="stop.offset" [attr.stop-color]="stop.color" stop-opacity="0.85" />
+        }
+      </linearGradient>
+      <linearGradient id="areaGradientFaded" x1="0" x2="0" y1="0" y2="1">
+        @for (stop of gradientStops(); track $index) {
+          <stop [attr.offset]="stop.offset" [attr.stop-color]="stop.color" stop-opacity="0.25" />
+        }
+      </linearGradient>
+    </defs>
+
+    <!-- Y-axis gridlines -->
+    @for (tick of yTicks(); track tick.label) {
+      <line
+        [attr.x1]="48"
+        [attr.y1]="tick.y"
+        [attr.x2]="svgWidth() - 16"
+        [attr.y2]="tick.y"
+        class="gridline" />
+      <text
+        [attr.x]="42"
+        [attr.y]="tick.y + 4"
+        class="y-label">{{ tick.label }}</text>
+    }
+
+    <!-- Filled area -->
+    <path [attr.d]="areaPath()" fill="url(#areaGradient)" class="area-fill" />
+
+    <!-- Curve line -->
+    <path [attr.d]="linePath()" fill="none" stroke="var(--deep, #3d2b30)" stroke-width="2" class="curve-line" />
+
+    <!-- Cutoff zone overlay -->
+    @if (cutoffMarker(); as cutoff) {
+      <rect
+        x="48"
+        [attr.y]="24"
+        [attr.width]="cutoff.x - 48"
+        [attr.height]="260"
+        fill="rgba(242, 236, 232, 0.7)"
+        class="cutoff-overlay" />
+      <line
+        [attr.x1]="cutoff.x"
+        y1="24"
+        [attr.x2]="cutoff.x"
+        [attr.y2]="baseline"
+        class="cutoff-line" />
+    }
+
+    <!-- X-axis date labels (row 1) -->
+    @for (label of xDateLabels(); track $index) {
+      <text
+        [attr.x]="label.x"
+        [attr.y]="baseline + 16"
+        class="x-label">{{ label.label }}</text>
+    }
+
+    <!-- X-axis week labels (row 2) -->
+    @for (label of xWeekLabels(); track $index) {
+      <text
+        [attr.x]="label.x"
+        [attr.y]="baseline + 30"
+        class="x-label x-label-week">{{ label.label }}</text>
+    }
+
+    <!-- EDD marker -->
+    @if (eddMarker(); as edd) {
+      <line
+        [attr.x1]="edd.x"
+        y1="24"
+        [attr.x2]="edd.x"
+        [attr.y2]="baseline"
+        class="edd-line" />
+      <text
+        [attr.x]="edd.x"
+        y="16"
+        class="edd-label">{{ eddLabel() }}</text>
+    }
+
+    <!-- Today marker -->
+    @if (todayMarker(); as today) {
+      <line
+        [attr.x1]="today.x"
+        y1="24"
+        [attr.x2]="today.x"
+        [attr.y2]="baseline"
+        class="today-line" />
+      <circle
+        [attr.cx]="today.x"
+        [attr.cy]="today.y"
+        r="4"
+        class="today-dot" />
+    }
+
+    <!-- Hover crosshair & dot -->
+    @if (hovered(); as h) {
+      <line
+        [attr.x1]="tooltipX()"
+        y1="24"
+        [attr.x2]="tooltipX()"
+        [attr.y2]="baseline"
+        class="hover-line" />
+      <circle
+        [attr.cx]="tooltipX()"
+        [attr.cy]="tooltipY()"
+        r="5"
+        class="hover-dot" />
+    }
+  </svg>
+
+  <!-- Tooltip -->
+  @if (hovered(); as h) {
+    <div
+      class="tooltip"
+      [class.tooltip-left]="tooltipX() > svgWidth() * 0.65"
+      [style.left.px]="tooltipX()"
+      [style.top.px]="tooltipY() - 12">
+      <div class="tooltip-date">{{ formatDate(h.date) }}</div>
+      <div class="tooltip-week">{{ h.weekStr }}</div>
+      <div class="tooltip-prob">{{ formatProb(h.prob) }}</div>
+    </div>
+  }
+</div>

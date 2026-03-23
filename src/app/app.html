@@ -17,8 +17,15 @@
       <app-stats-bar class="layout-stats" />
       <app-factors-panel class="layout-factors" />
       <app-conditional-toggle class="layout-toggle" />
-      <app-calendar class="layout-calendar" />
-      <app-legend class="layout-legend" />
+      <div class="layout-view-toggle">
+        <app-view-toggle [mode]="viewMode()" (modeChange)="viewMode.set($event)" />
+      </div>
+      @if (viewMode() === 'calendar') {
+        <app-calendar class="layout-calendar" />
+        <app-legend class="layout-legend" />
+      } @else {
+        <app-timeline class="layout-timeline" />
+      }
       <app-explainer class="layout-explainer" />
     </div>
 

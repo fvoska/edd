@@ -10,7 +10,6 @@ import {
 } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { I18n } from '../../services/i18n';
-import { Toast } from '../../services/toast';
 
 @Component({
   selector: 'app-share-button',
@@ -20,9 +19,7 @@ import { Toast } from '../../services/toast';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ShareButton {
-  private readonly el = inject(ElementRef);
   private readonly i18n = inject(I18n);
-  private readonly toast = inject(Toast);
 
   private readonly dialogRef = viewChild<ElementRef<HTMLDialogElement>>('dialog');
 
@@ -54,12 +51,7 @@ export class ShareButton {
     });
   }
 
-  protected async onClick(): Promise<void> {
-    await this.copyToClipboard(window.location.href);
-    this.toast.show(
-      this.i18n.t('linkCopied') as string,
-      this.el.nativeElement.querySelector('.share-btn'),
-    );
+  protected onClick(): void {
     this.open.set(true);
   }
 
@@ -69,7 +61,7 @@ export class ShareButton {
 
   protected onToggle(): void {
     this.sharePersonalized.update(v => !v);
-    this.copied.set(false);
+    this.onCopyUrl();
   }
 
   protected async onCopyUrl(): Promise<void> {

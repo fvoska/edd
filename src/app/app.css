@@ -32,7 +32,9 @@
   grid-template-areas:
     "factors stats"
     "factors toggle"
+    "factors view-toggle"
     "factors calendar"
+    "factors timeline"
     "factors legend"
     "factors explainer";
   gap: 20px 24px;
@@ -40,12 +42,14 @@
   animation: fadeUp 0.8s 0.15s ease both;
 }
 
-.layout-stats     { grid-area: stats; }
-.layout-factors   { grid-area: factors; }
-.layout-toggle    { grid-area: toggle; }
-.layout-calendar  { grid-area: calendar; }
-.layout-legend    { grid-area: legend; }
-.layout-explainer { grid-area: explainer; }
+.layout-stats       { grid-area: stats; }
+.layout-factors     { grid-area: factors; }
+.layout-toggle      { grid-area: toggle; }
+.layout-view-toggle { grid-area: view-toggle; }
+.layout-calendar    { grid-area: calendar; }
+.layout-timeline    { grid-area: timeline; }
+.layout-legend      { grid-area: legend; }
+.layout-explainer   { grid-area: explainer; }
 
 @media (max-width: 760px) {
   .layout {
@@ -54,7 +58,9 @@
       "stats"
       "factors"
       "toggle"
+      "view-toggle"
       "calendar"
+      "timeline"
       "legend"
       "explainer";
     gap: 16px;
