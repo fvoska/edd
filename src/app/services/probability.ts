@@ -101,7 +101,9 @@ export class Probability {
     let dMean = 0;
     let dSD = 0;
     const values = this.state.factorValues();
+    const enabled = this.state.factorEnabled();
     for (const f of this.factorsService.factors) {
+      if (enabled[f.id] === false) continue;
       const v = values[f.id];
       dMean += f.meanShiftFn(v, values);
       dSD += f.sdShiftFn(v, values);

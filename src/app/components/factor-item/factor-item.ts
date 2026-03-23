@@ -18,6 +18,7 @@ import { State } from '../../services/state';
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     '[class.disabled]': 'isDisabled()',
+    '[class.excluded]': '!isEnabled()',
   },
 })
 export class FactorItem {
@@ -27,6 +28,11 @@ export class FactorItem {
   private readonly state = inject(State);
 
   readonly isDetailOpen = signal(false);
+
+  readonly isEnabled = computed(() => {
+    const f = this.factor();
+    return this.state.factorEnabled()[f.id] !== false;
+  });
 
   readonly value = computed(() => {
     const f = this.factor();
@@ -138,6 +144,11 @@ export class FactorItem {
   onToggle(val: boolean): void {
     const f = this.factor();
     this.state.setFactorValue(f.id, val);
+  }
+
+  onToggleEnabled(): void {
+    const f = this.factor();
+    this.state.setFactorEnabled(f.id, !this.isEnabled());
   }
 
   toggleDetail(): void {
