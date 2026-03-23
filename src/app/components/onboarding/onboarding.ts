@@ -35,6 +35,11 @@ export class Onboarding {
 
     const t = (key: string) => this.i18n.t(key) as string;
 
+    const eddMonthEl = () => {
+      const eddCell = document.querySelector('.due-date');
+      return eddCell?.closest('app-month-calendar') as HTMLElement ?? '.layout-stats';
+    };
+
     this.tour = new Shepherd.Tour({
       useModalOverlay: true,
       defaultStepOptions: {
@@ -49,33 +54,63 @@ export class Onboarding {
       },
     });
 
-    // Step 1: Welcome — highlight the stats bar (compact, above fold on all screens)
+    // Step 1: Welcome — highlight the month containing the due date
     this.tour.addStep({
       id: 'welcome',
       title: t('onboardingWelcomeTitle'),
       text: t('onboardingWelcomeBody'),
-      attachTo: { element: '.layout-stats', on: 'bottom' },
+      attachTo: { element: eddMonthEl, on: 'bottom' },
       buttons: [
         { text: t('onboardingSkip'), action: () => this.cancel(), classes: 'shepherd-button-skip' },
         { text: t('onboardingNext'), action: () => this.tour!.next() },
       ],
     });
 
-    // Step 2: Stats — highlight stats bar (factors changed)
+    // Step 2a: Factors panel — expand and highlight, then change factors after delay
     this.tour.addStep({
-      id: 'factors',
-      title: t('onboardingFactorsTitle'),
-      text: t('onboardingFactorsBody'),
-      attachTo: { element: '.layout-stats', on: 'bottom' },
+      id: 'factors-panel',
+      title: t('onboardingFactorsPanelTitle'),
+      text: t('onboardingFactorsPanelBody'),
+      attachTo: { element: '.layout-factors', on: 'bottom' },
       when: {
         show: () => {
-          this.state.resetState();
-          this.state.setFactorValue('parity', 3);
-          this.state.setFactorValue('fetalSex', 2);
+          // Expand the factors panel if collapsed
+          const panel = document.querySelector('.layout-factors');
+          const btn = panel?.querySelector('[aria-expanded="false"]') as HTMLElement;
+          if (btn) btn.click();
+          // Delay the factor changes so user sees the panel first
+          setTimeout(() => {
+            this.state.setFactorValue('parity', 3);
+            this.state.setFactorValue('fetalSex', 2);
+          }, 600);
         },
       },
       buttons: [
         { text: t('onboardingBack'), action: () => this.goBackTo('welcome', 'calendar'), classes: 'shepherd-button-secondary' },
+        { text: t('onboardingNext'), action: () => this.tour!.next() },
+      ],
+    });
+
+    // Step 2b: Stats shifted — highlight stats bar
+    this.tour.addStep({
+      id: 'factors-stats',
+      title: t('onboardingFactorsStatsTitle'),
+      text: t('onboardingFactorsStatsBody'),
+      attachTo: { element: '.layout-stats', on: 'bottom' },
+      buttons: [
+        { text: t('onboardingBack'), action: () => this.tour!.back(), classes: 'shepherd-button-secondary' },
+        { text: t('onboardingNext'), action: () => this.tour!.next() },
+      ],
+    });
+
+    // Step 2c: Calendar shifted — highlight EDD month with new probabilities
+    this.tour.addStep({
+      id: 'factors-calendar',
+      title: t('onboardingFactorsCalendarTitle'),
+      text: t('onboardingFactorsCalendarBody'),
+      attachTo: { element: eddMonthEl, on: 'bottom' },
+      buttons: [
+        { text: t('onboardingBack'), action: () => this.tour!.back(), classes: 'shepherd-button-secondary' },
         {
           text: t('onboardingNext'),
           action: () => {
@@ -95,13 +130,15 @@ export class Onboarding {
       buttons: [
         {
           text: t('onboardingBack'),
-          action: () => this.goBackTo('factors', 'calendar'),
+          action: () => {
+            this.viewModeCallback?.('calendar');
+            setTimeout(() => this.tour?.show('factors-calendar'), 150);
+          },
           classes: 'shepherd-button-secondary',
         },
         {
           text: t('onboardingNext'),
           action: () => {
-            this.state.setConditionalMode(true);
             this.viewModeCallback?.('calendar');
             setTimeout(() => this.tour?.next(), 150);
           },
@@ -109,19 +146,24 @@ export class Onboarding {
       ],
     });
 
-    // Step 4: Conditional toggle — highlight the toggle
+    // Step 4: Conditional toggle — highlight the toggle, then activate after delay
     this.tour.addStep({
       id: 'conditional',
       title: t('onboardingConditionalTitle'),
       text: t('onboardingConditionalBody'),
       attachTo: { element: '.layout-toggle', on: 'bottom' },
+      when: {
+        show: () => {
+          setTimeout(() => this.state.setConditionalMode(true), 500);
+        },
+      },
       buttons: [
         {
           text: t('onboardingBack'),
           action: () => {
             this.state.setConditionalMode(false);
             this.viewModeCallback?.('timeline');
-            setTimeout(() => this.tour?.back(), 150);
+            setTimeout(() => this.tour?.show('timeline'), 150);
           },
           classes: 'shepherd-button-secondary',
         },
@@ -156,7 +198,6 @@ export class Onboarding {
   }
 
   private goBackTo(stepId: string, viewMode: 'calendar' | 'timeline'): void {
-    // Reset state for the target step
     if (stepId === 'welcome') {
       this.state.resetState();
       this.state.setConditionalMode(false);
