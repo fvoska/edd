@@ -144,6 +144,12 @@ a:visited:hover {
   to { opacity: 1; transform: translateY(0); }
 }
 
+/* When Shepherd highlights an element, add scroll margin so it doesn't
+   stick to the very top of the viewport */
+.shepherd-target {
+  scroll-margin-top: 16px;
+}
+
 /* Shepherd.js tour theme overrides */
 .shepherd-modal-overlay-container {
   /* Override default opacity:0.5 on container — let SVG fill control darkness.
