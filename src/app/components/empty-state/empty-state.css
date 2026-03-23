@@ -18,6 +18,9 @@
   text-align: center;
   padding: 24px 16px;
   animation: fadeUp 0.7s ease;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
 }
 
 .empty-icon {
