@@ -84,7 +84,7 @@ export class Onboarding {
       id: 'factors-panel',
       title: stepTitle('onboardingFactorsPanelTitle'),
       text: t('onboardingFactorsPanelBody'),
-      attachTo: { element: '.layout-factors', on: 'right' },
+      attachTo: { element: '.layout-factors', on: window.innerWidth > 760 ? 'right' : 'top' },
       scrollTo: { behavior: 'smooth', block: 'start' },
       when: {
         show: () => {
