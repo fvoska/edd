@@ -34,12 +34,11 @@ export class Onboarding {
     const steps: DriveStep[] = [
       // Step 1: Welcome — highlight the calendar
       {
-        element: '.layout-calendar',
+        ...(isMobile ? {} : { element: '.layout-calendar' }),
         popover: {
           title: t('onboardingWelcomeTitle'),
           description: t('onboardingWelcomeBody'),
-          side: isMobile ? 'over' : 'left',
-          align: 'start',
+          ...(isMobile ? {} : { side: 'left' as const, align: 'start' as const }),
         },
       },
       // Step 2: Stats — highlight stats bar (factors changed)
@@ -65,12 +64,11 @@ export class Onboarding {
       },
       // Step 3: Timeline — highlight the timeline chart
       {
-        element: '.layout-timeline',
+        ...(isMobile ? {} : { element: '.layout-timeline' }),
         popover: {
           title: t('onboardingTimelineTitle'),
           description: t('onboardingTimelineBody'),
-          side: isMobile ? 'over' : 'left',
-          align: 'start',
+          ...(isMobile ? {} : { side: 'left' as const, align: 'start' as const }),
           // Override Next to switch back to calendar before advancing
           onNextClick: () => {
             this.state.setConditionalMode(true);
