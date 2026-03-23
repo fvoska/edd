@@ -314,6 +314,7 @@ export class Onboarding {
       const data = JSON.parse(raw);
       return {
         factorValues: data.factorValues,
+        factorEnabled: data.factorEnabled ?? {},
         edd: data.edd ? new Date(data.edd) : null,
         conditionalMode: data.conditionalMode,
         cutoffDate: new Date(data.cutoffDate),
