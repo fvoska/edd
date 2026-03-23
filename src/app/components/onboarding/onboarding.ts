@@ -216,15 +216,18 @@ export class Onboarding {
 
   private waitForElement(selector: string, timeout = 2000): Promise<void> {
     return new Promise((resolve) => {
+      const settle = () => {
+        // Wait for two animation frames + 50ms to ensure layout and paint are done
+        requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(resolve, 50)));
+      };
       if (document.querySelector(selector)) {
-        // Element exists, add a small extra delay for paint
-        setTimeout(resolve, 100);
+        settle();
         return;
       }
       const observer = new MutationObserver(() => {
         if (document.querySelector(selector)) {
           observer.disconnect();
-          setTimeout(resolve, 100);
+          settle();
         }
       });
       observer.observe(document.body, { childList: true, subtree: true });
