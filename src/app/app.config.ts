@@ -2,6 +2,7 @@ import { ApplicationConfig, isDevMode, provideZonelessChangeDetection } from '@a
 import { provideRouter } from '@angular/router';
 import { provideHttpClient } from '@angular/common/http';
 import { provideTransloco } from '@jsverse/transloco';
+import { TourService } from 'ngx-ui-tour-core';
 
 import { routes } from './app.routes';
 import { TranslocoHttpLoader } from './i18n/transloco-loader';
@@ -49,5 +50,6 @@ export const appConfig: ApplicationConfig = {
       enabled: !isDevMode(),
       registrationStrategy: 'registerWhenStable:30000',
     }),
+    TourService,
   ],
 };

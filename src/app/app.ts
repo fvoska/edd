@@ -1,4 +1,4 @@
-import { Component, ChangeDetectionStrategy, inject, computed, effect, signal } from '@angular/core';
+import { Component, ChangeDetectionStrategy, inject, computed, effect, signal, viewChild } from '@angular/core';
 import { SwUpdate, VersionReadyEvent } from '@angular/service-worker';
 import { I18n } from './services/i18n';
 import { State } from './services/state';
@@ -17,6 +17,8 @@ import { ShareButton } from './components/share-button/share-button';
 import { Wellbeing } from './components/wellbeing/wellbeing';
 import { StateConflictDialog } from './components/state-conflict-dialog/state-conflict-dialog';
 import { Onboarding } from './components/onboarding/onboarding';
+import { TourStep } from './components/tour-step/tour-step';
+import { TourAnchorDirective_ } from './components/tour-step/tour-anchor';
 import { TranslocoPipe } from '@jsverse/transloco';
 
 @Component({
@@ -39,6 +41,8 @@ import { TranslocoPipe } from '@jsverse/transloco';
     ShareButton,
     Wellbeing,
     StateConflictDialog,
+    TourStep,
+    TourAnchorDirective_,
     TranslocoPipe,
   ],
 })
@@ -47,6 +51,8 @@ export class App {
   private readonly state = inject(State);
   private readonly swUpdate = inject(SwUpdate);
   private readonly onboarding = inject(Onboarding);
+
+  private readonly tourStepRef = viewChild(TourStep);
 
   protected readonly hasEdd = computed(() => this.state.edd() !== null);
   protected readonly updateAvailable = signal(false);
@@ -74,6 +80,10 @@ export class App {
   }
 
   protected startTour(): void {
+    const tourStep = this.tourStepRef();
+    if (tourStep) {
+      tourStep.beforeStepChange = this.onboarding.beforeStepChange;
+    }
     this.onboarding.start(
       (mode) => this.viewMode.set(mode),
       () => {},

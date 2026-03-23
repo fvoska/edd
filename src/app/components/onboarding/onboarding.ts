@@ -1,8 +1,8 @@
 import { Injectable, inject } from '@angular/core';
-import { driver, type DriveStep, type Driver } from 'driver.js';
-import 'driver.js/dist/driver.css';
+import { TourService, type IStepOption } from 'ngx-ui-tour-core';
 import { I18n } from '../../services/i18n';
 import { State } from '../../services/state';
+import type { BeforeStepChange } from '../tour-step/tour-step';
 
 const LS_KEY = 'birthCalendar_onboarding_done';
 
@@ -12,9 +12,55 @@ const LS_KEY = 'birthCalendar_onboarding_done';
 export class Onboarding {
   private readonly state = inject(State);
   private readonly i18n = inject(I18n);
-  private driverObj: Driver | null = null;
+  private readonly tourService = inject(TourService);
   private viewModeCallback: ((mode: 'calendar' | 'timeline') => void) | null = null;
   private doneCallback: (() => void) | null = null;
+
+  constructor() {
+    this.tourService.stepShow$.subscribe(({ step }) => {
+      if (step.anchorId === 'tour-stats') {
+        // Step 2: set factors to demonstrate the curve shift
+        this.state.resetState();
+        this.state.setFactorValue('parity', 3);
+        this.state.setFactorValue('fetalSex', 2);
+      }
+      if (step.anchorId === 'tour-done') {
+        // Step 5: cleanup for final step
+        this.cleanup();
+      }
+    });
+
+    this.tourService.end$.subscribe(() => {
+      this.finish();
+    });
+  }
+
+  /** Callback for TourStep to handle view switching before step transitions */
+  readonly beforeStepChange: BeforeStepChange = (currentStep, direction) => {
+    if (direction === 'next') {
+      if (currentStep.anchorId === 'tour-stats') {
+        // Switch to timeline for step 3
+        this.viewModeCallback?.('timeline');
+      } else if (currentStep.anchorId === 'tour-timeline') {
+        // Switch back to calendar + enable conditional mode for step 4
+        this.state.setConditionalMode(true);
+        this.viewModeCallback?.('calendar');
+      } else if (currentStep.anchorId === 'tour-toggle') {
+        // Cleanup before final step
+        this.cleanup();
+      }
+    }
+    if (direction === 'prev') {
+      if (currentStep.anchorId === 'tour-timeline') {
+        // Going back from timeline to stats — switch back to calendar
+        this.viewModeCallback?.('calendar');
+      } else if (currentStep.anchorId === 'tour-toggle') {
+        // Going back from toggle to timeline — switch to timeline
+        this.state.setConditionalMode(false);
+        this.viewModeCallback?.('timeline');
+      }
+    }
+  };
 
   start(
     onViewModeChange: (mode: 'calendar' | 'timeline') => void,
@@ -30,117 +76,54 @@ export class Onboarding {
 
     const t = (key: string) => this.i18n.t(key) as string;
 
-    const steps: DriveStep[] = [
-      // Step 1: Welcome — highlight the calendar
-      {
-        element: '.layout-calendar',
-        popover: {
-          title: t('onboardingWelcomeTitle'),
-          description: t('onboardingWelcomeBody'),
-          side: 'left',
-          align: 'start',
-        },
+    const stepDefaults: IStepOption = {
+      enableBackdrop: true,
+      backdropConfig: {
+        backgroundColor: 'rgba(61, 43, 48, 0.55)',
+        offset: 12,
       },
-      // Step 2: Stats — highlight stats bar (factors changed)
+      showProgress: true,
+      prevBtnTitle: t('onboardingBack'),
+      nextBtnTitle: t('onboardingNext'),
+      endBtnTitle: t('onboardingFinish'),
+      disableScrollToAnchor: true,
+    };
+
+    const steps: IStepOption[] = [
       {
-        element: '.layout-stats',
-        popover: {
-          title: t('onboardingFactorsTitle'),
-          description: t('onboardingFactorsBody'),
-          side: 'bottom',
-          align: 'center',
-          // Override Next to switch to timeline before advancing
-          onNextClick: () => {
-            this.viewModeCallback?.('timeline');
-            // Wait for Angular to render the timeline element
-            setTimeout(() => this.driverObj?.moveNext(), 150);
-          },
-        },
-        onHighlightStarted: () => {
-          this.state.resetState();
-          this.state.setFactorValue('parity', 3);
-          this.state.setFactorValue('fetalSex', 2);
-        },
+        anchorId: 'tour-calendar',
+        title: t('onboardingWelcomeTitle'),
+        content: t('onboardingWelcomeBody'),
       },
-      // Step 3: Timeline — highlight the timeline chart
       {
-        element: '.layout-timeline',
-        popover: {
-          title: t('onboardingTimelineTitle'),
-          description: t('onboardingTimelineBody'),
-          side: 'left',
-          align: 'start',
-          // Override Next to switch back to calendar before advancing
-          onNextClick: () => {
-            this.state.setConditionalMode(true);
-            this.viewModeCallback?.('calendar');
-            setTimeout(() => this.driverObj?.moveNext(), 150);
-          },
-        },
+        anchorId: 'tour-stats',
+        title: t('onboardingFactorsTitle'),
+        content: t('onboardingFactorsBody'),
       },
-      // Step 4: Conditional toggle — highlight the toggle
       {
-        element: '.layout-toggle',
-        popover: {
-          title: t('onboardingConditionalTitle'),
-          description: t('onboardingConditionalBody'),
-          side: 'bottom',
-          align: 'center',
-          // Override Next to cleanup before advancing to final step
-          onNextClick: () => {
-            this.cleanup();
-            setTimeout(() => this.driverObj?.moveNext(), 100);
-          },
-        },
+        anchorId: 'tour-timeline',
+        title: t('onboardingTimelineTitle'),
+        content: t('onboardingTimelineBody'),
+        isAsync: true,
       },
-      // Step 5: Done — modal (no element)
       {
-        popover: {
-          title: t('onboardingDoneTitle'),
-          description: t('onboardingDoneBody'),
-        },
-        onHighlightStarted: () => {
-          // Remove the orphan stage cutout circle on the no-element step
-          // by redrawing the overlay path as a full rectangle (no hole)
-          requestAnimationFrame(() => {
-            const path = document.querySelector('.driver-overlay path');
-            if (path) {
-              const w = window.innerWidth;
-              const h = window.innerHeight;
-              path.setAttribute('d', `M${w},0L0,0L0,${h}L${w},${h}L${w},0Z`);
-            }
-          });
-        },
+        anchorId: 'tour-toggle',
+        title: t('onboardingConditionalTitle'),
+        content: t('onboardingConditionalBody'),
+        isAsync: true,
+      },
+      {
+        anchorId: 'tour-done',
+        title: t('onboardingDoneTitle'),
+        content: t('onboardingDoneBody'),
+        enableBackdrop: false,
       },
     ];
 
-    this.driverObj = driver({
-      steps,
-      animate: true,
-      overlayColor: 'rgba(61, 43, 48, 0.55)',
-      stagePadding: 12,
-      stageRadius: 16,
-      popoverClass: 'adn-tour-popover',
-      showProgress: true,
-      progressText: '{{current}} / {{total}}',
-      nextBtnText: t('onboardingNext'),
-      prevBtnText: t('onboardingBack'),
-      doneBtnText: t('onboardingFinish'),
-      showButtons: ['next', 'previous', 'close'],
-      allowClose: true,
-      onCloseClick: () => {
-        this.cleanup();
-        this.finish();
-      },
-      onDestroyStarted: () => {
-        // Runs when driver is about to be destroyed (last step done btn)
-        this.cleanup();
-        this.finish();
-      },
-    });
+    this.tourService.initialize(steps, stepDefaults);
 
     // Small delay to let Angular finish rendering the layout
-    setTimeout(() => this.driverObj?.drive(), 150);
+    setTimeout(() => this.tourService.start(), 150);
   }
 
   private cleanup(): void {
@@ -153,10 +136,6 @@ export class Onboarding {
     try {
       localStorage.setItem(LS_KEY, '1');
     } catch {}
-    if (this.driverObj) {
-      this.driverObj.destroy();
-      this.driverObj = null;
-    }
     this.doneCallback?.();
     this.viewModeCallback = null;
     this.doneCallback = null;

@@ -1,4 +1,5 @@
 <app-state-conflict-dialog />
+<app-tour-step />
 <div class="container">
   <div class="top-bar">
     <app-language-picker />
@@ -22,22 +23,25 @@
 
   @if (hasEdd()) {
     <div class="layout">
-      <app-stats-bar class="layout-stats" />
+      <app-stats-bar class="layout-stats" tourAnchor="tour-stats" />
       <app-factors-panel class="layout-factors" />
-      <app-conditional-toggle class="layout-toggle" />
+      <app-conditional-toggle class="layout-toggle" tourAnchor="tour-toggle" />
       <div class="layout-view-toggle">
         <app-view-toggle [mode]="viewMode()" (modeChange)="viewMode.set($event)" />
       </div>
       @if (viewMode() === 'calendar') {
-        <app-calendar class="layout-calendar" />
+        <app-calendar class="layout-calendar" tourAnchor="tour-calendar" />
         <app-legend class="layout-legend" />
       } @else {
-        <app-timeline class="layout-timeline" />
+        <app-timeline class="layout-timeline" tourAnchor="tour-timeline" />
       }
       <app-explainer class="layout-explainer" />
     </div>
 
     <app-wellbeing />
+
+    <!-- Invisible anchor for the final "done" tour step -->
+    <div tourAnchor="tour-done" style="position:fixed;top:50%;left:50%;width:0;height:0;pointer-events:none"></div>
   }
 
   <footer class="footer">

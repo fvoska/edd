@@ -1,0 +1,102 @@
+:host {
+  display: contents;
+}
+
+.tour-popover {
+  position: fixed;
+  z-index: 1100000000;
+  background: var(--white, #ffffff);
+  border-radius: 16px;
+  box-shadow: 0 12px 40px rgba(61, 43, 48, 0.18);
+  padding: 0;
+  max-width: 360px;
+  animation: tour-fade-in 0.2s ease-out;
+}
+
+@keyframes tour-fade-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.tour-close {
+  all: unset;
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--mauve, #8e6c72);
+  border-radius: 6px;
+  transition: background 0.15s, color 0.15s;
+}
+
+.tour-close:hover {
+  color: var(--deep, #3d2b30);
+  background: var(--pale, #faeadf);
+}
+
+.tour-title {
+  font-family: 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--deep, #3d2b30);
+  padding: 22px 22px 0;
+}
+
+.tour-description {
+  font-size: 14px;
+  color: var(--mauve, #8e6c72);
+  line-height: 1.6;
+  padding: 8px 22px 0;
+}
+
+.tour-footer {
+  display: flex;
+  align-items: center;
+  padding: 16px 22px 18px;
+}
+
+.tour-progress {
+  font-size: 11px;
+  color: var(--mauve, #8e6c72);
+  opacity: 0.7;
+}
+
+.tour-buttons {
+  display: flex;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.tour-buttons button {
+  font-family: inherit;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 8px 18px;
+  border: none;
+  cursor: pointer;
+  transition: opacity 0.2s, background 0.15s;
+}
+
+.tour-btn-prev {
+  background: transparent;
+  color: var(--mauve, #8e6c72);
+}
+
+.tour-btn-prev:hover {
+  background: var(--pale, #faeadf);
+}
+
+.tour-btn-next {
+  background: var(--deep, #3d2b30);
+  color: var(--cream, #fdf6ee);
+}
+
+.tour-btn-next:hover {
+  opacity: 0.88;
+}
