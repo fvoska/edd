@@ -13,6 +13,79 @@
   --pale: #faeadf;
   --white: #ffffff;
   --border: rgba(212, 130, 106, 0.12);
+
+  /* Probability tier colors */
+  --tier-very-low: #fde8df;
+  --tier-low: #f9c9b5;
+  --tier-medium: #f0a68a;
+  --tier-high: #e07c5a;
+  --tier-very-high: #c95e3a;
+  --tier-peak: var(--deep);
+
+  /* Special day colors */
+  --zeroed-bg: #f2ece8;
+  --zeroed-text: #c4aea6;
+  --edd-accent: #2d7d7f;
+
+  /* Badge colors */
+  --badge-earlier-bg: #fde8df;
+  --badge-later-bg: #e8ede6;
+  --badge-later-text: #5a7a52;
+  --badge-neutral-bg: #f0ece8;
+
+  /* Wellbeing */
+  --wellbeing-bg-start: #f0f5ec;
+  --wellbeing-bg-end: #e8f0e4;
+
+  /* Scroll shadow fade */
+  --white-transparent: rgba(255, 255, 255, 0);
+
+  /* Shadows */
+  --shadow-color: rgba(61, 43, 48, 0.07);
+  --shadow-heavy: rgba(61, 43, 48, 0.18);
+  --overlay-bg: rgba(61, 43, 48, 0.35);
+
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --cream: #1a1520;
+  --blush: #5a4048;
+  --rose: #e09070;
+  --mauve: #b8a0a6;
+  --deep: #ede6e8;
+  --sage: #8aaa80;
+  --gold: #c9a96e;
+  --pale: #241e2a;
+  --white: #252030;
+  --border: rgba(224, 144, 112, 0.15);
+
+  --tier-very-low: #3a2828;
+  --tier-low: #4a3030;
+  --tier-medium: #5e3a30;
+  --tier-high: #7a4530;
+  --tier-very-high: #944828;
+  --tier-peak: #e09070;
+
+  --zeroed-bg: #282228;
+  --zeroed-text: #5a5055;
+  --edd-accent: #4ab0b3;
+
+  --badge-earlier-bg: #3a2828;
+  --badge-later-bg: #283028;
+  --badge-later-text: #8aaa80;
+  --badge-neutral-bg: #2a2528;
+
+  --wellbeing-bg-start: #1e2a1e;
+  --wellbeing-bg-end: #1a261a;
+
+  --white-transparent: rgba(37, 32, 48, 0);
+
+  --shadow-color: rgba(0, 0, 0, 0.2);
+  --shadow-heavy: rgba(0, 0, 0, 0.4);
+  --overlay-bg: rgba(0, 0, 0, 0.5);
+
+  color-scheme: dark;
 }
 
 * {
@@ -57,6 +130,14 @@ body::after {
   height: 500px;
   background: radial-gradient(circle, rgba(168, 181, 160, 0.18) 0%, transparent 70%);
   pointer-events: none;
+}
+
+:root[data-theme="dark"] body::before {
+  background: radial-gradient(circle, rgba(224, 144, 112, 0.08) 0%, transparent 70%);
+}
+
+:root[data-theme="dark"] body::after {
+  background: radial-gradient(circle, rgba(138, 170, 128, 0.06) 0%, transparent 70%);
 }
 
 @media (max-width: 760px) {
@@ -172,13 +253,13 @@ a:visited:hover {
 }
 
 .shepherd-modal-overlay-container.shepherd-modal-is-visible path {
-  fill: rgba(61, 43, 48, 0.6) !important;
+  fill: var(--overlay-bg) !important;
 }
 
 .shepherd-element.adn-tour-step {
   background: var(--white, #ffffff) !important;
   border-radius: 16px !important;
-  box-shadow: 0 12px 40px rgba(61, 43, 48, 0.18) !important;
+  box-shadow: 0 12px 40px var(--shadow-heavy) !important;
   max-width: 360px;
   border: none !important;
   padding: 0 !important;

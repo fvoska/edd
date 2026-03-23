@@ -1,5 +1,5 @@
 .wellbeing {
-  background: linear-gradient(135deg, #f0f5ec 0%, #e8f0e4 100%);
+  background: linear-gradient(135deg, var(--wellbeing-bg-start) 0%, var(--wellbeing-bg-end) 100%);
   border: 1px solid var(--sage, #a8b5a0);
   border-radius: 16px;
   padding: 28px 24px;

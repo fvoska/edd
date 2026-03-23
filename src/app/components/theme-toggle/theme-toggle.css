@@ -1,0 +1,28 @@
+:host {
+  display: flex;
+  align-items: center;
+}
+
+.theme-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: 2px solid var(--border);
+  border-radius: 8px;
+  background: var(--white);
+  color: var(--mauve);
+  cursor: pointer;
+  transition: border-color 0.2s, transform 0.2s, background 0.2s, color 0.2s;
+}
+
+.theme-btn:hover {
+  border-color: var(--rose);
+  color: var(--rose);
+  transform: translateY(-1px);
+}
+
+.theme-btn svg {
+  flex-shrink: 0;
+}

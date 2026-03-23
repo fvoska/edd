@@ -11,6 +11,7 @@ import {
 import { Probability } from '../../services/probability';
 import { State } from '../../services/state';
 import { I18n } from '../../services/i18n';
+import { Theme } from '../../services/theme';
 
 interface DataPoint {
   date: Date;
@@ -35,6 +36,7 @@ export class Timeline {
   private readonly prob = inject(Probability);
   private readonly state = inject(State);
   private readonly i18n = inject(I18n);
+  private readonly theme = inject(Theme);
 
   private readonly containerRef = viewChild<ElementRef<HTMLDivElement>>('container');
 
@@ -122,29 +124,42 @@ export class Timeline {
     return this.smoothPath(this.points());
   });
 
+  /** Read a CSS variable from :root */
+  private cssVar(name: string): string {
+    return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  }
+
   /** Gradient stops matching tier colors */
   protected readonly gradientStops = computed(() => {
     const pts = this.points();
     if (pts.length === 0) return [];
+    // Subscribe to theme changes so gradient recomputes
+    this.theme.resolved();
 
     const maxP = Math.max(...pts.map(p => p.prob), 0.001);
-    // Create stops from bottom (0% prob) to top (max prob)
     const stops: { offset: string; color: string }[] = [];
+
+    const tierVeryLow = this.cssVar('--tier-very-low');
+    const tierLow = this.cssVar('--tier-low');
+    const tierMedium = this.cssVar('--tier-medium');
+    const tierHigh = this.cssVar('--tier-high');
+    const tierVeryHigh = this.cssVar('--tier-very-high');
+    const tierPeak = this.cssVar('--tier-peak');
 
     // Map probability tiers to vertical positions (SVG gradient goes top-to-bottom)
     const tiers = [
-      { p: 0, color: '#fde8df' },
-      { p: 0.01, color: '#fde8df' },
-      { p: 0.01, color: '#f9c9b5' },
-      { p: 0.02, color: '#f9c9b5' },
-      { p: 0.02, color: '#f0a68a' },
-      { p: 0.04, color: '#f0a68a' },
-      { p: 0.04, color: '#e07c5a' },
-      { p: 0.06, color: '#e07c5a' },
-      { p: 0.06, color: '#c95e3a' },
-      { p: 0.08, color: '#c95e3a' },
-      { p: 0.08, color: '#3d2b30' },
-      { p: maxP, color: '#3d2b30' },
+      { p: 0, color: tierVeryLow },
+      { p: 0.01, color: tierVeryLow },
+      { p: 0.01, color: tierLow },
+      { p: 0.02, color: tierLow },
+      { p: 0.02, color: tierMedium },
+      { p: 0.04, color: tierMedium },
+      { p: 0.04, color: tierHigh },
+      { p: 0.06, color: tierHigh },
+      { p: 0.06, color: tierVeryHigh },
+      { p: 0.08, color: tierVeryHigh },
+      { p: 0.08, color: tierPeak },
+      { p: maxP, color: tierPeak },
     ];
 
     for (const t of tiers) {

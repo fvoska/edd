@@ -28,7 +28,7 @@
 
 /* Grid */
 .gridline {
-  stroke: rgba(142, 108, 114, 0.12);
+  stroke: var(--border);
   stroke-width: 1;
   stroke-dasharray: 4 3;
 }
@@ -55,14 +55,14 @@
 
 /* EDD marker */
 .edd-line {
-  stroke: #2d7d7f;
+  stroke: var(--edd-accent);
   stroke-width: 1.5;
   stroke-dasharray: 6 4;
   opacity: 0.7;
 }
 
 .edd-label {
-  fill: #2d7d7f;
+  fill: var(--edd-accent);
   font-size: 11px;
   font-weight: 600;
   text-anchor: middle;
@@ -79,7 +79,7 @@
 
 .today-dot {
   fill: var(--sage, #a8b5a0);
-  stroke: white;
+  stroke: var(--cream);
   stroke-width: 2;
 }
 
@@ -106,7 +106,7 @@
 
 .hover-dot {
   fill: var(--deep, #3d2b30);
-  stroke: white;
+  stroke: var(--cream);
   stroke-width: 2;
   pointer-events: none;
 }
@@ -122,7 +122,7 @@
   pointer-events: none;
   white-space: nowrap;
   z-index: 10;
-  box-shadow: 0 4px 16px rgba(61, 43, 48, 0.25);
+  box-shadow: 0 4px 16px var(--shadow-heavy);
   font-size: 13px;
   line-height: 1.4;
 }

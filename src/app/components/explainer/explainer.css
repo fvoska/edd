@@ -1,7 +1,7 @@
 .explainer {
   background: var(--white, #ffffff);
   border-radius: 16px;
-  box-shadow: 0 2px 12px rgba(61, 43, 48, 0.07);
+  box-shadow: 0 2px 12px var(--shadow-color);
   overflow: hidden;
 }
 
