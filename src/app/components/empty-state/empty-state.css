@@ -32,6 +32,8 @@ h2 {
   color: var(--deep, #3d2b30);
   margin: 0 0 12px;
   line-height: 1.2;
+  max-width: 100%;
+  overflow-wrap: break-word;
 }
 
 .empty-hint {
