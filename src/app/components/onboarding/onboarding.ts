@@ -128,9 +128,9 @@ export class Onboarding {
         {
           text: t('onboardingNext'),
           action: () => {
+            this.hidePopover();
             this.viewModeCallback?.('timeline');
-            // Wait for timeline SVG to render before advancing
-            this.waitForElement('.layout-timeline svg').then(() => this.tour?.next());
+            this.tour?.next();
           },
         },
       ],
@@ -142,7 +142,7 @@ export class Onboarding {
       title: stepTitle('onboardingTimelineTitle'),
       text: t('onboardingTimelineBody'),
       attachTo: { element: '.layout-timeline', on: 'bottom' },
-      beforeShowPromise: () => this.waitForElement('.layout-timeline svg'),
+      beforeShowPromise: () => this.waitForElement('.layout-timeline svg').then(() => this.showPopover()),
       buttons: [
         {
           text: t('onboardingBack'),
@@ -155,8 +155,9 @@ export class Onboarding {
         {
           text: t('onboardingNext'),
           action: () => {
+            this.hidePopover();
             this.viewModeCallback?.('calendar');
-            this.waitForElement('.layout-toggle').then(() => this.tour?.next());
+            this.tour?.next();
           },
         },
       ],
@@ -168,7 +169,7 @@ export class Onboarding {
       title: stepTitle('onboardingConditionalTitle'),
       text: t('onboardingConditionalBody'),
       attachTo: { element: '.layout-toggle', on: 'bottom' },
-      beforeShowPromise: () => this.waitForElement('.layout-toggle'),
+      beforeShowPromise: () => this.waitForElement('.layout-toggle').then(() => this.showPopover()),
       when: {
         show: () => {
           setTimeout(() => this.state.setConditionalMode(true), 500);
@@ -212,6 +213,18 @@ export class Onboarding {
 
     // Small delay to let Angular finish rendering the layout
     setTimeout(() => this.tour?.start(), 150);
+  }
+
+  /** Hide the popover instantly to prevent flash during view transitions */
+  private hidePopover(): void {
+    const el = document.querySelector('.shepherd-element') as HTMLElement;
+    if (el) el.style.opacity = '0';
+  }
+
+  /** Restore popover visibility after transition */
+  private showPopover(): void {
+    const el = document.querySelector('.shepherd-element') as HTMLElement;
+    if (el) el.style.opacity = '';
   }
 
   private waitForElement(selector: string, timeout = 2000): Promise<void> {
