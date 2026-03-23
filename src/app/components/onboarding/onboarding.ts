@@ -229,18 +229,14 @@ export class Onboarding {
 
   private waitForElement(selector: string, timeout = 2000): Promise<void> {
     return new Promise((resolve) => {
-      const settle = () => {
-        // Wait for two animation frames + 300ms to let CSS animations settle
-        requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(resolve, 300)));
-      };
       if (document.querySelector(selector)) {
-        settle();
+        resolve();
         return;
       }
       const observer = new MutationObserver(() => {
         if (document.querySelector(selector)) {
           observer.disconnect();
-          settle();
+          resolve();
         }
       });
       observer.observe(document.body, { childList: true, subtree: true });
