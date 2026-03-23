@@ -6,11 +6,17 @@ import {
   computed,
 } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
-import { Factors } from '../../services/factors';
+import { Factors, FactorDefinition } from '../../services/factors';
 import { I18n } from '../../services/i18n';
 import { State } from '../../services/state';
 import { FactorItem } from '../factor-item/factor-item';
 import { CollapsiblePanel } from '../collapsible-panel/collapsible-panel';
+
+interface DisplayGroup {
+  id: string;
+  name: string;
+  factors: FactorDefinition[];
+}
 
 @Component({
   selector: 'app-factors-panel',
@@ -34,6 +40,21 @@ export class FactorsPanel {
   readonly toggleLabel = computed(() =>
     this.isPanelOpen() ? this.hideLabel() : this.showLabel()
   );
+
+  readonly displayGroups = computed<DisplayGroup[]>(() => {
+    // Trigger on language changes so group names re-translate
+    this.i18n.currentLang();
+    const factorMap = new Map(this.factorsService.factors.map(f => [f.id, f]));
+    return this.factorsService.groups.map(g => {
+      const key = 'factorGroupNames.' + g.id;
+      const translated = this.i18n.t(key);
+      return {
+        id: g.id,
+        name: translated !== key ? translated as string : g.name,
+        factors: g.factorIds.map(id => factorMap.get(id)!).filter(Boolean),
+      };
+    });
+  });
 
   onReset(): void {
     this.state.resetState();

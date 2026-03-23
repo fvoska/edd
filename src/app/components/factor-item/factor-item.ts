@@ -72,6 +72,12 @@ export class FactorItem {
       if (val !== 'displayFns.parity.' + idx) return val;
     }
 
+    if (f.id === 'fetalSex') {
+      const idx = Math.round(numVal);
+      const val = this.i18n.t('displayFns.fetalSex.' + idx);
+      if (val !== 'displayFns.fetalSex.' + idx) return val;
+    }
+
     if (f.displayFn) return f.displayFn(numVal);
     return `${numVal}${f.unit ?? ''}`;
   });
@@ -105,6 +111,17 @@ export class FactorItem {
     const key = 'factorDetails.' + f.id;
     const val = this.i18n.t(key);
     return val !== key ? val : f.detail;
+  });
+
+  readonly localizedNote = computed(() => {
+    const f = this.factor();
+    if (!f.note) return null;
+    const v = this.value();
+    const s = this.state.factorValues();
+    const noteKey = f.note(v, s);
+    if (!noteKey) return null;
+    const translated = this.i18n.t('factorNotes.' + noteKey);
+    return translated !== 'factorNotes.' + noteKey ? translated : noteKey;
   });
 
   onSliderInput(event: Event): void {

@@ -143,6 +143,16 @@
   background: var(--pale, #faeadf);
 }
 
+/* Note */
+.factor-note {
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--mauve, #8e6c72);
+  padding: 4px 8px;
+  margin-top: 6px;
+  font-style: italic;
+}
+
 /* Evidence / Detail */
 .factor-info-btn {
   display: inline-flex;

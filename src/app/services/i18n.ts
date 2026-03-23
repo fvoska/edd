@@ -59,8 +59,11 @@ export class I18n {
           return (this.bl('earlier') as string).replace('{n}', n);
         }
         return this.bl('baseline');
-      case 'cervixLength':
-        return value < 15 ? this.bl('highRisk') : value < 25 ? this.bl('short') : value < 35 ? this.bl('belowAvg') : this.bl('normal');
+      case 'cervixLength': {
+        const week = (state['cervixMeasureWeek'] as number) ?? 22;
+        const ref = 38 - (week - 16) / 2;
+        return value < ref - 20 ? this.bl('highRisk') : value < ref - 10 ? this.bl('short') : value < ref ? this.bl('belowAvg') : this.bl('normal');
+      }
       case 'prevPTB':
         return value ? this.bl('risk25') : this.bl('noHistory');
       case 'prevGestAge':
@@ -72,10 +75,24 @@ export class I18n {
         return value ? this.bl('or14') : this.bl('none');
       case 'gdm':
         return value ? this.bl('induction38w') : this.bl('none');
-      case 'progesterone':
-        return value ? this.bl('rr062') : this.bl('notUsed');
+      case 'progesterone': {
+        if (!value) return this.bl('notUsed');
+        const cl = (state['cervixLength'] as number) ?? 35;
+        const pw = (state['cervixMeasureWeek'] as number) ?? 22;
+        const pref = 38 - (pw - 16) / 2;
+        return cl < (pref - 10) ? this.bl('rr06') : this.bl('noEffect');
+      }
       case 'stressLevel':
         return value ? this.bl('or13') : this.bl('notElevated');
+      case 'bmi':
+        return value < 18.5 ? this.bl('underweight') : value < 25 ? this.bl('normal') : value < 30 ? this.bl('overweight') : this.bl('obese');
+      case 'fetalSex':
+        return value === 0 ? this.bl('unknown') : value === 1 ? this.bl('femaleSex') : this.bl('maleSex');
+      case 'cervixMeasureWeek': {
+        const wk = value as number;
+        const refMm = Math.round(38 - (wk - 16) / 2);
+        return `ref ${refMm} mm`;
+      }
       default:
         return '';
     }
