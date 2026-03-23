@@ -99,6 +99,18 @@ export class Onboarding {
           title: t('onboardingDoneTitle'),
           description: t('onboardingDoneBody'),
         },
+        onHighlightStarted: () => {
+          // Remove the orphan stage cutout circle on the no-element step
+          // by redrawing the overlay path as a full rectangle (no hole)
+          requestAnimationFrame(() => {
+            const path = document.querySelector('.driver-overlay path');
+            if (path) {
+              const w = window.innerWidth;
+              const h = window.innerHeight;
+              path.setAttribute('d', `M${w},0L0,0L0,${h}L${w},${h}L${w},0Z`);
+            }
+          });
+        },
       },
     ];
 

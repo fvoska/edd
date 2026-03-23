@@ -212,6 +212,17 @@ a:visited:hover {
 
 .adn-tour-popover .driver-popover-close-btn {
   color: var(--mauve, #8e6c72);
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 18px;
+  z-index: 1;
 }
 
 .adn-tour-popover .driver-popover-close-btn:hover {
