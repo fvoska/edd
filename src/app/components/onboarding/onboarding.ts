@@ -71,7 +71,8 @@ export class Onboarding {
       id: 'factors-panel',
       title: t('onboardingFactorsPanelTitle'),
       text: t('onboardingFactorsPanelBody'),
-      attachTo: { element: '.layout-factors', on: 'bottom' },
+      attachTo: { element: '.layout-factors', on: 'right' },
+      scrollTo: { behavior: 'smooth', block: 'start' },
       when: {
         show: () => {
           // Expand the factors panel if collapsed
@@ -191,6 +192,20 @@ export class Onboarding {
     this.tour.on('cancel', () => {
       this.cleanup();
       this.markDone();
+    });
+
+    // Inject progress indicator into each step's header when shown
+    this.tour.on('show', () => {
+      requestAnimationFrame(() => {
+        const el = document.querySelector('.shepherd-element.adn-tour-step');
+        if (!el || el.querySelector('.tour-progress')) return;
+        const total = this.tour!.steps.length;
+        const current = this.tour!.steps.indexOf(this.tour!.currentStep!) + 1;
+        const bar = document.createElement('div');
+        bar.className = 'tour-progress';
+        bar.innerHTML = `<div class="tour-progress-fill" style="width:${(current / total) * 100}%"></div>`;
+        el.prepend(bar);
+      });
     });
 
     // Small delay to let Angular finish rendering the layout
