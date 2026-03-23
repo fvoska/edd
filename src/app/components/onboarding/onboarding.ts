@@ -142,7 +142,7 @@ export class Onboarding {
       title: stepTitle('onboardingTimelineTitle'),
       text: t('onboardingTimelineBody'),
       attachTo: { element: '.layout-timeline', on: 'bottom' },
-      beforeShowPromise: () => this.waitForElement('.layout-timeline svg').then(() => this.showPopover()),
+      beforeShowPromise: () => this.waitForElement('.layout-timeline svg', 550).then(() => this.showPopover()),
       buttons: [
         {
           text: t('onboardingBack'),
@@ -169,7 +169,7 @@ export class Onboarding {
       title: stepTitle('onboardingConditionalTitle'),
       text: t('onboardingConditionalBody'),
       attachTo: { element: '.layout-toggle', on: 'bottom' },
-      beforeShowPromise: () => this.waitForElement('.layout-toggle').then(() => this.showPopover()),
+      beforeShowPromise: () => this.waitForElement('.layout-toggle', 450).then(() => this.showPopover()),
       when: {
         show: () => {
           setTimeout(() => this.state.setConditionalMode(true), 500);
@@ -227,16 +227,17 @@ export class Onboarding {
     if (el) el.style.opacity = '';
   }
 
-  private waitForElement(selector: string, timeout = 2000): Promise<void> {
+  private waitForElement(selector: string, settleMs = 0, timeout = 2000): Promise<void> {
     return new Promise((resolve) => {
+      const settle = () => settleMs > 0 ? setTimeout(resolve, settleMs) : resolve();
       if (document.querySelector(selector)) {
-        resolve();
+        settle();
         return;
       }
       const observer = new MutationObserver(() => {
         if (document.querySelector(selector)) {
           observer.disconnect();
-          resolve();
+          settle();
         }
       });
       observer.observe(document.body, { childList: true, subtree: true });
