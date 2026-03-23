@@ -217,8 +217,8 @@ export class Onboarding {
   private waitForElement(selector: string, timeout = 2000): Promise<void> {
     return new Promise((resolve) => {
       const settle = () => {
-        // Wait for two animation frames + 50ms to ensure layout and paint are done
-        requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(resolve, 50)));
+        // Wait for two animation frames + 300ms to let CSS animations settle
+        requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(resolve, 300)));
       };
       if (document.querySelector(selector)) {
         settle();
