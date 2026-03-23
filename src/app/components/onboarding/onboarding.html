@@ -1,0 +1,25 @@
+<div class="onboarding-backdrop" (click)="skip()"></div>
+
+<div class="onboarding-card">
+  <div class="progress-bar">
+    <div class="progress-fill" [style.width.%]="progress()"></div>
+  </div>
+
+  <div class="step-content">
+    <div class="step-icon" aria-hidden="true">{{ step().icon }}</div>
+    <h3 class="step-title">{{ step().titleKey | transloco }}</h3>
+    <p class="step-body">{{ step().bodyKey | transloco }}</p>
+  </div>
+
+  <div class="step-actions">
+    @if (!isFirst() && !isLast()) {
+      <button class="btn-back" (click)="back()">{{ 'onboardingBack' | transloco }}</button>
+    }
+    @if (!isLast()) {
+      <button class="btn-skip" (click)="skip()">{{ 'onboardingSkip' | transloco }}</button>
+    }
+    <button class="btn-next" (click)="next()">
+      {{ (isLast() ? 'onboardingFinish' : 'onboardingNext') | transloco }}
+    </button>
+  </div>
+</div>
