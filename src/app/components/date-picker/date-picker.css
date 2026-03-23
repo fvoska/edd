@@ -22,7 +22,16 @@
   font-family: inherit;
   font-size: 15px;
   color: var(--deep, #3d2b30);
+  color-scheme: light;
   cursor: pointer;
+}
+
+.date-picker input[type="date"]::-webkit-datetime-edit {
+  color: var(--deep, #3d2b30);
+}
+
+.date-picker input[type="date"]::-webkit-datetime-edit-fields-wrapper {
+  color: inherit;
 }
 
 .date-picker input[type="date"]:focus:not(:focus-visible) {
