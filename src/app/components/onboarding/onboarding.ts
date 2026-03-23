@@ -6,6 +6,7 @@ import { I18n } from '../../services/i18n';
 import { State, type StateSnapshot } from '../../services/state';
 
 const LS_KEY = 'birthCalendar_onboarding_done';
+const SESSION_SNAPSHOT_KEY = 'birthCalendar_tour_snapshot';
 
 @Injectable({
   providedIn: 'root',
@@ -18,6 +19,11 @@ export class Onboarding {
   private doneCallback: (() => void) | null = null;
   private savedSnapshot: StateSnapshot | null = null;
 
+  constructor() {
+    // If a tour was active when the page reloaded, restore the user's saved state
+    this.restoreSnapshotIfAborted();
+  }
+
   start(
     onViewModeChange: (mode: 'calendar' | 'timeline') => void,
     onDone: () => void,
@@ -27,6 +33,7 @@ export class Onboarding {
 
     // Save user's current state so we can restore after tour
     this.savedSnapshot = this.state.currentSnapshot();
+    this.persistSnapshot(this.savedSnapshot);
 
     // Start tour in clean state
     this.state.resetState();
@@ -34,6 +41,12 @@ export class Onboarding {
     this.viewModeCallback('calendar');
 
     const t = (key: string) => this.i18n.t(key) as string;
+    const TOTAL_STEPS = 7;
+    let stepNum = 0;
+    const stepTitle = (key: string) => {
+      stepNum++;
+      return `${t(key)} <span class="tour-step-counter">${stepNum}/${TOTAL_STEPS}</span>`;
+    };
 
     const eddMonthEl = () => {
       const eddCell = document.querySelector('.due-date');
@@ -57,7 +70,7 @@ export class Onboarding {
     // Step 1: Welcome — highlight the month containing the due date
     this.tour.addStep({
       id: 'welcome',
-      title: t('onboardingWelcomeTitle'),
+      title: stepTitle('onboardingWelcomeTitle'),
       text: t('onboardingWelcomeBody'),
       attachTo: { element: eddMonthEl, on: 'bottom' },
       buttons: [
@@ -69,7 +82,7 @@ export class Onboarding {
     // Step 2a: Factors panel — expand and highlight, then change factors after delay
     this.tour.addStep({
       id: 'factors-panel',
-      title: t('onboardingFactorsPanelTitle'),
+      title: stepTitle('onboardingFactorsPanelTitle'),
       text: t('onboardingFactorsPanelBody'),
       attachTo: { element: '.layout-factors', on: 'right' },
       scrollTo: { behavior: 'smooth', block: 'start' },
@@ -95,7 +108,7 @@ export class Onboarding {
     // Step 2b: Stats shifted — highlight stats bar
     this.tour.addStep({
       id: 'factors-stats',
-      title: t('onboardingFactorsStatsTitle'),
+      title: stepTitle('onboardingFactorsStatsTitle'),
       text: t('onboardingFactorsStatsBody'),
       attachTo: { element: '.layout-stats', on: 'bottom' },
       buttons: [
@@ -107,7 +120,7 @@ export class Onboarding {
     // Step 2c: Calendar shifted — highlight EDD month with new probabilities
     this.tour.addStep({
       id: 'factors-calendar',
-      title: t('onboardingFactorsCalendarTitle'),
+      title: stepTitle('onboardingFactorsCalendarTitle'),
       text: t('onboardingFactorsCalendarBody'),
       attachTo: { element: eddMonthEl, on: 'bottom' },
       buttons: [
@@ -116,7 +129,8 @@ export class Onboarding {
           text: t('onboardingNext'),
           action: () => {
             this.viewModeCallback?.('timeline');
-            setTimeout(() => this.tour?.next(), 150);
+            // Wait for timeline SVG to render before advancing
+            this.waitForElement('.layout-timeline svg').then(() => this.tour?.next());
           },
         },
       ],
@@ -125,7 +139,7 @@ export class Onboarding {
     // Step 3: Timeline — highlight the timeline chart
     this.tour.addStep({
       id: 'timeline',
-      title: t('onboardingTimelineTitle'),
+      title: stepTitle('onboardingTimelineTitle'),
       text: t('onboardingTimelineBody'),
       attachTo: { element: '.layout-timeline', on: 'bottom' },
       buttons: [
@@ -150,7 +164,7 @@ export class Onboarding {
     // Step 4: Conditional toggle — highlight the toggle, then activate after delay
     this.tour.addStep({
       id: 'conditional',
-      title: t('onboardingConditionalTitle'),
+      title: stepTitle('onboardingConditionalTitle'),
       text: t('onboardingConditionalBody'),
       attachTo: { element: '.layout-toggle', on: 'bottom' },
       when: {
@@ -181,7 +195,7 @@ export class Onboarding {
     // Step 5: Done — modal (no element)
     this.tour.addStep({
       id: 'done',
-      title: t('onboardingDoneTitle'),
+      title: stepTitle('onboardingDoneTitle'),
       text: t('onboardingDoneBody'),
       buttons: [
         { text: t('onboardingBack'), action: () => this.tour!.back(), classes: 'shepherd-button-secondary' },
@@ -194,22 +208,26 @@ export class Onboarding {
       this.markDone();
     });
 
-    // Inject progress indicator into each step's header when shown
-    this.tour.on('show', () => {
-      requestAnimationFrame(() => {
-        const el = document.querySelector('.shepherd-element.adn-tour-step');
-        if (!el || el.querySelector('.tour-progress')) return;
-        const total = this.tour!.steps.length;
-        const current = this.tour!.steps.indexOf(this.tour!.currentStep!) + 1;
-        const bar = document.createElement('div');
-        bar.className = 'tour-progress';
-        bar.innerHTML = `<div class="tour-progress-fill" style="width:${(current / total) * 100}%"></div>`;
-        el.prepend(bar);
-      });
-    });
-
     // Small delay to let Angular finish rendering the layout
     setTimeout(() => this.tour?.start(), 150);
+  }
+
+  private waitForElement(selector: string, timeout = 2000): Promise<void> {
+    return new Promise((resolve) => {
+      if (document.querySelector(selector)) {
+        // Element exists, add a small extra delay for paint
+        setTimeout(resolve, 100);
+        return;
+      }
+      const observer = new MutationObserver(() => {
+        if (document.querySelector(selector)) {
+          observer.disconnect();
+          setTimeout(resolve, 100);
+        }
+      });
+      observer.observe(document.body, { childList: true, subtree: true });
+      setTimeout(() => { observer.disconnect(); resolve(); }, timeout);
+    });
   }
 
   private goBackTo(stepId: string, viewMode: 'calendar' | 'timeline'): void {
@@ -227,20 +245,27 @@ export class Onboarding {
   }
 
   private cleanup(): void {
-    if (this.savedSnapshot) {
-      this.state.applySnapshot(this.savedSnapshot);
+    this.restoreSnapshot();
+    this.viewModeCallback?.('calendar');
+  }
+
+  private restoreSnapshot(): void {
+    const snapshot = this.savedSnapshot ?? this.loadPersistedSnapshot();
+    if (snapshot) {
+      this.state.applySnapshot(snapshot);
       this.state.saveState();
     } else {
       this.state.resetState();
       this.state.setConditionalMode(false);
     }
-    this.viewModeCallback?.('calendar');
+    this.clearPersistedSnapshot();
   }
 
   private markDone(): void {
     try {
       localStorage.setItem(LS_KEY, '1');
     } catch {}
+    this.clearPersistedSnapshot();
     this.doneCallback?.();
     this.tour = null;
     this.viewModeCallback = null;
@@ -249,8 +274,51 @@ export class Onboarding {
   }
 
   private finish(): void {
+    this.cleanup();
     this.tour?.complete();
     this.markDone();
+  }
+
+  /** Persist snapshot to sessionStorage so it survives page reloads during tour */
+  private persistSnapshot(snapshot: StateSnapshot): void {
+    try {
+      sessionStorage.setItem(SESSION_SNAPSHOT_KEY, JSON.stringify({
+        factorValues: snapshot.factorValues,
+        edd: snapshot.edd?.toISOString() ?? null,
+        conditionalMode: snapshot.conditionalMode,
+        cutoffDate: snapshot.cutoffDate.toISOString(),
+      }));
+    } catch {}
+  }
+
+  private loadPersistedSnapshot(): StateSnapshot | null {
+    try {
+      const raw = sessionStorage.getItem(SESSION_SNAPSHOT_KEY);
+      if (!raw) return null;
+      const data = JSON.parse(raw);
+      return {
+        factorValues: data.factorValues,
+        edd: data.edd ? new Date(data.edd) : null,
+        conditionalMode: data.conditionalMode,
+        cutoffDate: new Date(data.cutoffDate),
+      };
+    } catch {
+      return null;
+    }
+  }
+
+  private clearPersistedSnapshot(): void {
+    try { sessionStorage.removeItem(SESSION_SNAPSHOT_KEY); } catch {}
+  }
+
+  /** Called on service init — if a tour was aborted (page reload), restore state */
+  private restoreSnapshotIfAborted(): void {
+    const snapshot = this.loadPersistedSnapshot();
+    if (snapshot) {
+      this.state.applySnapshot(snapshot);
+      this.state.saveState();
+      this.clearPersistedSnapshot();
+    }
   }
 
   static isCompleted(): boolean {
