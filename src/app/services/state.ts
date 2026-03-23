@@ -7,6 +7,7 @@ const DAY_MS = 86400000;
 
 export interface StateSnapshot {
   factorValues: Record<string, number | boolean>;
+  factorEnabled: Record<string, boolean>;
   edd: Date | null;
   conditionalMode: boolean;
   cutoffDate: Date;
@@ -31,6 +32,7 @@ export class State {
 
   readonly edd = signal<Date | null>(null);
   readonly factorValues = signal<Record<string, number | boolean>>(this.buildDefaults());
+  readonly factorEnabled = signal<Record<string, boolean>>(this.buildEnabledDefaults());
   readonly conditionalMode = signal(false);
   readonly cutoffDate = signal<Date>(new Date(this.today));
   readonly conflict = signal<StateConflict | null>(null);
@@ -48,6 +50,11 @@ export class State {
 
   setFactorValue(id: string, value: number | boolean): void {
     this.factorValues.update(current => ({ ...current, [id]: value }));
+    this.saveState();
+  }
+
+  setFactorEnabled(id: string, enabled: boolean): void {
+    this.factorEnabled.update(current => ({ ...current, [id]: enabled }));
     this.saveState();
   }
 
@@ -85,6 +92,13 @@ export class State {
         toSave['__cond'] = true;
         toSave['__cutoff'] = this.eddToISO(this.cutoffDate());
       }
+      const enabled = this.factorEnabled();
+      const disabledIds = this.factorsService.factors
+        .filter(f => enabled[f.id] === false)
+        .map(f => f.id);
+      if (disabledIds.length > 0) {
+        toSave['__disabled'] = disabledIds;
+      }
       localStorage.setItem(LS_KEY, JSON.stringify(toSave));
     } catch (e) {
       // localStorage unavailable
@@ -94,10 +108,12 @@ export class State {
 
   loadState(): void {
     const defaults = this.buildDefaults();
+    const enabledDefaults = this.buildEnabledDefaults();
     try {
       const raw = localStorage.getItem(LS_KEY);
       if (!raw) {
         this.factorValues.set(defaults);
+        this.factorEnabled.set(enabledDefaults);
         return;
       }
       const saved = JSON.parse(raw);
@@ -118,16 +134,24 @@ export class State {
             if (parsed) this.cutoffDate.set(parsed);
           }
         }
+        if (Array.isArray(saved['__disabled'])) {
+          for (const id of saved['__disabled']) {
+            if (id in enabledDefaults) {
+              enabledDefaults[id] = false;
+            }
+          }
+        }
       }
     } catch (e) {
       // parse error, use defaults
     }
     this.factorValues.set(defaults);
+    this.factorEnabled.set(enabledDefaults);
   }
 
   resetState(): void {
-    const defaults = this.buildDefaults();
-    this.factorValues.set(defaults);
+    this.factorValues.set(this.buildDefaults());
+    this.factorEnabled.set(this.buildEnabledDefaults());
     this.saveState();
   }
 
@@ -138,6 +162,7 @@ export class State {
 
   encodeStateToUrl(): string {
     const values = this.factorValues();
+    const enabled = this.factorEnabled();
     const edd = this.edd();
     const vals = this.factorsService.factors.map(f => {
       const v = values[f.id];
@@ -147,7 +172,10 @@ export class State {
     const condStr = this.conditionalMode()
       ? '1,' + this.eddToISO(this.cutoffDate()).replace(/-/g, '')
       : '0';
-    const raw = URL_VERSION + ':' + vals.join(',') + '|' + eddStr + '|' + condStr;
+    const enabledBits = this.factorsService.factors.map(f => enabled[f.id] === false ? '0' : '1').join('');
+    const allEnabled = !enabledBits.includes('0');
+    const enabledStr = allEnabled ? '' : enabledBits;
+    const raw = URL_VERSION + ':' + vals.join(',') + '|' + eddStr + '|' + condStr + '|' + enabledStr;
     return btoa(raw);
   }
 
@@ -207,7 +235,17 @@ export class State {
         }
       }
 
-      return { factorValues, edd, conditionalMode, cutoffDate };
+      const enabledSuffix = segments[3] ?? null;
+      const factorEnabled = this.buildEnabledDefaults();
+      if (enabledSuffix) {
+        this.factorsService.factors.forEach((f, i) => {
+          if (i < enabledSuffix.length && enabledSuffix[i] === '0') {
+            factorEnabled[f.id] = false;
+          }
+        });
+      }
+
+      return { factorValues, factorEnabled, edd, conditionalMode, cutoffDate };
     } catch (e) {
       return null;
     }
@@ -216,6 +254,7 @@ export class State {
   currentSnapshot(): StateSnapshot {
     return {
       factorValues: { ...this.factorValues() },
+      factorEnabled: { ...this.factorEnabled() },
       edd: this.edd(),
       conditionalMode: this.conditionalMode(),
       cutoffDate: new Date(this.cutoffDate()),
@@ -224,6 +263,7 @@ export class State {
 
   applySnapshot(s: StateSnapshot): void {
     this.factorValues.set({ ...s.factorValues });
+    this.factorEnabled.set({ ...s.factorEnabled });
     this.edd.set(s.edd);
     this.conditionalMode.set(s.conditionalMode);
     this.cutoffDate.set(s.cutoffDate);
@@ -278,6 +318,7 @@ export class State {
     // Compare factors
     for (const f of this.factorsService.factors) {
       if (a.factorValues[f.id] !== b.factorValues[f.id]) return false;
+      if (a.factorEnabled[f.id] !== b.factorEnabled[f.id]) return false;
     }
 
     // Compare conditional mode
@@ -310,6 +351,14 @@ export class State {
       defaults[f.id] = f.default;
     }
     return defaults;
+  }
+
+  private buildEnabledDefaults(): Record<string, boolean> {
+    const enabled: Record<string, boolean> = {};
+    for (const f of this.factorsService.factors) {
+      enabled[f.id] = true;
+    }
+    return enabled;
   }
 
   eddToISO(d: Date): string {
