@@ -17,6 +17,8 @@ import { ShareButton } from './components/share-button/share-button';
 import { Wellbeing } from './components/wellbeing/wellbeing';
 import { StateConflictDialog } from './components/state-conflict-dialog/state-conflict-dialog';
 import { Onboarding } from './components/onboarding/onboarding';
+import { ThemeToggle } from './components/theme-toggle/theme-toggle';
+import { Theme } from './services/theme';
 import { TranslocoPipe } from '@jsverse/transloco';
 
 @Component({
@@ -39,6 +41,7 @@ import { TranslocoPipe } from '@jsverse/transloco';
     ShareButton,
     Wellbeing,
     StateConflictDialog,
+    ThemeToggle,
     TranslocoPipe,
   ],
 })
@@ -47,6 +50,7 @@ export class App {
   private readonly state = inject(State);
   private readonly swUpdate = inject(SwUpdate);
   private readonly onboarding = inject(Onboarding);
+  private readonly _theme = inject(Theme); // eagerly initialize
 
   protected readonly hasEdd = computed(() => this.state.edd() !== null);
   protected readonly updateAvailable = signal(false);
