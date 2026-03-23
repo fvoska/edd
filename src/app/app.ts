@@ -39,7 +39,6 @@ import { TranslocoPipe } from '@jsverse/transloco';
     ShareButton,
     Wellbeing,
     StateConflictDialog,
-    Onboarding,
     TranslocoPipe,
   ],
 })
@@ -47,11 +46,11 @@ export class App {
   private readonly i18n = inject(I18n);
   private readonly state = inject(State);
   private readonly swUpdate = inject(SwUpdate);
+  private readonly onboarding = inject(Onboarding);
 
   protected readonly hasEdd = computed(() => this.state.edd() !== null);
   protected readonly updateAvailable = signal(false);
   protected readonly viewMode = signal<ViewMode>('calendar');
-  protected readonly showOnboarding = signal(false);
 
   constructor() {
     effect(() => {
@@ -70,16 +69,15 @@ export class App {
   protected onEddSelected(date: Date): void {
     this.state.setEdd(date);
     if (!Onboarding.isCompleted()) {
-      this.showOnboarding.set(true);
+      this.startTour();
     }
   }
 
   protected startTour(): void {
-    this.showOnboarding.set(true);
-  }
-
-  protected onOnboardingDone(): void {
-    this.showOnboarding.set(false);
+    this.onboarding.start(
+      (mode) => this.viewMode.set(mode),
+      () => {},
+    );
   }
 
   protected reload(): void {

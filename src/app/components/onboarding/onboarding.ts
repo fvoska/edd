@@ -1,114 +1,153 @@
-import { Component, ChangeDetectionStrategy, inject, signal, computed, output } from '@angular/core';
-import { TranslocoPipe } from '@jsverse/transloco';
+import { Injectable, inject } from '@angular/core';
+import { driver, type DriveStep, type Driver } from 'driver.js';
+import 'driver.js/dist/driver.css';
 import { I18n } from '../../services/i18n';
 import { State } from '../../services/state';
 
 const LS_KEY = 'birthCalendar_onboarding_done';
 
-interface OnboardingStep {
-  id: string;
-  titleKey: string;
-  bodyKey: string;
-  icon: string;
-}
-
-const STEPS: OnboardingStep[] = [
-  { id: 'welcome', titleKey: 'onboardingWelcomeTitle', bodyKey: 'onboardingWelcomeBody', icon: '\u{1F4C5}' },
-  { id: 'factors', titleKey: 'onboardingFactorsTitle', bodyKey: 'onboardingFactorsBody', icon: '\u{1F39B}\uFE0F' },
-  { id: 'timeline', titleKey: 'onboardingTimelineTitle', bodyKey: 'onboardingTimelineBody', icon: '\u{1F4C8}' },
-  { id: 'conditional', titleKey: 'onboardingConditionalTitle', bodyKey: 'onboardingConditionalBody', icon: '\u{1F930}' },
-  { id: 'done', titleKey: 'onboardingDoneTitle', bodyKey: 'onboardingDoneBody', icon: '\u2728' },
-];
-
-@Component({
-  selector: 'app-onboarding',
-  imports: [TranslocoPipe],
-  templateUrl: './onboarding.html',
-  styleUrl: './onboarding.css',
-  changeDetection: ChangeDetectionStrategy.OnPush,
+@Injectable({
+  providedIn: 'root',
 })
 export class Onboarding {
   private readonly state = inject(State);
-  protected readonly i18n = inject(I18n);
+  private readonly i18n = inject(I18n);
+  private driverObj: Driver | null = null;
+  private viewModeCallback: ((mode: 'calendar' | 'timeline') => void) | null = null;
+  private doneCallback: (() => void) | null = null;
 
-  /** Emits the desired view mode for the parent to apply */
-  readonly viewModeChange = output<'calendar' | 'timeline'>();
-  /** Emits when onboarding finishes or is skipped */
-  readonly done = output<void>();
+  start(
+    onViewModeChange: (mode: 'calendar' | 'timeline') => void,
+    onDone: () => void,
+  ): void {
+    this.viewModeCallback = onViewModeChange;
+    this.doneCallback = onDone;
 
-  protected readonly currentStep = signal(0);
-  protected readonly steps = STEPS;
+    // Ensure we start in clean state
+    this.state.resetState();
+    this.state.setConditionalMode(false);
+    this.viewModeCallback('calendar');
 
-  protected readonly step = computed(() => STEPS[this.currentStep()]);
-  protected readonly isFirst = computed(() => this.currentStep() === 0);
-  protected readonly isLast = computed(() => this.currentStep() === STEPS.length - 1);
-  protected readonly progress = computed(() => ((this.currentStep() + 1) / STEPS.length) * 100);
+    const t = (key: string) => this.i18n.t(key) as string;
 
-  next(): void {
-    const nextIdx = this.currentStep() + 1;
-    if (nextIdx >= STEPS.length) {
-      this.finish();
-      return;
-    }
-    this.currentStep.set(nextIdx);
-    this.applyStepState(STEPS[nextIdx].id);
-  }
+    const steps: DriveStep[] = [
+      // Step 1: Welcome — highlight the calendar
+      {
+        element: '.layout-calendar',
+        popover: {
+          title: t('onboardingWelcomeTitle'),
+          description: t('onboardingWelcomeBody'),
+          side: 'left',
+          align: 'start',
+        },
+      },
+      // Step 2: Stats — highlight stats bar (factors changed)
+      {
+        element: '.layout-stats',
+        popover: {
+          title: t('onboardingFactorsTitle'),
+          description: t('onboardingFactorsBody'),
+          side: 'bottom',
+          align: 'center',
+          // Override Next to switch to timeline before advancing
+          onNextClick: () => {
+            this.viewModeCallback?.('timeline');
+            // Wait for Angular to render the timeline element
+            setTimeout(() => this.driverObj?.moveNext(), 150);
+          },
+        },
+        onHighlightStarted: () => {
+          this.state.resetState();
+          this.state.setFactorValue('parity', 3);
+          this.state.setFactorValue('fetalSex', 2);
+        },
+      },
+      // Step 3: Timeline — highlight the timeline chart
+      {
+        element: '.layout-timeline',
+        popover: {
+          title: t('onboardingTimelineTitle'),
+          description: t('onboardingTimelineBody'),
+          side: 'left',
+          align: 'start',
+          // Override Next to switch back to calendar before advancing
+          onNextClick: () => {
+            this.state.setConditionalMode(true);
+            this.viewModeCallback?.('calendar');
+            setTimeout(() => this.driverObj?.moveNext(), 150);
+          },
+        },
+      },
+      // Step 4: Conditional toggle — highlight the toggle
+      {
+        element: '.layout-toggle',
+        popover: {
+          title: t('onboardingConditionalTitle'),
+          description: t('onboardingConditionalBody'),
+          side: 'bottom',
+          align: 'center',
+          // Override Next to cleanup before advancing to final step
+          onNextClick: () => {
+            this.cleanup();
+            setTimeout(() => this.driverObj?.moveNext(), 100);
+          },
+        },
+      },
+      // Step 5: Done — modal (no element)
+      {
+        popover: {
+          title: t('onboardingDoneTitle'),
+          description: t('onboardingDoneBody'),
+        },
+      },
+    ];
 
-  back(): void {
-    const prevIdx = this.currentStep() - 1;
-    if (prevIdx < 0) return;
-    this.currentStep.set(prevIdx);
-    this.applyStepState(STEPS[prevIdx].id);
-  }
-
-  skip(): void {
-    this.cleanup();
-    this.finish();
-  }
-
-  private applyStepState(stepId: string): void {
-    switch (stepId) {
-      case 'welcome':
-        // Reset to clean state, calendar view
-        this.state.resetState();
-        this.state.setConditionalMode(false);
-        this.viewModeChange.emit('calendar');
-        break;
-      case 'factors':
-        // Demo: set parity to 3 (third pregnancy) and fetal sex to male
-        this.state.resetState();
-        this.state.setConditionalMode(false);
-        this.state.setFactorValue('parity', 3);
-        this.state.setFactorValue('fetalSex', 2);
-        this.viewModeChange.emit('calendar');
-        break;
-      case 'timeline':
-        // Keep factor changes, switch to timeline
-        this.viewModeChange.emit('timeline');
-        break;
-      case 'conditional':
-        // Turn on conditional mode, switch back to calendar
-        this.state.setConditionalMode(true);
-        this.viewModeChange.emit('calendar');
-        break;
-      case 'done':
-        // Reset everything
+    this.driverObj = driver({
+      steps,
+      animate: true,
+      overlayColor: 'rgba(61, 43, 48, 0.55)',
+      stagePadding: 12,
+      stageRadius: 16,
+      popoverClass: 'adn-tour-popover',
+      showProgress: true,
+      progressText: '{{current}} / {{total}}',
+      nextBtnText: t('onboardingNext'),
+      prevBtnText: t('onboardingBack'),
+      doneBtnText: t('onboardingFinish'),
+      showButtons: ['next', 'previous', 'close'],
+      allowClose: true,
+      onCloseClick: () => {
         this.cleanup();
-        break;
-    }
+        this.finish();
+      },
+      onDestroyStarted: () => {
+        // Runs when driver is about to be destroyed (last step done btn)
+        this.cleanup();
+        this.finish();
+      },
+    });
+
+    // Small delay to let Angular finish rendering the layout
+    setTimeout(() => this.driverObj?.drive(), 150);
   }
 
   private cleanup(): void {
     this.state.resetState();
     this.state.setConditionalMode(false);
-    this.viewModeChange.emit('calendar');
+    this.viewModeCallback?.('calendar');
   }
 
   private finish(): void {
     try {
       localStorage.setItem(LS_KEY, '1');
     } catch {}
-    this.done.emit();
+    if (this.driverObj) {
+      this.driverObj.destroy();
+      this.driverObj = null;
+    }
+    this.doneCallback?.();
+    this.viewModeCallback = null;
+    this.doneCallback = null;
   }
 
   static isCompleted(): boolean {

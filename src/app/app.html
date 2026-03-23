@@ -45,16 +45,9 @@
   </footer>
 </div>
 
-@if (showOnboarding()) {
-  <app-onboarding
-    (viewModeChange)="viewMode.set($event)"
-    (done)="onOnboardingDone()" />
-}
-
 @if (updateAvailable()) {
   <div class="update-banner">
     <span>{{ 'updateAvailable' | transloco }}</span>
     <button (click)="reload()">{{ 'reload' | transloco }}</button>
   </div>
 }
-
