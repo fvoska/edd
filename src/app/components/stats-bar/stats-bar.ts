@@ -3,10 +3,11 @@ import { TranslocoPipe } from '@jsverse/transloco';
 import { I18n } from '../../services/i18n';
 import { Probability } from '../../services/probability';
 import { Toast } from '../../services/toast';
+import { TooltipDirective } from '../../directives/tooltip';
 
 @Component({
   selector: 'app-stats-bar',
-  imports: [TranslocoPipe],
+  imports: [TranslocoPipe, TooltipDirective],
   templateUrl: './stats-bar.html',
   styleUrl: './stats-bar.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
