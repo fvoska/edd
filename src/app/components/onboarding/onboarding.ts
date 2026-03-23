@@ -29,6 +29,7 @@ export class Onboarding {
     this.viewModeCallback('calendar');
 
     const t = (key: string) => this.i18n.t(key) as string;
+    const isMobile = window.matchMedia('(max-width: 760px)').matches;
 
     const steps: DriveStep[] = [
       // Step 1: Welcome — highlight the calendar
@@ -37,7 +38,7 @@ export class Onboarding {
         popover: {
           title: t('onboardingWelcomeTitle'),
           description: t('onboardingWelcomeBody'),
-          side: 'left',
+          side: isMobile ? 'over' : 'left',
           align: 'start',
         },
       },
@@ -68,7 +69,7 @@ export class Onboarding {
         popover: {
           title: t('onboardingTimelineTitle'),
           description: t('onboardingTimelineBody'),
-          side: 'left',
+          side: isMobile ? 'over' : 'left',
           align: 'start',
           // Override Next to switch back to calendar before advancing
           onNextClick: () => {

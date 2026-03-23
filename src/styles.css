@@ -224,3 +224,9 @@ a:visited:hover {
 .adn-tour-popover .driver-popover-arrow-side-bottom .driver-popover-arrow {
   background: var(--white, #ffffff);
 }
+
+@media (max-width: 760px) {
+  .adn-tour-popover.driver-popover {
+    max-width: calc(100vw - 32px);
+  }
+}
