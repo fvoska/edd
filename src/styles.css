@@ -227,6 +227,16 @@ a:visited:hover {
 
 @media (max-width: 760px) {
   .adn-tour-popover.driver-popover {
-    max-width: calc(100vw - 32px);
+    position: fixed !important;
+    bottom: 16px !important;
+    top: auto !important;
+    left: 16px !important;
+    right: 16px !important;
+    max-width: none !important;
+    transform: none !important;
+  }
+
+  .adn-tour-popover .driver-popover-arrow {
+    display: none !important;
   }
 }

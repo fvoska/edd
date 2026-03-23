@@ -29,16 +29,16 @@ export class Onboarding {
     this.viewModeCallback('calendar');
 
     const t = (key: string) => this.i18n.t(key) as string;
-    const isMobile = window.matchMedia('(max-width: 760px)').matches;
 
     const steps: DriveStep[] = [
       // Step 1: Welcome — highlight the calendar
       {
-        ...(isMobile ? {} : { element: '.layout-calendar' }),
+        element: '.layout-calendar',
         popover: {
           title: t('onboardingWelcomeTitle'),
           description: t('onboardingWelcomeBody'),
-          ...(isMobile ? {} : { side: 'left' as const, align: 'start' as const }),
+          side: 'left',
+          align: 'start',
         },
       },
       // Step 2: Stats — highlight stats bar (factors changed)
@@ -64,11 +64,12 @@ export class Onboarding {
       },
       // Step 3: Timeline — highlight the timeline chart
       {
-        ...(isMobile ? {} : { element: '.layout-timeline' }),
+        element: '.layout-timeline',
         popover: {
           title: t('onboardingTimelineTitle'),
           description: t('onboardingTimelineBody'),
-          ...(isMobile ? {} : { side: 'left' as const, align: 'start' as const }),
+          side: 'left',
+          align: 'start',
           // Override Next to switch back to calendar before advancing
           onNextClick: () => {
             this.state.setConditionalMode(true);
