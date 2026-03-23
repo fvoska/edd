@@ -1,8 +1,9 @@
 import { Injectable, inject } from '@angular/core';
 import Shepherd from 'shepherd.js';
+import { flip, shift } from '@floating-ui/dom';
 import 'shepherd.js/dist/css/shepherd.css';
 import { I18n } from '../../services/i18n';
-import { State } from '../../services/state';
+import { State, type StateSnapshot } from '../../services/state';
 
 const LS_KEY = 'birthCalendar_onboarding_done';
 
@@ -15,6 +16,7 @@ export class Onboarding {
   private tour: InstanceType<typeof Shepherd.Tour> | null = null;
   private viewModeCallback: ((mode: 'calendar' | 'timeline') => void) | null = null;
   private doneCallback: (() => void) | null = null;
+  private savedSnapshot: StateSnapshot | null = null;
 
   start(
     onViewModeChange: (mode: 'calendar' | 'timeline') => void,
@@ -23,7 +25,10 @@ export class Onboarding {
     this.viewModeCallback = onViewModeChange;
     this.doneCallback = onDone;
 
-    // Ensure we start in clean state
+    // Save user's current state so we can restore after tour
+    this.savedSnapshot = this.state.currentSnapshot();
+
+    // Start tour in clean state
     this.state.resetState();
     this.state.setConditionalMode(false);
     this.viewModeCallback('calendar');
@@ -34,19 +39,22 @@ export class Onboarding {
       useModalOverlay: true,
       defaultStepOptions: {
         classes: 'adn-tour-step',
-        scrollTo: true,
+        scrollTo: { behavior: 'smooth', block: 'center' },
         cancelIcon: { enabled: true },
-        modalOverlayOpeningPadding: 12,
+        modalOverlayOpeningPadding: 8,
         modalOverlayOpeningRadius: 16,
+        floatingUIOptions: {
+          middleware: [flip(), shift({ padding: 12 })],
+        },
       },
     });
 
-    // Step 1: Welcome — highlight the calendar
+    // Step 1: Welcome — highlight the stats bar (compact, above fold on all screens)
     this.tour.addStep({
       id: 'welcome',
       title: t('onboardingWelcomeTitle'),
       text: t('onboardingWelcomeBody'),
-      attachTo: { element: '.layout-calendar', on: 'left' },
+      attachTo: { element: '.layout-stats', on: 'bottom' },
       buttons: [
         { text: t('onboardingSkip'), action: () => this.cancel(), classes: 'shepherd-button-skip' },
         { text: t('onboardingNext'), action: () => this.tour!.next() },
@@ -83,7 +91,7 @@ export class Onboarding {
       id: 'timeline',
       title: t('onboardingTimelineTitle'),
       text: t('onboardingTimelineBody'),
-      attachTo: { element: '.layout-timeline', on: 'left' },
+      attachTo: { element: '.layout-timeline', on: 'bottom' },
       buttons: [
         {
           text: t('onboardingBack'),
@@ -163,8 +171,13 @@ export class Onboarding {
   }
 
   private cleanup(): void {
-    this.state.resetState();
-    this.state.setConditionalMode(false);
+    if (this.savedSnapshot) {
+      this.state.applySnapshot(this.savedSnapshot);
+      this.state.saveState();
+    } else {
+      this.state.resetState();
+      this.state.setConditionalMode(false);
+    }
     this.viewModeCallback?.('calendar');
   }
 
@@ -176,6 +189,7 @@ export class Onboarding {
     this.tour = null;
     this.viewModeCallback = null;
     this.doneCallback = null;
+    this.savedSnapshot = null;
   }
 
   private finish(): void {

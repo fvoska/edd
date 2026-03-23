@@ -145,6 +145,10 @@ a:visited:hover {
 }
 
 /* Shepherd.js tour theme overrides */
+.shepherd-modal-overlay-container {
+  fill: rgba(61, 43, 48, 0.55) !important;
+}
+
 .adn-tour-step.shepherd-element {
   background: var(--white, #ffffff);
   border-radius: 16px;
@@ -226,4 +230,10 @@ a:visited:hover {
 .adn-tour-step .shepherd-button-skip:hover {
   background: var(--pale, #faeadf);
   opacity: 1;
+}
+
+@media (max-width: 760px) {
+  .adn-tour-step.shepherd-element {
+    max-width: calc(100vw - 24px);
+  }
 }
