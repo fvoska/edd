@@ -151,18 +151,27 @@ a:visited:hover {
 }
 
 /* Shepherd.js tour theme overrides */
-.shepherd-modal-overlay-container {
-  /* Override default opacity:0.5 on container — let SVG fill control darkness.
-     Without this, fill opacity * container opacity = much lighter than intended. */
+.shepherd-modal-overlay-container.shepherd-modal-is-visible {
+  /* Override default opacity:0.5 — let SVG fill control darkness.
+     Without this, fill opacity * container opacity double-attenuates. */
   opacity: 1 !important;
-  /* Use 100% instead of 100vw to avoid overflow on Android (scrollbar width) */
-  width: 100% !important;
-  /* Use dvh for mobile browsers where 100vh doesn't account for address bar */
+  /* Ensure full coverage on mobile browsers */
+  width: 100vw !important;
+  height: 100vh !important;
   height: 100dvh !important;
+  /* Force GPU compositing for reliable rendering on Android */
+  transform: translateZ(0) !important;
+  -webkit-transform: translateZ(0) !important;
 }
 
-.shepherd-modal-overlay-container path {
-  fill: rgba(61, 43, 48, 0.55) !important;
+.shepherd-modal-overlay-container svg {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.shepherd-modal-overlay-container.shepherd-modal-is-visible path {
+  fill: rgba(61, 43, 48, 0.6) !important;
 }
 
 .shepherd-element.adn-tour-step {
@@ -201,12 +210,22 @@ a:visited:hover {
 }
 
 .shepherd-element.adn-tour-step .shepherd-cancel-icon {
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  background: none !important;
+  border: none !important;
+  padding: 4px !important;
+  margin: 0 !important;
   color: var(--mauve, #8e6c72) !important;
-  font-size: 22px;
+  font-size: 24px !important;
+  line-height: 1 !important;
+  cursor: pointer !important;
+  opacity: 0.6;
 }
 
 .shepherd-element.adn-tour-step .shepherd-cancel-icon:hover {
   color: var(--deep, #3d2b30) !important;
+  opacity: 1;
 }
 
 .shepherd-element.adn-tour-step .shepherd-text {
