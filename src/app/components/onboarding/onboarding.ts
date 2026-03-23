@@ -1,7 +1,7 @@
 import { Injectable, inject } from '@angular/core';
 import Shepherd from 'shepherd.js';
 import { flip, shift } from '@floating-ui/dom';
-import 'shepherd.js/dist/css/shepherd.css';
+// CSS imported in global styles.css to ensure correct cascade order
 import { I18n } from '../../services/i18n';
 import { State, type StateSnapshot } from '../../services/state';
 

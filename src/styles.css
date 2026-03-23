@@ -1,5 +1,6 @@
 @import 'tippy.js/dist/tippy.css';
 @import 'tippy.js/animations/shift-away.css';
+@import 'shepherd.js/dist/css/shepherd.css';
 
 :root {
   --cream: #fdf6ee;
