@@ -20,8 +20,8 @@
     "@angular/service-worker": "^21.2.0",
     "@jsverse/transloco": "^8.2.1",
     "@vercel/analytics": "^1.6.1",
-    "driver.js": "^1.4.0",
     "rxjs": "~7.8.0",
+    "shepherd.js": "^15.2.2",
     "tippy.js": "^6.3.7",
     "tslib": "^2.3.0"
   },

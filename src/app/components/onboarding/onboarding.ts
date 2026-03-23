@@ -1,6 +1,6 @@
 import { Injectable, inject } from '@angular/core';
-import { driver, type DriveStep, type Driver } from 'driver.js';
-import 'driver.js/dist/driver.css';
+import Shepherd from 'shepherd.js';
+import 'shepherd.js/dist/css/shepherd.css';
 import { I18n } from '../../services/i18n';
 import { State } from '../../services/state';
 
@@ -12,7 +12,7 @@ const LS_KEY = 'birthCalendar_onboarding_done';
 export class Onboarding {
   private readonly state = inject(State);
   private readonly i18n = inject(I18n);
-  private driverObj: Driver | null = null;
+  private tour: InstanceType<typeof Shepherd.Tour> | null = null;
   private viewModeCallback: ((mode: 'calendar' | 'timeline') => void) | null = null;
   private doneCallback: (() => void) | null = null;
 
@@ -30,105 +30,136 @@ export class Onboarding {
 
     const t = (key: string) => this.i18n.t(key) as string;
 
-    const steps: DriveStep[] = [
-      // Step 1: Welcome — highlight the calendar
-      {
-        element: '.layout-calendar',
-        popover: {
-          title: t('onboardingWelcomeTitle'),
-          description: t('onboardingWelcomeBody'),
-          side: 'left',
-          align: 'start',
-        },
+    this.tour = new Shepherd.Tour({
+      useModalOverlay: true,
+      defaultStepOptions: {
+        classes: 'adn-tour-step',
+        scrollTo: true,
+        cancelIcon: { enabled: true },
+        modalOverlayOpeningPadding: 12,
+        modalOverlayOpeningRadius: 16,
       },
-      // Step 2: Stats — highlight stats bar (factors changed)
-      {
-        element: '.layout-stats',
-        popover: {
-          title: t('onboardingFactorsTitle'),
-          description: t('onboardingFactorsBody'),
-          side: 'bottom',
-          align: 'center',
-          // Override Next to switch to timeline before advancing
-          onNextClick: () => {
-            this.viewModeCallback?.('timeline');
-            // Wait for Angular to render the timeline element
-            setTimeout(() => this.driverObj?.moveNext(), 150);
-          },
-        },
-        onHighlightStarted: () => {
+    });
+
+    // Step 1: Welcome — highlight the calendar
+    this.tour.addStep({
+      id: 'welcome',
+      title: t('onboardingWelcomeTitle'),
+      text: t('onboardingWelcomeBody'),
+      attachTo: { element: '.layout-calendar', on: 'left' },
+      buttons: [
+        { text: t('onboardingSkip'), action: () => this.cancel(), classes: 'shepherd-button-skip' },
+        { text: t('onboardingNext'), action: () => this.tour!.next() },
+      ],
+    });
+
+    // Step 2: Stats — highlight stats bar (factors changed)
+    this.tour.addStep({
+      id: 'factors',
+      title: t('onboardingFactorsTitle'),
+      text: t('onboardingFactorsBody'),
+      attachTo: { element: '.layout-stats', on: 'bottom' },
+      when: {
+        show: () => {
           this.state.resetState();
           this.state.setFactorValue('parity', 3);
           this.state.setFactorValue('fetalSex', 2);
         },
       },
-      // Step 3: Timeline — highlight the timeline chart
-      {
-        element: '.layout-timeline',
-        popover: {
-          title: t('onboardingTimelineTitle'),
-          description: t('onboardingTimelineBody'),
-          side: 'left',
-          align: 'start',
-          // Override Next to switch back to calendar before advancing
-          onNextClick: () => {
+      buttons: [
+        { text: t('onboardingBack'), action: () => this.goBackTo('welcome', 'calendar'), classes: 'shepherd-button-secondary' },
+        {
+          text: t('onboardingNext'),
+          action: () => {
+            this.viewModeCallback?.('timeline');
+            setTimeout(() => this.tour?.next(), 150);
+          },
+        },
+      ],
+    });
+
+    // Step 3: Timeline — highlight the timeline chart
+    this.tour.addStep({
+      id: 'timeline',
+      title: t('onboardingTimelineTitle'),
+      text: t('onboardingTimelineBody'),
+      attachTo: { element: '.layout-timeline', on: 'left' },
+      buttons: [
+        {
+          text: t('onboardingBack'),
+          action: () => this.goBackTo('factors', 'calendar'),
+          classes: 'shepherd-button-secondary',
+        },
+        {
+          text: t('onboardingNext'),
+          action: () => {
             this.state.setConditionalMode(true);
             this.viewModeCallback?.('calendar');
-            setTimeout(() => this.driverObj?.moveNext(), 150);
+            setTimeout(() => this.tour?.next(), 150);
           },
         },
-      },
-      // Step 4: Conditional toggle — highlight the toggle
-      {
-        element: '.layout-toggle',
-        popover: {
-          title: t('onboardingConditionalTitle'),
-          description: t('onboardingConditionalBody'),
-          side: 'bottom',
-          align: 'center',
-          // Override Next to cleanup before advancing to final step
-          onNextClick: () => {
-            this.cleanup();
-            setTimeout(() => this.driverObj?.moveNext(), 100);
-          },
-        },
-      },
-      // Step 5: Done — modal (no element)
-      {
-        popover: {
-          title: t('onboardingDoneTitle'),
-          description: t('onboardingDoneBody'),
-        },
-      },
-    ];
+      ],
+    });
 
-    this.driverObj = driver({
-      steps,
-      animate: true,
-      overlayColor: 'rgba(61, 43, 48, 0.55)',
-      stagePadding: 12,
-      stageRadius: 16,
-      popoverClass: 'adn-tour-popover',
-      showProgress: true,
-      progressText: '{{current}} / {{total}}',
-      nextBtnText: t('onboardingNext'),
-      prevBtnText: t('onboardingBack'),
-      doneBtnText: t('onboardingFinish'),
-      showButtons: ['next', 'previous', 'close'],
-      allowClose: true,
-      onCloseClick: () => {
-        this.cleanup();
-        this.finish();
-      },
-      onDestroyStarted: () => {
-        // Runs when driver is about to be destroyed (last step done btn)
-        this.cleanup();
-        this.finish();
-      },
+    // Step 4: Conditional toggle — highlight the toggle
+    this.tour.addStep({
+      id: 'conditional',
+      title: t('onboardingConditionalTitle'),
+      text: t('onboardingConditionalBody'),
+      attachTo: { element: '.layout-toggle', on: 'bottom' },
+      buttons: [
+        {
+          text: t('onboardingBack'),
+          action: () => {
+            this.state.setConditionalMode(false);
+            this.viewModeCallback?.('timeline');
+            setTimeout(() => this.tour?.back(), 150);
+          },
+          classes: 'shepherd-button-secondary',
+        },
+        {
+          text: t('onboardingNext'),
+          action: () => {
+            this.cleanup();
+            setTimeout(() => this.tour?.next(), 100);
+          },
+        },
+      ],
+    });
+
+    // Step 5: Done — modal (no element)
+    this.tour.addStep({
+      id: 'done',
+      title: t('onboardingDoneTitle'),
+      text: t('onboardingDoneBody'),
+      buttons: [
+        { text: t('onboardingBack'), action: () => this.tour!.back(), classes: 'shepherd-button-secondary' },
+        { text: t('onboardingFinish'), action: () => this.finish() },
+      ],
+    });
+
+    this.tour.on('cancel', () => {
+      this.cleanup();
+      this.markDone();
     });
 
     // Small delay to let Angular finish rendering the layout
-    setTimeout(() => this.driverObj?.drive(), 150);
+    setTimeout(() => this.tour?.start(), 150);
+  }
+
+  private goBackTo(stepId: string, viewMode: 'calendar' | 'timeline'): void {
+    // Reset state for the target step
+    if (stepId === 'welcome') {
+      this.state.resetState();
+      this.state.setConditionalMode(false);
+    }
+    this.viewModeCallback?.(viewMode);
+    setTimeout(() => this.tour?.show(stepId), 150);
+  }
+
+  private cancel(): void {
+    this.cleanup();
+    this.tour?.cancel();
   }
 
   private cleanup(): void {
@@ -137,17 +168,19 @@ export class Onboarding {
     this.viewModeCallback?.('calendar');
   }
 
-  private finish(): void {
+  private markDone(): void {
     try {
       localStorage.setItem(LS_KEY, '1');
     } catch {}
-    if (this.driverObj) {
-      this.driverObj.destroy();
-      this.driverObj = null;
-    }
     this.doneCallback?.();
+    this.tour = null;
     this.viewModeCallback = null;
     this.doneCallback = null;
+  }
+
+  private finish(): void {
+    this.tour?.complete();
+    this.markDone();
   }
 
   static isCompleted(): boolean {

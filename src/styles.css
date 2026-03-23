@@ -144,41 +144,53 @@ a:visited:hover {
   to { opacity: 1; transform: translateY(0); }
 }
 
-/* Driver.js tour theme overrides */
-.adn-tour-popover.driver-popover {
+/* Shepherd.js tour theme overrides */
+.adn-tour-step.shepherd-element {
   background: var(--white, #ffffff);
   border-radius: 16px;
   box-shadow: 0 12px 40px rgba(61, 43, 48, 0.18);
-  padding: 0;
   max-width: 360px;
+  border: none;
 }
 
-.adn-tour-popover .driver-popover-title {
+.adn-tour-step .shepherd-arrow::before {
+  background: var(--white, #ffffff);
+}
+
+.adn-tour-step .shepherd-header {
+  background: transparent;
+  padding: 20px 22px 0;
+  border-radius: 16px 16px 0 0;
+}
+
+.adn-tour-step .shepherd-title {
   font-family: 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;
   font-size: 18px;
   font-weight: 600;
   color: var(--deep, #3d2b30);
-  padding: 22px 22px 0;
 }
 
-.adn-tour-popover .driver-popover-description {
+.adn-tour-step .shepherd-cancel-icon {
+  color: var(--mauve, #8e6c72);
+  font-size: 22px;
+}
+
+.adn-tour-step .shepherd-cancel-icon:hover {
+  color: var(--deep, #3d2b30);
+}
+
+.adn-tour-step .shepherd-text {
   font-size: 14px;
   color: var(--mauve, #8e6c72);
   line-height: 1.6;
   padding: 8px 22px 0;
 }
 
-.adn-tour-popover .driver-popover-progress-text {
-  font-size: 11px;
-  color: var(--mauve, #8e6c72);
-  opacity: 0.7;
-}
-
-.adn-tour-popover .driver-popover-footer {
+.adn-tour-step .shepherd-footer {
   padding: 16px 22px 18px;
 }
 
-.adn-tour-popover .driver-popover-footer button {
+.adn-tour-step .shepherd-button {
   font-family: inherit;
   border-radius: 10px;
   font-size: 13px;
@@ -186,41 +198,32 @@ a:visited:hover {
   padding: 8px 18px;
   border: none;
   cursor: pointer;
-  transition: opacity 0.2s;
+  transition: opacity 0.2s, background 0.2s;
+  background: var(--deep, #3d2b30);
+  color: var(--cream, #fdf6ee);
 }
 
-.adn-tour-popover .driver-popover-prev-btn {
+.adn-tour-step .shepherd-button:hover {
+  opacity: 0.88;
+}
+
+.adn-tour-step .shepherd-button-secondary {
   background: transparent;
   color: var(--mauve, #8e6c72);
 }
 
-.adn-tour-popover .driver-popover-prev-btn:hover {
+.adn-tour-step .shepherd-button-secondary:hover {
   background: var(--pale, #faeadf);
+  opacity: 1;
 }
 
-.adn-tour-popover .driver-popover-next-btn,
-.adn-tour-popover .driver-popover-done-btn {
-  background: var(--deep, #3d2b30);
-  color: var(--cream, #fdf6ee);
-  text-shadow: none;
-}
-
-.adn-tour-popover .driver-popover-next-btn:hover,
-.adn-tour-popover .driver-popover-done-btn:hover {
-  opacity: 0.88;
-}
-
-.adn-tour-popover .driver-popover-close-btn {
+.adn-tour-step .shepherd-button-skip {
+  background: transparent;
   color: var(--mauve, #8e6c72);
+  margin-right: auto;
 }
 
-.adn-tour-popover .driver-popover-close-btn:hover {
-  color: var(--deep, #3d2b30);
-}
-
-.adn-tour-popover .driver-popover-arrow-side-left .driver-popover-arrow,
-.adn-tour-popover .driver-popover-arrow-side-right .driver-popover-arrow,
-.adn-tour-popover .driver-popover-arrow-side-top .driver-popover-arrow,
-.adn-tour-popover .driver-popover-arrow-side-bottom .driver-popover-arrow {
-  background: var(--white, #ffffff);
+.adn-tour-step .shepherd-button-skip:hover {
+  background: var(--pale, #faeadf);
+  opacity: 1;
 }
