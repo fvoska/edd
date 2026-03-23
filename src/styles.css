@@ -234,6 +234,7 @@ a:visited:hover {
     right: 16px !important;
     max-width: none !important;
     transform: none !important;
+    z-index: 1100000000 !important;
   }
 
   .adn-tour-popover .driver-popover-arrow {
