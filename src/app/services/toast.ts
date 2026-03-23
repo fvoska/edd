@@ -14,7 +14,7 @@ export class Toast {
       placement: 'top',
       arrow: true,
       animation: 'shift-away',
-      theme: 'edd-toast',
+      theme: 'adn-toast',
       trigger: 'manual',
       appendTo: () => document.body,
       onShow(inst) {

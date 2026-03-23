@@ -29,7 +29,7 @@ export class TooltipDirective implements OnDestroy {
           placement: 'top',
           arrow: true,
           animation: 'shift-away',
-          theme: 'edd',
+          theme: 'adn',
           appendTo: () => document.body,
         }) as unknown as Instance;
       }
