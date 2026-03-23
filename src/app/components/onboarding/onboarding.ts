@@ -142,6 +142,7 @@ export class Onboarding {
       title: stepTitle('onboardingTimelineTitle'),
       text: t('onboardingTimelineBody'),
       attachTo: { element: '.layout-timeline', on: 'bottom' },
+      beforeShowPromise: () => this.waitForElement('.layout-timeline svg'),
       buttons: [
         {
           text: t('onboardingBack'),
@@ -155,7 +156,7 @@ export class Onboarding {
           text: t('onboardingNext'),
           action: () => {
             this.viewModeCallback?.('calendar');
-            setTimeout(() => this.tour?.next(), 150);
+            this.waitForElement('.layout-toggle').then(() => this.tour?.next());
           },
         },
       ],
@@ -167,6 +168,7 @@ export class Onboarding {
       title: stepTitle('onboardingConditionalTitle'),
       text: t('onboardingConditionalBody'),
       attachTo: { element: '.layout-toggle', on: 'bottom' },
+      beforeShowPromise: () => this.waitForElement('.layout-toggle'),
       when: {
         show: () => {
           setTimeout(() => this.state.setConditionalMode(true), 500);
