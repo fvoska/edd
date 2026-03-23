@@ -3,6 +3,9 @@
   margin: 0 auto;
   position: relative;
   z-index: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - 120px);
 }
 
 .top-bar {
@@ -95,11 +98,17 @@
   }
 }
 
+app-empty-state {
+  display: flex;
+  flex: 1;
+}
+
 .footer {
   text-align: center;
   padding: 32px 0 16px;
   font-size: 13px;
   color: var(--mauve, #8e6c72);
+  margin-top: auto;
 }
 
 .footer a {
