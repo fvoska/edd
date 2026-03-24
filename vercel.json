@@ -1,6 +1,6 @@
 {
   "framework": "angular",
-  "buildCommand": "pnpm build",
+  "buildCommand": "pnpm test && pnpm build",
   "outputDirectory": "dist/any-day-now/browser",
   "rewrites": [
     { "source": "/(.*)", "destination": "/index.html" }

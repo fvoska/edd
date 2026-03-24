@@ -240,6 +240,124 @@ describe('stressLevel', () => {
   });
 });
 
+describe('bmi', () => {
+  const f = factor('bmi');
+
+  it('underweight (<18.5): -1 day mean shift', () => {
+    expect(f.meanShiftFn(16, defaults)).toBe(-1);
+    expect(f.meanShiftFn(18, defaults)).toBe(-1);
+  });
+
+  it('normal (18.5-24): no mean shift', () => {
+    expect(f.meanShiftFn(19, defaults)).toBe(0);
+    expect(f.meanShiftFn(23, defaults)).toBe(0);
+    expect(f.meanShiftFn(24, defaults)).toBe(0);
+  });
+
+  it('overweight (25-29): +1 day mean shift', () => {
+    expect(f.meanShiftFn(25, defaults)).toBe(1);
+    expect(f.meanShiftFn(29, defaults)).toBe(1);
+  });
+
+  it('obese class I (30-34): +1.5 days mean shift', () => {
+    expect(f.meanShiftFn(30, defaults)).toBe(1.5);
+    expect(f.meanShiftFn(34, defaults)).toBe(1.5);
+  });
+
+  it('obese class II+ (>=35): +2.5 days mean shift', () => {
+    expect(f.meanShiftFn(35, defaults)).toBe(2.5);
+    expect(f.meanShiftFn(45, defaults)).toBe(2.5);
+  });
+
+  it('obese class II+ (>=35): +1 SD shift', () => {
+    expect(f.sdShiftFn(35, defaults)).toBe(1);
+    expect(f.sdShiftFn(45, defaults)).toBe(1);
+  });
+
+  it('obese class I (30-34): +0.5 SD shift', () => {
+    expect(f.sdShiftFn(30, defaults)).toBe(0.5);
+    expect(f.sdShiftFn(34, defaults)).toBe(0.5);
+  });
+
+  it('normal/overweight (<30): no SD shift', () => {
+    expect(f.sdShiftFn(23, defaults)).toBe(0);
+    expect(f.sdShiftFn(29, defaults)).toBe(0);
+  });
+});
+
+describe('fetalSex', () => {
+  const f = factor('fetalSex');
+
+  it('unknown (0): no mean shift', () => {
+    expect(f.meanShiftFn(0, defaults)).toBe(0);
+  });
+
+  it('female (1): -0.4 days mean shift', () => {
+    expect(f.meanShiftFn(1, defaults)).toBe(-0.4);
+  });
+
+  it('male (2): +0.4 days mean shift', () => {
+    expect(f.meanShiftFn(2, defaults)).toBe(0.4);
+  });
+
+  it('all values: no SD shift', () => {
+    expect(f.sdShiftFn(0, defaults)).toBe(0);
+    expect(f.sdShiftFn(1, defaults)).toBe(0);
+    expect(f.sdShiftFn(2, defaults)).toBe(0);
+  });
+});
+
+describe('cervixMeasureWeek', () => {
+  const f = factor('cervixMeasureWeek');
+
+  it('no own mean shift (affects cervixLength reference)', () => {
+    expect(f.meanShiftFn(16, defaults)).toBe(0);
+    expect(f.meanShiftFn(22, defaults)).toBe(0);
+    expect(f.meanShiftFn(32, defaults)).toBe(0);
+  });
+
+  it('no own SD shift', () => {
+    expect(f.sdShiftFn(16, defaults)).toBe(0);
+    expect(f.sdShiftFn(22, defaults)).toBe(0);
+    expect(f.sdShiftFn(32, defaults)).toBe(0);
+  });
+});
+
+describe('cervixLength with different measurement weeks', () => {
+  const cl = factor('cervixLength');
+
+  it('week 16: reference is 38mm, so 30mm is below ref', () => {
+    const state = { ...defaults, cervixMeasureWeek: 16 };
+    // ref = 38 - (16-16)/2 = 38, diff = 38-30 = 8, attenuation = 1
+    expect(cl.meanShiftFn(30, state)).toBeCloseTo(-0.18 * 8 * 1);
+  });
+
+  it('week 28: reference is 32mm, attenuation reduces effect', () => {
+    const state = { ...defaults, cervixMeasureWeek: 28 };
+    // ref = 38 - (28-16)/2 = 32, diff = 32-25 = 7
+    // attenuation = max(0.5, 1 - (28-24)*0.0625) = max(0.5, 0.75) = 0.75
+    expect(cl.meanShiftFn(25, state)).toBeCloseTo(-0.18 * 7 * 0.75);
+  });
+
+  it('week 32: attenuation at minimum 0.5', () => {
+    const state = { ...defaults, cervixMeasureWeek: 32 };
+    // ref = 38 - (32-16)/2 = 30, diff = 30-20 = 10
+    // attenuation = max(0.5, 1 - (32-24)*0.0625) = max(0.5, 0.5) = 0.5
+    expect(cl.meanShiftFn(20, state)).toBeCloseTo(-0.18 * 10 * 0.5);
+  });
+
+  it('progesterone effective threshold depends on measurement week', () => {
+    const prog = factor('progesterone');
+    // Week 16: ref=38, threshold = ref-10 = 28. CL=25 is < 28, so effect applies.
+    const state16 = { ...defaults, cervixMeasureWeek: 16, cervixLength: 25 };
+    expect(prog.meanShiftFn(true, state16)).toBe(3);
+
+    // Week 28: ref=32, threshold = ref-10 = 22. CL=25 is >= 22, so no effect.
+    const state28 = { ...defaults, cervixMeasureWeek: 28, cervixLength: 25 };
+    expect(prog.meanShiftFn(true, state28)).toBe(0);
+  });
+});
+
 describe('all factors at defaults produce zero shift', () => {
   it('total mean shift is 0 when all factors at defaults', () => {
     let totalMean = 0;

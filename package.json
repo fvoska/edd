@@ -6,7 +6,9 @@
     "start": "ng serve",
     "build": "ng build && cp dist/any-day-now/3rdpartylicenses.txt dist/any-day-now/browser/3rdpartylicenses.txt",
     "watch": "ng build --watch --configuration development",
-    "test": "ng test"
+    "test": "ng test",
+    "e2e": "playwright test",
+    "e2e:ui": "playwright test --ui"
   },
   "private": true,
   "packageManager": "pnpm@10.29.3",
@@ -30,8 +32,10 @@
     "@angular/build": "^21.2.1",
     "@angular/cli": "^21.2.1",
     "@angular/compiler-cli": "^21.2.0",
+    "@playwright/test": "^1.58.2",
     "jsdom": "^28.1.0",
     "prettier": "^3.8.1",
+    "serve": "^14.2.6",
     "typescript": "~5.9.2",
     "vitest": "^4.0.18"
   }
