@@ -4,7 +4,7 @@
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
-    "build": "ng build",
+    "build": "ng build && cp dist/any-day-now/3rdpartylicenses.txt dist/any-day-now/browser/3rdpartylicenses.txt",
     "watch": "ng build --watch --configuration development",
     "test": "ng test"
   },

@@ -1,0 +1,28 @@
+<div class="page">
+  <a routerLink="/" class="back-link">← {{ 'backToCalculator' | transloco }}</a>
+  <h1 class="page-title">{{ 'aboutTitle' | transloco }}</h1>
+  <p class="page-intro">{{ 'aboutIntro' | transloco }}</p>
+
+  @if (loading()) {
+    <p class="loading">{{ 'aboutLoading' | transloco }}</p>
+  } @else {
+    <div class="license-list">
+      @for (entry of entries(); track entry.name) {
+        <div class="license-item" [class.open]="expanded() === entry.name">
+          <button class="license-header" (click)="toggle(entry.name)">
+            <span class="license-name">{{ entry.name }}</span>
+            <span class="license-badge">{{ entry.license }}</span>
+            <span class="license-chevron" [class.open]="expanded() === entry.name" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"/>
+              </svg>
+            </span>
+          </button>
+          @if (expanded() === entry.name && entry.text) {
+            <pre class="license-text">{{ entry.text }}</pre>
+          }
+        </div>
+      }
+    </div>
+  }
+</div>

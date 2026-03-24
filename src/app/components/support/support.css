@@ -1,0 +1,85 @@
+.page {
+  animation: fadeUp 0.5s ease both;
+}
+
+.back-link {
+  display: inline-block;
+  font-size: 13px;
+  color: var(--mauve, #8e6c72);
+  margin-bottom: 16px;
+}
+
+.page-title {
+  font-family: 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--deep, #3d2b30);
+  margin: 0 0 8px;
+}
+
+.page-intro {
+  font-size: 14px;
+  color: var(--mauve, #8e6c72);
+  line-height: 1.6;
+  margin: 0 0 24px;
+}
+
+.support-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.support-card {
+  background: var(--white, #ffffff);
+  border-radius: 16px;
+  box-shadow: 0 2px 12px rgba(61, 43, 48, 0.07);
+  padding: 24px 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+.card-icon {
+  color: var(--rose, #d4826a);
+  margin-bottom: 12px;
+}
+
+.card-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--deep, #3d2b30);
+  margin: 0 0 8px;
+}
+
+.card-desc {
+  font-size: 13px;
+  color: var(--mauve, #8e6c72);
+  line-height: 1.5;
+  margin: 0 0 16px;
+  flex: 1;
+}
+
+.card-link {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--rose, #d4826a);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.card-link:hover {
+  color: var(--deep, #3d2b30);
+}
+
+.support-note {
+  font-size: 12px;
+  color: var(--mauve, #8e6c72);
+  font-style: italic;
+  text-align: center;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}

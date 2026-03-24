@@ -2,46 +2,22 @@
 <div class="container">
   <div class="top-bar">
     <app-language-picker />
-    <img src="favicon.svg" alt="Any Day Now" class="top-logo" />
-    <div class="top-bar-right">
-      @if (hasEdd()) {
-        <button class="tour-btn" (click)="startTour()">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-          {{ 'restartTour' | transloco }}
-        </button>
-      }
-      <app-share-button />
-    </div>
+    <a routerLink="/">
+      <img src="favicon.svg" alt="Any Day Now" class="top-logo" />
+    </a>
   </div>
 
-  <app-header />
-
-  @if (!hasEdd()) {
-    <app-empty-state (eddSelected)="onEddSelected($event)" />
-  }
-
-  @if (hasEdd()) {
-    <div class="layout">
-      <app-stats-bar class="layout-stats" />
-      <app-factors-panel class="layout-factors" />
-      <app-conditional-toggle class="layout-toggle" />
-      <div class="layout-view-toggle">
-        <app-view-toggle [mode]="viewMode()" (modeChange)="viewMode.set($event)" />
-      </div>
-      @if (viewMode() === 'calendar') {
-        <app-calendar class="layout-calendar" />
-        <app-legend class="layout-legend" />
-      } @else {
-        <app-timeline class="layout-timeline" />
-      }
-      <app-explainer class="layout-explainer" />
-    </div>
-
-    <app-wellbeing />
-  }
+  <router-outlet />
 
   <footer class="footer">
-    {{ 'madeBy' | transloco }} <a href="mailto:filip@voska.tech">Filip Voska</a> {{ 'withClaudeCode' | transloco }}
+    <div class="footer-credit">
+      {{ 'madeBy' | transloco }} <a href="mailto:filip@voska.tech">Filip Voska</a> {{ 'withClaudeCode' | transloco }}
+    </div>
+    <nav class="footer-nav">
+      <a routerLink="/faq">{{ 'footerFaq' | transloco }}</a>
+      <a routerLink="/support">{{ 'footerSupport' | transloco }}</a>
+      <a routerLink="/about">{{ 'footerAbout' | transloco }}</a>
+    </nav>
   </footer>
 </div>
 
