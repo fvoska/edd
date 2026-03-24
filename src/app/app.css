@@ -21,6 +21,11 @@
   line-height: 0;
 }
 
+.top-bar-spacer {
+  flex: 1;
+  position: relative;
+}
+
 .top-logo {
   height: 60px;
   width: 60px;
