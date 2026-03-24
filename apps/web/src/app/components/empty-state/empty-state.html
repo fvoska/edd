@@ -1,0 +1,9 @@
+<section class="empty-state" role="main" aria-label="Welcome">
+  <div class="empty-icon" aria-hidden="true">&#x1F331;</div>
+  <h2 [innerHTML]="'emptyHeading' | transloco"></h2>
+  <p class="empty-hint">{{ 'emptyHint' | transloco }}</p>
+
+  <app-date-picker [label]="'estDueDate' | transloco" (dateChange)="eddSelected.emit($event)" />
+
+  <p class="empty-disclaimer">{{ 'disclaimer' | transloco }}</p>
+</section>

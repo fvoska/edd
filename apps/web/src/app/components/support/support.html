@@ -1,0 +1,96 @@
+<div class="page">
+  <a routerLink="/" class="back-link">← {{ 'backToCalculator' | transloco }}</a>
+  <h1 class="page-title">{{ 'supportTitle' | transloco }}</h1>
+  <p class="page-intro">{{ 'supportIntro' | transloco }}</p>
+
+  <div class="support-cards">
+    <div class="support-card">
+      <div class="card-icon" aria-hidden="true">
+        <svg
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <circle cx="12" cy="12" r="10" />
+          <line x1="12" y1="8" x2="12" y2="12" />
+          <line x1="12" y1="16" x2="12.01" y2="16" />
+        </svg>
+      </div>
+      <h2 class="card-title">{{ 'supportBugTitle' | transloco }}</h2>
+      <p class="card-desc">{{ 'supportBugDesc' | transloco }}</p>
+      <a
+        href="https://github.com/fvoska/edd/issues/new?template=bug-report.yml"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="card-link"
+      >
+        {{ 'supportOpenIssue' | transloco }} →
+      </a>
+    </div>
+
+    <div class="support-card">
+      <div class="card-icon" aria-hidden="true">
+        <svg
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <polygon
+            points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"
+          />
+        </svg>
+      </div>
+      <h2 class="card-title">{{ 'supportFeatureTitle' | transloco }}</h2>
+      <p class="card-desc">{{ 'supportFeatureDesc' | transloco }}</p>
+      <a
+        href="https://github.com/fvoska/edd/issues/new?template=feature-request.yml"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="card-link"
+      >
+        {{ 'supportOpenIssue' | transloco }} →
+      </a>
+    </div>
+
+    <div class="support-card">
+      <div class="card-icon" aria-hidden="true">
+        <svg
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <circle cx="12" cy="12" r="10" />
+          <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+          <line x1="12" y1="17" x2="12.01" y2="17" />
+        </svg>
+      </div>
+      <h2 class="card-title">{{ 'supportQuestionTitle' | transloco }}</h2>
+      <p class="card-desc">{{ 'supportQuestionDesc' | transloco }}</p>
+      <a
+        href="https://github.com/fvoska/edd/issues/new?template=question.yml"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="card-link"
+      >
+        {{ 'supportOpenIssue' | transloco }} →
+      </a>
+    </div>
+  </div>
+
+  <p class="support-note">{{ 'supportNote' | transloco }}</p>
+</div>

@@ -1,0 +1,31 @@
+<app-state-conflict-dialog />
+<div class="container">
+  <div class="top-bar">
+    <app-language-picker />
+    <a routerLink="/">
+      <img src="favicon.svg" alt="Any Day Now" class="top-logo" />
+    </a>
+    <div class="top-bar-spacer"></div>
+  </div>
+
+  <router-outlet />
+
+  <footer class="footer">
+    <div class="footer-credit">
+      {{ 'madeBy' | transloco }} <a href="mailto:filip@voska.tech">Filip Voska</a>
+      {{ 'withClaudeCode' | transloco }}
+    </div>
+    <nav class="footer-nav">
+      <a routerLink="/faq">{{ 'footerFaq' | transloco }}</a>
+      <a routerLink="/support">{{ 'footerSupport' | transloco }}</a>
+      <a routerLink="/about">{{ 'footerAbout' | transloco }}</a>
+    </nav>
+  </footer>
+</div>
+
+@if (updateAvailable()) {
+  <div class="update-banner">
+    <span>{{ 'updateAvailable' | transloco }}</span>
+    <button (click)="reload()">{{ 'reload' | transloco }}</button>
+  </div>
+}

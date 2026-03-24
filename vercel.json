@@ -1,7 +1,7 @@
 {
-  "framework": "angular",
+  "framework": null,
   "buildCommand": "pnpm test && pnpm build",
-  "outputDirectory": "dist/any-day-now/browser",
+  "outputDirectory": "dist/apps/web/browser",
   "rewrites": [
     { "source": "/(.*)", "destination": "/index.html" }
   ]

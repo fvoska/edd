@@ -3,12 +3,12 @@
   "version": "0.0.0",
   "scripts": {
     "ng": "ng",
-    "start": "ng serve",
-    "build": "ng build && cp dist/any-day-now/3rdpartylicenses.txt dist/any-day-now/browser/3rdpartylicenses.txt",
-    "watch": "ng build --watch --configuration development",
-    "test": "ng test",
-    "e2e": "playwright test",
-    "e2e:ui": "playwright test --ui"
+    "start": "nx serve web",
+    "build": "nx build web && cp dist/apps/web/3rdpartylicenses.txt dist/apps/web/browser/3rdpartylicenses.txt",
+    "watch": "nx build web --watch --configuration development",
+    "test": "nx test web",
+    "e2e": "nx e2e web-e2e",
+    "e2e:ui": "nx e2e web-e2e --ui"
   },
   "private": true,
   "packageManager": "pnpm@10.29.3",
@@ -29,11 +29,19 @@
     "tslib": "^2.3.0"
   },
   "devDependencies": {
+    "@angular-devkit/core": "^21.2.1",
+    "@angular-devkit/schematics": "^21.2.1",
     "@angular/build": "^21.2.1",
     "@angular/cli": "^21.2.1",
     "@angular/compiler-cli": "^21.2.0",
+    "@nx/angular": "22.5.4",
+    "@nx/devkit": "22.5.4",
+    "@nx/playwright": "^22.5.4",
+    "@nx/workspace": "22.5.4",
     "@playwright/test": "^1.58.2",
+    "@schematics/angular": "^21.2.1",
     "jsdom": "^28.1.0",
+    "nx": "22.5.4",
     "prettier": "^3.8.1",
     "serve": "^14.2.6",
     "typescript": "~5.9.2",

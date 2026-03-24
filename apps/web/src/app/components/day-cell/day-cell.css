@@ -1,0 +1,137 @@
+:host {
+  display: block;
+  user-select: none;
+}
+
+.day-cell-inner {
+  aspect-ratio: 1;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  transition: all 0.2s ease;
+  cursor: default;
+  gap: 1px;
+}
+
+:host(.clickable) .day-cell-inner {
+  cursor: pointer;
+}
+
+:host(.clickable) .day-cell-inner:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(61, 43, 48, 0.15);
+  z-index: 10;
+}
+
+:host(.clickable) .day-cell-inner:focus-visible {
+  outline: 2px solid var(--rose, #d4826a);
+  outline-offset: 2px;
+  z-index: 10;
+}
+
+:host(.empty) .day-cell-inner {
+  background: transparent !important;
+  pointer-events: none;
+}
+
+:host(.zeroed) .day-cell-inner {
+  background: #f2ece8;
+  color: #c4aea6;
+}
+
+:host(.no-prob) .day-cell-inner {
+  background: var(--cream, #fdf6ee);
+}
+
+/* Tier colors */
+:host(.tier-very-low) .day-cell-inner {
+  background: #fde8df;
+  color: var(--deep, #3d2b30);
+}
+
+:host(.tier-low) .day-cell-inner {
+  background: #f9c9b5;
+  color: var(--deep, #3d2b30);
+}
+
+:host(.tier-medium) .day-cell-inner {
+  background: #f0a68a;
+  color: var(--deep, #3d2b30);
+}
+
+:host(.tier-high) .day-cell-inner {
+  background: #e07c5a;
+  color: var(--white, #ffffff);
+}
+
+:host(.tier-very-high) .day-cell-inner {
+  background: #c95e3a;
+  color: var(--white, #ffffff);
+}
+
+:host(.tier-peak) .day-cell-inner {
+  background: var(--deep, #3d2b30);
+  color: var(--cream, #fdf6ee);
+}
+
+/* Special day rings */
+:host(.due-date) .day-cell-inner {
+  box-shadow:
+    inset 0 0 0 3px #2d7d7f,
+    0 0 12px rgba(45, 125, 127, 0.5);
+}
+
+:host(.today-day) .day-cell-inner {
+  box-shadow:
+    inset 0 0 0 3px var(--sage, #a8b5a0),
+    0 0 12px rgba(168, 181, 160, 0.5);
+}
+
+:host(.cutoff-day) .day-cell-inner {
+  box-shadow:
+    inset 0 0 0 3px var(--rose, #d4826a),
+    0 0 12px rgba(212, 130, 106, 0.5);
+}
+
+/* Day number */
+.day-num {
+  font-family: 'Palatino Linotype', 'Palatino', 'Book Antiqua', Georgia, serif;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1;
+}
+
+/* Probability label */
+.prob-label {
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1;
+  opacity: 0.85;
+}
+
+/* Due date star */
+.due-star {
+  position: absolute;
+  top: 3px;
+  right: 5px;
+  font-size: 10px;
+  color: #2d7d7f;
+  line-height: 1;
+  filter: drop-shadow(0 0 2px rgba(45, 125, 127, 0.6));
+}
+
+/* Today dot */
+.today-dot {
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--sage, #a8b5a0);
+  box-shadow: 0 0 4px rgba(168, 181, 160, 0.6);
+}

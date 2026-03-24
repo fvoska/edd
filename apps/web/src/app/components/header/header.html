@@ -1,0 +1,15 @@
+<header class="header" role="banner">
+  <p class="subtitle">{{ 'subtitle' | transloco }}</p>
+  <h1 [innerHTML]="'heading' | transloco"></h1>
+  <p class="header-note">{{ 'headerNote' | transloco }}</p>
+
+  @if (state.edd()) {
+    <app-date-picker
+      [label]="'dueDate' | transloco"
+      [value]="state.edd()"
+      [clearable]="true"
+      (dateChange)="onEddChange($event)"
+      (cleared)="onClearEdd()"
+    />
+  }
+</header>
