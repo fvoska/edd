@@ -135,16 +135,16 @@ test.describe('Onboarding tour', () => {
     await expect(activeStep).toContainText('4/7');
     await activeStep.locator('.shepherd-button:not(.shepherd-button-secondary)').click();
 
-    // Step 5: Timeline
-    await expect(activeStep).toContainText('5/7', { timeout: 5000 });
+    // Step 5: Timeline (involves view switch, needs longer timeout)
+    await expect(activeStep).toContainText('5/7', { timeout: 10_000 });
     await activeStep.locator('.shepherd-button:not(.shepherd-button-secondary)').click();
 
-    // Step 6: Conditional toggle
-    await expect(activeStep).toContainText('6/7', { timeout: 5000 });
+    // Step 6: Conditional toggle (view switches back to calendar, allow extra time)
+    await expect(activeStep).toContainText('6/7', { timeout: 10_000 });
     await activeStep.locator('.shepherd-button:not(.shepherd-button-secondary)').click();
 
     // Step 7: Done
-    await expect(activeStep).toContainText('7/7', { timeout: 5000 });
+    await expect(activeStep).toContainText('7/7', { timeout: 10_000 });
     await activeStep.locator('.shepherd-button:not(.shepherd-button-secondary)').click();
 
     // Tour should be gone

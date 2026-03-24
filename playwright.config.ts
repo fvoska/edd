@@ -4,6 +4,7 @@ const isCI = !!process.env['CI'];
 
 export default defineConfig({
   testDir: './e2e',
+  fullyParallel: true,
   timeout: 30_000,
   retries: isCI ? 1 : 0,
   use: {
