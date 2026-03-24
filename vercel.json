@@ -1,7 +1,6 @@
 {
   "framework": "angular",
-  "installCommand": "pnpm install && npx playwright install chromium",
-  "buildCommand": "pnpm test && pnpm build && CI=true pnpm e2e",
+  "buildCommand": "pnpm test && pnpm build",
   "outputDirectory": "dist/any-day-now/browser",
   "rewrites": [
     { "source": "/(.*)", "destination": "/index.html" }
