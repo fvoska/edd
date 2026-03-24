@@ -66,6 +66,7 @@
                 }
               ],
               "outputHashing": "all",
+              "extractLicenses": true,
               "serviceWorker": "ngsw-config.json"
             },
             "development": {
