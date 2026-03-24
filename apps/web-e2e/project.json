@@ -1,0 +1,26 @@
+{
+  "name": "web-e2e",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "application",
+  "sourceRoot": "apps/web-e2e/e2e",
+  "implicitDependencies": ["web"],
+  "targets": {
+    "e2e": {
+      "executor": "nx:run-commands",
+      "options": {
+        "cwd": "apps/web-e2e",
+        "command": "npx playwright test"
+      },
+      "cache": true,
+      "inputs": [
+        "default",
+        "^production",
+        { "externalDependencies": ["@playwright/test"] }
+      ],
+      "outputs": [
+        "{workspaceRoot}/dist/.playwright/apps/web-e2e/test-output",
+        "{workspaceRoot}/dist/.playwright/apps/web-e2e/playwright-report"
+      ]
+    }
+  }
+}
