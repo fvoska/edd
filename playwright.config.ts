@@ -5,7 +5,7 @@ export default defineConfig({
   timeout: 30_000,
   retries: 0,
   use: {
-    baseURL: 'http://localhost:4203',
+    baseURL: 'http://localhost:4200',
     screenshot: 'only-on-failure',
     trace: 'retain-on-failure',
   },
@@ -16,8 +16,8 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: 'pnpm start --port 4203',
-    url: 'http://localhost:4203',
+    command: 'pnpm start',
+    url: 'http://localhost:4200',
     reuseExistingServer: !process.env['CI'],
     timeout: 60_000,
   },
